@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nanny Tax Calculator 2026: Social Security, Medicare, FUTA</title>
+<meta name="description" content="Free 2026 nanny tax calculator: enter weekly pay to see Social Security, Medicare and FUTA for you and your nanny, using IRS Pub 926 rates.">
+<link rel="canonical" href="https://parthdarji.com/tools/nanny-tax-calculator">
+
+<meta name="theme-color" content="#0b100f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7f6" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nanny tax calculator 2026">
+<meta property="og:description" content="Free 2026 nanny tax calculator: enter weekly pay to see Social Security, Medicare and FUTA for you and your nanny, using IRS Pub 926 rates.">
+<meta property="og:url" content="https://parthdarji.com/tools/nanny-tax-calculator">
+<meta property="og:image" content="https://parthdarji.com/images/og/tools-nanny-tax-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=15">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+
+<meta name="theme-color" content="#0e7c66">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Nanny tax calculator 2026",
+   "description": "Free 2026 nanny tax calculator: enter weekly pay to see Social Security, Medicare and FUTA for you and your nanny, using IRS Pub 926 rates.",
+   "url": "https://parthdarji.com/tools/nanny-tax-calculator",
+   "inLanguage": "en-US",
+   "author": {
+    "@type": "Person",
+    "name": "Parth Darji",
+    "url": "https://parthdarji.com/"
+   },
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much is nanny tax in 2026?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If you pay $3,000 or more in cash wages in 2026, Social Security and Medicare are 15.3% of wages: 7.65% from you and 7.65% from the employee. FUTA can add up to 0.6% of the first $7,000."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I pay my nanny's share myself?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. IRS Publication 926 says you can choose to pay the employee's share instead of withholding it. It then counts as extra wages for income tax."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this include state taxes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. State unemployment, disability and income tax rules differ. Check your state's agency."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tools",
+     "item": "https://parthdarji.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Nanny tax calculator 2026",
+     "item": "https://parthdarji.com/tools/nanny-tax-calculator"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="30" height="30" style="border-radius:50%">Parth Darji</a>
+    <nav class="nav">
+      <a href="/tools/">Tools</a>
+      <a href="/hsa/">HSA guides</a>
+      <a class="opt" href="/#apps">Apps</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+<article class="article read">
+<div class="crumbs"><a href="/tools/">Free tools</a></div>
+<h1>Nanny tax calculator 2026</h1>
+<p class="meta">By Parth Darji · Updated December 4, 2026</p>
+<div class="tldr"><strong>In short</strong>If you pay one household worker <strong>$3,000 or more</strong> in cash wages in 2026, you owe 7.65% Social Security and Medicare and they owe 7.65%. FUTA adds up to 0.6% of the first $7,000. Enter the pay below to see the numbers.</div>
+<style>.wx td:last-child{text-align:right;white-space:nowrap}.q{border:0;padding:0;margin:0 0 14px}.q legend{font-weight:600;margin-bottom:6px}.q label{display:block;padding:6px 0}</style>
+<div class="tool" id="nc">
+  <div class="row">
+    <div class="field"><label for="pay">Weekly cash pay ($)</label><input id="pay" type="number" min="0" step="1" value="800" inputmode="decimal"></div>
+    <div class="field"><label for="weeks">Weeks paid in 2026</label><input id="weeks" type="number" min="1" max="53" step="1" value="52" inputmode="numeric"></div>
+    <div class="field"><label for="who">Employee share</label><select id="who"><option value="withhold">Withheld from pay</option><option value="you">I pay it for them</option></select></div>
+  </div>
+  <div id="out" aria-live="polite"></div>
+</div>
+<p class="note">Uses 2026 federal rates from IRS Publication 926: Social Security 6.2% each side (up to $184,500 of wages), Medicare 1.45% each side, FUTA 6% of the first $7,000 with up to a 5.4% credit for paying state unemployment. Doesn't include state taxes, the 0.9% Additional Medicare Tax over $200,000, or income tax withholding (optional if you both agree).</p>
+<h2>Who doesn't count</h2>
+<p>Don't count wages you pay to your spouse, your child under 21, your parent (with exceptions), or anyone under 18 at any time in 2026 unless household work is their main job. Not sure? Use <a href="/tools/do-i-owe-nanny-tax">Do I owe nanny tax?</a></p>
+<h2>What to do next</h2>
+<p>Get an EIN, give the W-2 by February 1, 2027, and file Schedule H with your 2026 return. Steps: <a href="/tools/nanny-w2-schedule-h-guide">nanny W-2 and Schedule H guide</a>.</p>
+<form class="tool" id="wl" style="margin-top:22px" novalidate>
+  <p style="margin:0 0 6px"><strong>Paying a nanny or caregiver?</strong> I'm building a small, private iPhone app that logs hours and pay, shows the nanny tax as you go, makes pay stubs, and has your W-2 and Schedule H numbers ready in January. Leave your email and I'll send you <strong>one email when it's ready</strong>. No spam, no sharing.</p>
+  <div class="row"><div class="field"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" required placeholder="you@example.com"></div></div>
+  <input type="text" name="website" id="wl-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <button class="btn" type="submit">Tell me when it's ready</button>
+  <p class="fine" id="wl-msg" aria-live="polite" style="margin-top:10px">Used only for that launch email. To be removed, write to hello@parthdarji.com. <a href="/tools/privacy">Privacy</a></p>
+</form>
+<script>
+(function () {
+  var f = document.getElementById('wl'), m = document.getElementById('wl-msg'), e = document.getElementById('wl-email');
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!e.checkValidity() || !e.value) { m.textContent = 'Please enter a valid email address.'; e.focus(); return; }
+    var b = f.querySelector('button'); b.disabled = true; m.textContent = 'Saving\u2026';
+    fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: e.value, list: 'nanny-app', website: document.getElementById('wl-web').value }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) { if (j.ok) { f.innerHTML = '<p style="margin:0"><strong>Thanks, you\u2019re on the list.</strong> I\u2019ll email you once, when the app is ready.</p>'; } else { m.textContent = j.error || 'Something went wrong. Please try again.'; b.disabled = false; } })
+      .catch(function () { m.textContent = 'Couldn\u2019t connect. Please try again.'; b.disabled = false; });
+  });
+})();
+</script>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/publications/p926">IRS Publication 926 (2026), Household Employer's Tax Guide</a></li>
+<li><a href="https://www.irs.gov/taxtopics/tc756">IRS Topic 756, Employment taxes for household employees</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-schedule-h-form-1040">IRS: About Schedule H (Form 1040)</a></li>
+<li><a href="https://www.irs.gov/instructions/i1040sh">IRS: Instructions for Schedule H</a></li>
+</ul>
+<p class="fine">Checked December 4, 2026. General information, not tax advice. State unemployment, disability and income tax rules differ by state; check your state's tax or labor agency.</p>
+
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function money(n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function run() {
+    var pay = parseFloat($('pay').value), weeks = parseInt($('weeks').value, 10), you = $('who').value === 'you';
+    if (!(pay > 0) || !(weeks > 0) || weeks > 53) { $('out').innerHTML = '<p class="fine">Enter weekly cash pay and weeks paid in 2026.</p>'; return; }
+    var w = pay * weeks;
+    if (w < 3000) {
+      var futaOnly = pay * Math.min(weeks, 13) >= 1000;
+      $('out').innerHTML = '<p class="fine" style="margin:6px 0 2px">Cash wages in 2026</p><div class="big-number">' + money(w) + '</div><p>Below the <strong>$3,000</strong> line, so no Social Security or Medicare tax for this employee in 2026.' + (futaOnly ? ' But you paid $1,000 or more in a quarter, so <strong>FUTA</strong> (federal unemployment) tax may apply: about ' + money(Math.min(w, 7000) * 0.006) + ' if you get the full state credit.' : '') + '</p>';
+      return;
+    }
+    var ssw = Math.min(w, 184500), ss = ssw * 0.062, mc = w * 0.0145, emp = ss + mc;
+    var futa = Math.min(w, 7000) * 0.006, futaMax = Math.min(w, 7000) * 0.06;
+    var yours = emp + futa + (you ? emp : 0);
+    var net = you ? pay : pay - emp / weeks;
+    $('out').innerHTML = '<p class="fine" style="margin:6px 0 2px">Your total federal nanny tax for 2026</p><div class="big-number">' + money(yours) + '</div>' +
+      '<table class="wx"><tr><td>Cash wages</td><td>' + money(w) + '</td></tr>' +
+      '<tr><td>Employee share (7.65%)</td><td>' + money(emp) + (you ? ' <span class="fine">(you pay it)</span>' : ' <span class="fine">(withheld)</span>') + '</td></tr>' +
+      '<tr><td>Your share (7.65%)</td><td>' + money(emp) + '</td></tr>' +
+      '<tr><td>FUTA (0.6% with full credit)</td><td>' + money(futa) + '</td></tr>' +
+      '<tr><td>Nanny’s take-home per week*</td><td>' + money(net) + '</td></tr></table>' +
+      '<p class="fine">FUTA can be up to ' + money(futaMax) + ' (6%) if you don’t pay state unemployment on time. *Before any income tax you agree to withhold.</p>';
+  }
+  $('nc').addEventListener('input', run); $('nc').addEventListener('change', run); run();
+})();
+</script>
+<p class="fine app-strip" style="margin-top:22px">More from me: <a href="/shoeboxhsa/">ShoeboxHSA</a> (HSA receipts, iPhone) · <a href="/aheadly/">Aheadly</a> (quarterly taxes, iPhone, coming soon) · <a href="/giveledger/">GiveLedger</a> (donation records, iPhone) · <a href="https://apps.apple.com/app/apple-store/id6811594421?pt=128719990&amp;ct=tools-nanny-tax-calculator&amp;mt=8">PunchMate</a> (time clock, Mac)</p>
+<h2>Related free tools</h2>
+<div class="cards"><a class="card" href="/tools/do-i-owe-nanny-tax"><h3>Do I owe nanny tax?</h3><p>Answer four questions to see whether 2026 household employment taxes apply to you.</p></a><a class="card" href="/tools/nanny-w2-schedule-h-guide"><h3>Nanny W-2 and Schedule H guide</h3><p>Step by step: EIN, W-2, W-3 and Schedule H for a nanny or caregiver, with 2027 dates.</p></a><a class="card" href="/tools/w-2-vs-1099-taxes"><h3>W-2 vs 1099: how your taxes differ</h3><p>Employee or contractor: who withholds tax, the 15.3% self-employment tax, quarterly payments and what you can deduct.</p></a><a class="card" href="/tools/hsa-first-year-guide"><h3>Your first year with an HSA (2026)</h3><p>New to an HSA? Who can contribute, the 2026 limits, the last-month rule and its testing period, and why to save receipts from day one.</p></a></div>
+<h2>Questions</h2>
+<details><summary>How much is nanny tax in 2026?</summary><p>If you pay $3,000 or more in cash wages in 2026, Social Security and Medicare are 15.3% of wages: 7.65% from you and 7.65% from the employee. FUTA can add up to 0.6% of the first $7,000.</p></details>
+<details><summary>Can I pay my nanny's share myself?</summary><p>Yes. IRS Publication 926 says you can choose to pay the employee's share instead of withholding it. It then counts as extra wages for income tax.</p></details>
+<details><summary>Does this include state taxes?</summary><p>No. State unemployment, disability and income tax rules differ. Check your state's agency.</p></details>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav>
+      <a href="/tools/">All free tools</a>
+      <a href="/tools/holiday-gift-budget-calculator">Holiday gift budget calculator</a>
+<a href="/tools/no-tax-on-overtime-calculator">No tax on overtime calculator</a>
+<a href="/tools/pto-planner">PTO and long weekend planner</a>
+<a href="/tools/medical-expense-deduction-calculator">Medical expense deduction calculator</a>
+<a href="/tools/cobra-cost-calculator">COBRA cost calculator</a>
+<a href="/tools/coinsurance-calculator">Coinsurance and out-of-pocket calculator</a>
+<a href="/tools/bill-split-by-income-calculator">Bill split by income calculator</a>
+<a href="/tools/electricity-cost-calculator">Appliance electricity cost calculator</a>
+<a href="/tools/time-card-calculator">Time card calculator</a>
+<a href="/tools/freelance-rate-calculator">Freelance hourly rate calculator</a>
+<a href="/tools/ev-vs-gas-calculator">EV vs gas cost calculator</a>
+<a href="/tools/rent-split-by-room-calculator">Rent split by room size calculator</a>
+<a href="/tools/dependent-care-fsa-calculator">Dependent care FSA calculator 2026</a>
+<a href="/tools/medicare-irmaa-calculator">Medicare IRMAA calculator 2026</a>
+<a href="/tools/pet-cost-calculator">Cost of owning a dog calculator</a>
+<a href="/tools/no-tax-on-tips-calculator">No tax on tips calculator</a>
+<a href="/tools/senior-deduction-calculator">$6,000 senior deduction calculator</a>
+<a href="/tools/car-loan-interest-deduction-calculator">Car loan interest deduction calculator</a>
+<a href="/tools/fsa-use-it-or-lose-it-calculator">FSA use it or lose it calculator</a>
+<a href="/tools/secret-santa-generator">Secret Santa generator</a>
+<a href="/tools/invoice-generator">Free invoice generator</a>
+<a href="/tools/trip-expense-splitter">Trip expense splitter</a>
+<a href="/tools/random-team-generator">Random team generator</a>
+<a href="/tools/chore-chart-maker">Chore chart maker</a>
+<a href="/tools/late-fee-calculator">Invoice late fee calculator</a>
+<a href="/tools/unit-price-calculator">Unit price comparison</a>
+<a href="/tools/sinking-fund-calculator">Sinking fund planner</a>
+<a href="/tools/meeting-cost-calculator">Meeting cost calculator</a>
+<a href="/tools/merge-pdf">Merge PDF without uploading</a>
+<a href="/tools/heic-to-jpg">HEIC to JPG converter (no upload)</a>
+<a href="/tools/image-to-pdf">Image to PDF (no upload)</a>
+<a href="/tools/compress-image">Compress, resize and convert images</a>
+<a href="/tools/remove-photo-metadata">Remove photo location and metadata</a>
+<a href="/tools/qr-code-generator">QR code generator (never expires)</a>
+<a href="/tools/1099-tax-calculator">1099 tax calculator 2026</a>
+<a href="/tools/quarterly-estimated-tax-calculator">Quarterly estimated tax calculator</a>
+<a href="/tools/self-employment-tax-explained">Self-employment tax explained</a>
+<a href="/tools/home-office-deduction-freelancers">Home office deduction for freelancers</a>
+<a href="/tools/how-to-pay-quarterly-taxes-online">How to pay quarterly taxes online</a>
+<a href="/tools/1099-nec-vs-1099-k">1099-NEC vs 1099-K</a>
+<a href="/tools/sole-proprietor-vs-llc-taxes">Sole proprietor vs LLC taxes</a>
+<a href="/tools/freelancer-tax-deductions">Freelancer tax deductions</a>
+<a href="/tools/warranty-expiry-calculator">Warranty expiry calculator</a>
+<a href="/tools/home-inventory-checklist">Home inventory checklist</a>
+<a href="/tools/mileage-deduction-freelancers">Mileage deduction for freelancers</a>
+<a href="/tools/do-i-need-to-pay-estimated-taxes">Do I need to pay estimated taxes?</a>
+<a href="/tools/underpayment-penalty-estimated-taxes">Underpayment penalty explained</a>
+<a href="/tools/1099-taxes-texas">1099 taxes in Texas</a>
+<a href="/tools/1099-taxes-florida">1099 taxes in Florida</a>
+<a href="/tools/incident-log-template">Incident log builder</a>
+<a href="/tools/1099-taxes-nevada">1099 taxes in Nevada</a>
+<a href="/tools/1099-taxes-tennessee">1099 taxes in Tennessee</a>
+<a href="/tools/embed-calculators">Embed our calculators on your site</a>
+<a href="/tools/donation-log-builder">Donation log builder</a>
+<a href="/tools/donated-items-value-guide">How to value donated clothes and household items</a>
+<a href="/tools/donation-receipt-requirements">Donation receipt requirements (IRS)</a>
+<a href="/tools/form-8283-explained">Form 8283 explained</a>
+<a href="/tools/charitable-deduction-2026-non-itemizers">2026 charitable deduction if you don't itemize</a>
+<a href="/tools/donation-deduction-calculator-2026">2026 donation deduction calculator</a>
+<a href="/tools/january-15-estimated-tax-payment">January 15, 2027 estimated tax payment</a>
+<a href="/tools/donate-by-december-31-2026">Donating by December 31, 2026: what counts</a>
+<a href="/tools/hsa-year-end-checklist-2026">HSA year-end checklist for 2026</a>
+<a href="/tools/1099-forms-january-2027">1099 forms in January 2027: what freelancers get</a>
+<a href="/tools/w-2-vs-1099-taxes">W-2 vs 1099: how your taxes differ</a>
+<a href="/tools/hsa-first-year-guide">Your first year with an HSA (2026)</a>
+<a href="/tools/donation-receipt-deadline">Donation receipt deadline: when you need it by</a>
+<a href="/tools/florida-nursing-ce-checker">Florida nursing CE checker</a>
+<a href="/tools/nurse-ce-log-template">Nurse CE log template</a>
+<a href="/tools/nursing-ce-audit-checklist">Nursing CE audit checklist</a>
+<a href="/tools/do-i-owe-nanny-tax">Do I owe nanny tax?</a>
+<a href="/tools/nanny-w2-schedule-h-guide">Nanny W-2 and Schedule H guide</a>
+      <a href="/hsa/">HSA guides</a>
+      <a href="/">Home</a>
+      <a href="mailto:hello@parthdarji.com">Contact</a>
+    </nav>
+    <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
+  </div>
+</footer>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/tools/sw.js', { scope: '/tools/' }).catch(function () {}); }); }
+(function () { var s = location.pathname.split('/').filter(Boolean); if (s[0] !== 'tools' || !s[1]) return;
+  try { var k = 'pd-recent-tools', r = JSON.parse(localStorage.getItem(k) || '[]').filter(function (x) { return x !== s[1]; }); r.unshift(s[1]); localStorage.setItem(k, JSON.stringify(r.slice(0, 6))); } catch (e) {} })();
+</script>
+</body>
+</html>
