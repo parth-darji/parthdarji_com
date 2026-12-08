@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join your family on HomeKitty</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.png?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=15">
+<style>.code{font:700 2rem/1.2 ui-monospace,monospace;letter-spacing:.15em;margin:12px 0}.btn{display:inline-block;padding:14px 22px;border-radius:28px;background:#a33a1e;color:#fff;font-weight:700;border:0;font-size:1rem;cursor:pointer;text-decoration:none}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/homekitty/">HomeKitty</a></div></header>
+<main class="wrap read" style="padding-top:28px;padding-bottom:48px">
+<h1>Join your family on HomeKitty</h1>
+<p id="lead">Your invite code:</p>
+<div class="code" id="code">-</div>
+<h2>1. Install HomeKitty</h2>
+<p><strong>iPhone:</strong> open the TestFlight email from Apple and tap <em>View in TestFlight</em>, then <em>Install</em>.<br>
+<strong>Android:</strong> open the email from Firebase App Distribution and follow the link to install.</p>
+<h2>2. Join</h2>
+<p>Come back to WhatsApp and <strong>tap your invite link again</strong>. HomeKitty opens with your invite ready: sign in with Google or Apple and tap <em>Join</em>.</p>
+<p>Or open HomeKitty, sign in, tap <em>Join my family's home</em> and type the code above.</p>
+</main>
+<script>
+const m=location.pathname.match(/\/homekitty\/join\/([A-Za-z0-9-]{8,10})/);
+const code=m?m[1].toUpperCase().replace(/[^A-Z0-9]/g,''):'';
+document.getElementById('code').textContent=code||'(no code in link)';
+</script>
+</body>
+</html>

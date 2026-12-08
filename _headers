@@ -22,3 +22,9 @@
 /*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# App links (HomeKitty invite links)
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+/homekitty/join/*
+  X-Robots-Tag: noindex, nofollow
