@@ -3,7 +3,7 @@
 // GET /api/contact?key=...  lists inquiries; the key's SHA-256 must match READ_KEY_SHA256 (key kept off the repo).
 // No IP addresses or cookies are stored.
 const READ_KEY_SHA256 = "ccb4f89565b810989a2794f06749d4549d315d4b59ab4b429a9fb63269d5b62c";
-const TYPES = new Set(["iPhone / iPad app", "Android app", "Mac / Windows app", "Website or web app", "Backend / API", "AI / automation", "Something else"]);
+const TYPES = new Set(["AI phone receptionist", "AI chatbot", "AI lead follow-up", "iPhone / iPad app", "Android app", "Mac / Windows app", "Website or web app", "Backend / API", "AI / automation", "Something else"]);
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const clip = (v, n) => String(v || "").trim().slice(0, n);

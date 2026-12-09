@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Receptionist Demo for Plumbing and HVAC | Parth Darji</title>
+<meta name="description" content="Try an AI phone receptionist for plumbing and HVAC companies. Report a burst pipe or a broken AC, ask prices, book a job, and watch the owner get a text summary.">
+<link rel="canonical" href="https://parthdarji.com/demo/ai-receptionist/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+<style>
+/* VOICE: calm, confident product demo; it should feel like the real thing working
+   IDEA: a phone call screen on the left, the owner's text-message summary on the right
+   PICTURE: the live call itself, transcript bubbles and a pulsing mic
+   COLOUR and TYPE: white, emerald, pale pink, near-black; Schibsted Grotesk
+   LAYOUT: modest title, then call + summary side by side, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eaf4ef);--mut:light-dark(#4a5550,#9fb3aa);--em:#00a86b;--emd:light-dark(#008a58,#25c78a);--pk:light-dark(#ffd6e0,#3a1f28);--line:light-dark(#e3e8e5,#173226);--card:light-dark(#f6f8f7,#08201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--mut);margin:12px 0 0;max-width:40em;font-size:18px}
+.tagline{display:inline-block;background:var(--pk);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;margin-bottom:14px}
+.app{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+.call{background:#0b0f0d;color:#eaf4ef;border-radius:28px;padding:20px;display:flex;flex-direction:column;height:620px;box-shadow:0 30px 60px -30px rgba(0,40,25,.6)}
+.top{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #1d2a24}
+.av{width:44px;height:44px;border-radius:50%;background:var(--em);display:grid;place-items:center;font-weight:800;color:#04140d;flex:none}
+.top b{display:block}.top small{color:#9fb3aa}
+.timer{margin-left:auto;font-variant-numeric:tabular-nums;color:#9fb3aa;white-space:nowrap}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#555;margin-right:6px;vertical-align:middle}
+.on .live{background:#ff4d6d;animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.3}}
+.log{flex:1;overflow-y:auto;padding:16px 2px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.4}
+.ai{background:#16241e;align-self:flex-start;border-bottom-left-radius:6px}
+.me{background:var(--em);color:#04140d;align-self:flex-end;border-bottom-right-radius:6px;font-weight:500}
+.who{display:block;font-size:13px;opacity:.7;margin-bottom:2px}
+.empty{margin:auto;text-align:center;color:#9fb3aa;max-width:22em}
+.bar{display:flex;gap:8px;padding-top:12px;border-top:1px solid #1d2a24;flex-wrap:wrap}
+.bar input{flex:1 1 200px;min-height:48px;border-radius:999px;border:1px solid #2a3a33;background:#121c18;color:#eaf4ef;padding:0 18px;font:inherit;font-size:16px}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border-radius:999px;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.mic{background:#eaf4ef;color:#0b0f0d;width:48px;padding:0;font-size:20px}
+.mic.rec{background:#ff4d6d;color:#fff;animation:p 1s infinite}
+.send{background:var(--em);color:#04140d}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ctl button{background:var(--ink);color:var(--bg)}
+.ctl .ghost{background:none;color:var(--ink);border:2px solid var(--ink)}
+.side{display:grid;gap:16px}
+.sms{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.sms h2{font-size:20px;margin:0 0 4px}
+.sms .from{color:var(--mut);font-size:14px;margin-bottom:14px}
+.bub{background:var(--em);color:#04140d;border-radius:18px;border-bottom-left-radius:6px;padding:14px 16px}
+.bub dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+.bub dt{font-weight:700}.bub dd{margin:0}
+.bub .pend{font-style:italic}
+.urg{display:none;margin-top:10px;background:#ff4d6d;color:#fff;border-radius:12px;padding:8px 12px;font-weight:700}
+.urg.show{display:block}
+.tips{border:2px solid var(--ink);border-radius:22px;padding:18px 20px}
+.tips h2{font-size:18px;margin:0 0 8px}
+.tips ul{margin:0;padding-left:20px;color:var(--mut)}
+.tips button{margin-top:12px;min-height:40px;font-size:14px;background:var(--pk);color:var(--ink)}
+.note{font-size:14px;color:var(--mut);margin-top:18px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.call{height:560px}}
+@media(prefers-reduced-motion:reduce){.on .live,.mic.rec{animation:none}}
+</style></head><body>
+<section class="band"><div class="wrap">
+  <p style="margin:0 0 14px"><a href="/">← Parth Darji · AI for plumbing and HVAC</a></p>
+  <span class="tagline">Demo · AI phone receptionist</span>
+  <h1>Call the dispatch line. The AI answers, helps and books the job.</h1>
+  <p class="sub">You are calling Oakline Plumbing &amp; Air, a made-up plumbing and HVAC company. Ask anything a homeowner would, report an emergency, or book a visit. The owner's text summary fills in as you talk.</p>
+
+  <div class="app">
+    <div>
+      <div class="call" id="call">
+        <div class="top"><div class="av">AI</div><div><b>Oakline Plumbing &amp; Air</b><small>AI receptionist</small></div><span class="timer"><span class="live"></span><span id="time">00:00</span></span></div>
+        <div class="log" id="log" aria-live="polite"><p class="empty" id="empty">Press <b>Start call</b>, then speak with the mic or type below.</p></div>
+        <form class="bar" id="form">
+          <button type="button" class="mic" id="mic" aria-label="Speak">🎤</button>
+          <input id="inp" autocomplete="off" placeholder="Type what the caller says…" aria-label="Caller message">
+          <button class="send" type="submit">Send</button>
+        </form>
+      </div>
+      <div class="ctl">
+        <button id="start">Start call</button>
+        <button class="ghost" id="play">Play a sample call</button>
+        <button class="ghost" id="voice" aria-pressed="true">Voice: on</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="sms">
+        <h2>Text to the owner</h2>
+        <div class="from">Sent automatically when the call ends</div>
+        <div class="bub"><dl id="sum"></dl><div class="urg" id="urg">EMERGENCY: tech dispatched, call the customer if delayed</div></div>
+      </div>
+      <div class="tips">
+        <h2>Try saying</h2>
+        <ul>
+          <li>“My AC stopped working.”</li>
+          <li>“A pipe burst under my sink!”</li>
+          <li>“How much is a service call?”</li>
+          <li>“Do you come out to Round Rock?”</li>
+          <li>“I'd like to book a furnace tune-up.”</li>
+        </ul>
+        <button id="reset">New call</button>
+      </div>
+    </div>
+  </div>
+  <p class="note">Demo only: the company, prices and caller are made up. The real service answers on your business phone number with your own details. <a href="/#services">See plans and prices</a>.</p>
+</div></section>
+
+<script>{
+const C={name:"Oakline Plumbing and Air",hours:"Our office is open Monday to Saturday, 7 am to 7 pm, and we answer emergencies 24/7, including Sunday",area:["austin","round rock","cedar park","pflugerville","georgetown","leander","kyle","buda"],price:{"service call":"Our service call is $89, and it's waived if you go ahead with the repair","drain":"Drain cleaning starts at $189","water heater":"Water heater replacement starts at $1,450 installed","tune":"An AC or furnace tune-up is $129","ac":"AC repairs usually run $150 to $600 after the $89 service call","furnace":"Furnace repairs usually run $150 to $600 after the $89 service call"}};
+const DAYS=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+const $=id=>document.getElementById(id);
+const log=$('log'),inp=$('inp');
+let S,timerId,sec=0,voiceOn=true,busy=false;
+const fresh=()=>({active:false,flow:null,name:"",reason:"",day:"",time:"",phone:"",addr:"",urgent:false,notes:[]});
+S=fresh();
+
+const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function add(who,text){$('empty')?.remove();const d=document.createElement('div');d.className='msg '+(who==='ai'?'ai':'me');d.innerHTML=`<span class="who">${who==='ai'?'AI receptionist':'Caller'}</span>${esc(text)}`;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function speak(t){return new Promise(r=>{if(!voiceOn||!('speechSynthesis'in window)){setTimeout(r,500);return}const u=new SpeechSynthesisUtterance(t);const v=speechSynthesis.getVoices().find(v=>/en-US/.test(v.lang)&&/female|samantha|jenny|aria|google us/i.test(v.name))||speechSynthesis.getVoices().find(v=>/en-US/.test(v.lang));if(v)u.voice=v;u.rate=1.05;u.onend=r;u.onerror=r;speechSynthesis.speak(u)})}
+async function say(t){add('ai',t);await speak(t)}
+
+function summary(){
+  const row=(k,v,ph)=>`<dt>${k}</dt><dd class="${v?'':'pend'}">${esc(v||ph)}</dd>`;
+  $('sum').innerHTML=row('Caller',S.name,'listening…')+row('Phone',S.phone,'—')+row('Address',S.addr,'—')+row('Job',S.reason,'—')+row('Booked',S.day&&S.time?`${S.day}, ${S.time}`:'','not yet')+row('Notes',S.notes.join('; '),'—');
+  $('urg').classList.toggle('show',S.urgent);
+}
+
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const first=()=>S.name?S.name.split(' ')[0]:'';
+function getDay(t){if(/\btoday\b/.test(t))return cap(DAYS[new Date().getDay()]);if(/\btomorrow\b/.test(t))return cap(DAYS[(new Date().getDay()+1)%7]);const d=DAYS.find(d=>t.includes(d));return d?cap(d):""}
+function getTime(t){const m=t.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?\b/);if(m&&+m[1]>=1&&+m[1]<=12&&!/\d{3,}/.test(t)){let ap=m[3]?m[3].replace(/\./g,''):(+m[1]<7||+m[1]===12?'pm':'am');return `${m[1]}${m[2]?':'+m[2]:''} ${ap}`}if(/morning/.test(t))return"8 to 10 am";if(/afternoon/.test(t))return"1 to 3 pm";if(/evening/.test(t))return"5 to 7 pm";return""}
+function getPhone(t){const d=t.replace(/\D/g,'');return d.length>=10?`(${d.slice(-10,-7)}) ${d.slice(-7,-4)}-${d.slice(-4)}`:""}
+function getName(raw){const m=raw.match(/(?:my name is|this is|i am|i'm|name's)\s+([a-z][a-z'\-]+(?:\s+[a-z][a-z'\-]+)?)/i);if(m)return m[1].split(' ').map(cap).join(' ');const w=raw.trim().replace(/[.!,]/g,'').split(/\s+/);return w.length<=3&&/^[a-z]/i.test(w[0])?w.map(cap).join(' '):""}
+function getAddr(raw){const m=raw.match(/\b\d{1,6}\s+[a-z0-9][a-z0-9 .'\-]{2,40}/i);return m?m[0].replace(/[.,]$/,'').split(' ').map(cap).join(' '):""}
+function jobOf(t){return /tune|maintenance/.test(t)?(/furnace|heat/.test(t)?'Furnace tune-up':'AC tune-up'):/\b(ac|a\/c|air condition|cooling|not cool)/.test(t)?'AC repair':/\b(furnace|heat|heater not|no heat)/.test(t)&&!/water heater/.test(t)?'Furnace repair':/water heater|hot water/.test(t)?'Water heater':/drain|clog|toilet|backed up/.test(t)?'Drain cleaning':/tune|maintenance/.test(t)?'Tune-up':/leak|pipe|burst|flood/.test(t)?'Leak / pipe repair':/estimate|quote|replace|install/.test(t)?'Estimate':'Service visit'}
+
+async function reply(raw){
+  const t=raw.toLowerCase();
+  if(/\b(bye|goodbye|that's all|thats all|nothing else|no thanks)\b/.test(t)){await say(`Thanks for calling ${C.name}${first()?', '+first():''}. Have a good night!`);end();return}
+  const ph=getPhone(raw);if(ph)S.phone=ph;
+  if(/\b(gas smell|smell gas|smells like gas|gas leak|carbon monoxide|co alarm)\b/.test(t)){S.urgent=true;S.reason='SAFETY: possible gas leak';S.notes.push('told caller to leave home and call 911');await say("Please leave the house right now, don't switch anything on or off, and call 911 or your gas company from outside. Once you're safe, we can send a tech. What's your name?");S.flow='name';return}
+  if(!S.urgent&&/\b(burst|flood|flooding|water everywhere|leaking|leak|no heat|no hot water|not cooling|stopped working|not working|broke|broken|backed up|overflow|emergency)\b/.test(t)){S.urgent=true;S.reason='EMERGENCY: '+jobOf(t);const d=new Date();d.setMinutes(d.getMinutes()+60);S.day='Today';S.time=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});S.flow='name';let tip=/burst|flood|leak|water everywhere|overflow/.test(t)?"First, turn the shut-off valve under the sink, or the main water valve, to the right to stop the water. ":"";await say(`${tip}I'm sorry about that. I can have a technician there in about an hour, by ${S.time}. Can I get your name?`);return}
+  if(S.flow){
+    if(S.flow==='name'){const n=getName(raw);if(n){S.name=n;if(S.day&&S.time){S.flow='phone';await say(`Thanks, ${first()}. What's the best phone number to reach you?`)}else{S.flow='day';await say(`Thanks, ${first()}. What day works best? We book Monday to Saturday.`)}}else await say("Sorry, could I get your first and last name?");return}
+    if(S.flow==='day'){const d=getDay(t);if(d==='Sunday'&&!S.urgent){await say("On Sunday we only go out for emergencies. Would Monday work?");return}if(d){S.day=d;const tm=getTime(t);if(tm){S.time=tm;S.flow='phone';await say(`${d}, ${tm} works. What's the best phone number to reach you?`)}else{S.flow='time';await say(`${d} works. I have arrival windows of 8 to 10 am, 1 to 3 pm or 5 to 7 pm. Which is best?`)}}else await say("Which day would you like? For example, Tuesday or tomorrow.");return}
+    if(S.flow==='time'){const tm=getTime(t);if(tm){S.time=tm;S.flow='phone';await say(`Great, ${S.day}, ${tm}. What's the best phone number to reach you?`)}else await say("I have 8 to 10 am, 1 to 3 pm or 5 to 7 pm. Which would you like?");return}
+    if(S.flow==='phone'){if(S.phone){S.flow='addr';await say("Got it. And what's the service address?")}else await say("Could you say the full 10-digit number?");return}
+    if(S.flow==='addr'){const a=getAddr(raw);if(a){S.addr=a;S.flow=null;await say(S.urgent?`Thanks, ${first()}. A technician is on the way to ${a} and should arrive by ${S.time}. They'll call ${S.phone} when they're close. Anything else?`:`You're all set, ${first()}: ${S.reason.toLowerCase()} at ${a} on ${S.day}, ${S.time}. We'll text ${S.phone} when the tech is on the way. Anything else?`)}else await say("Could I get the street number and street name?");return}
+  }
+  const city=C.area.find(c=>t.includes(c));
+  if(city||/\b(area|come to|come out to|serve|service area|do you go|zip)\b/.test(t)){S.notes.push(city?`in ${city.split(' ').map(cap).join(' ')}`:'asked about service area');await say(city?`Yes, we cover ${city.split(' ').map(cap).join(' ')}. Would you like to book a visit?`:"We cover Austin, Round Rock, Cedar Park, Pflugerville, Georgetown and nearby. What city are you in?");return}
+  if(/\b(book|appointment|schedule|come out|someone out|send someone|tune|tune-up|maintenance|estimate|quote|install|replace)\b/.test(t)){S.reason=jobOf(t);S.flow='name';await say(`I'd be happy to book that. Can I get your first and last name?`);return}
+  if(/\b(open|hours|close|closing|24|sunday|weekend|night)\b/.test(t)){await say(`${C.hours}. Would you like to book a visit?`);return}
+  if(/\b(financing|finance|payment plan|warranty|guarantee)\b/.test(t)){S.notes.push('asked about financing/warranty');await say("We offer financing on new systems, and every repair comes with a one-year parts and labor warranty. Would you like a free estimate?");return}
+  const pk=Object.keys(C.price).find(k=>t.includes(k)||(k==='tune'&&/maintenance/.test(t))||(k==='ac'&&/\bac\b|air condition/.test(t)));
+  if(pk||/\b(price|cost|how much|charge|fee|rate)\b/.test(t)){if(pk)S.notes.push(`asked price: ${pk}`);await say(pk?`${C.price[pk]}. Would you like to book a visit?`:`${C.price['service call']}. What do you need help with?`);return}
+  if(/\b(yes|yeah|sure|please|ok|okay)\b/.test(t)&&!S.flow){S.reason=S.reason||'Service visit';S.flow='name';await say("Great. Can I get your first and last name?");return}
+  if(/\b(hi|hello|hey)\b/.test(t)){await say("Hi! How can I help you today?");return}
+  S.notes.push(`question: "${raw.slice(0,60)}"`);
+  await say("Good question. I'll have a technician call you back about that. Could I get your name?");if(!S.name)S.flow='name';
+}
+
+async function handle(raw){if(!raw.trim()||busy)return;if(!S.active)await start();busy=true;add('me',raw);summary();await reply(raw);summary();busy=false}
+async function start(){if(S.active)return;S.active=true;$('call').classList.add('on');sec=0;timerId=setInterval(()=>{sec++;$('time').textContent=`${String(sec/60|0).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`},1000);$('start').textContent='End call';await say(`Thanks for calling ${C.name}. How can I help you today?`)}
+function end(){S.active=false;clearInterval(timerId);$('call').classList.remove('on');$('start').textContent='Start call';if(S.name||S.notes.length)add('ai','Call ended. Summary texted to the owner.')}
+function reset(){end();if('speechSynthesis'in window)speechSynthesis.cancel();S=fresh();log.innerHTML='<p class="empty" id="empty">Press <b>Start call</b>, then speak with the mic or type below.</p>';$('time').textContent='00:00';summary()}
+
+$('form').addEventListener('submit',e=>{e.preventDefault();const v=inp.value;inp.value='';handle(v)});
+$('start').addEventListener('click',()=>S.active?end():start());
+$('reset').addEventListener('click',reset);
+$('voice').addEventListener('click',e=>{voiceOn=!voiceOn;e.target.textContent='Voice: '+(voiceOn?'on':'off');e.target.setAttribute('aria-pressed',voiceOn);if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel()});
+$('play').addEventListener('click',async()=>{reset();const lines=["Hi, do you come out to Round Rock?","How much is a service call?","OK. My AC stopped working and it's really hot in here.","My name is Mike Ross","It's 512 555 0148","418 Oak Street","No, that's all. Thanks, bye"];await start();for(const l of lines){await new Promise(r=>setTimeout(r,700));if(!S.active)return;await handle(l)}});
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){$('mic').disabled=true;$('mic').title='Voice input works in Chrome; type instead'}
+else{const rec=new SR();rec.lang='en-US';rec.interimResults=false;let on=false;
+  rec.onresult=e=>handle(e.results[0][0].transcript);
+  rec.onend=()=>{on=false;$('mic').classList.remove('rec')};
+  rec.onerror=()=>{on=false;$('mic').classList.remove('rec');inp.placeholder='Mic not available here, type instead…'};
+  $('mic').addEventListener('click',()=>{if(on){rec.stop();return}if('speechSynthesis'in window)speechSynthesis.cancel();try{rec.start();on=true;$('mic').classList.add('rec')}catch(_){}})}
+if('speechSynthesis'in window)speechSynthesis.getVoices();
+summary();
+}</script>
+</body></html>
