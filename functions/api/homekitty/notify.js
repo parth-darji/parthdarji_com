@@ -105,7 +105,7 @@ export async function onRequestPost({ request: req, env }) {
             message: {
               token: r.token,
               notification: msg,
-              data: { hid, type: ev.type, eventId },
+              data: { hid, type: ev.type, eventId, ref: String(ev.expenseId || '') },
               apns: { payload: { aps: { sound: 'default' } } },
               android: { priority: 'high' },
             },
