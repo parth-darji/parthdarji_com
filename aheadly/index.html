@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aheadly: Quarterly Estimated Tax Tracker for 1099 Workers</title>
 <meta name="description" content="Aheadly shows freelancers and 1099 workers what to set aside from every payment and what to pay the IRS before each quarterly due date. No account, no bank login.">
+<meta name="apple-itunes-app" content="app-id=6838603879">
 <link rel="canonical" href="https://parthdarji.com/aheadly/">
 <meta name="theme-color" content="#12110F" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F7F3EC" media="(prefers-color-scheme: light)">
@@ -19,7 +20,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=15">
 <style>:root{--brand:#B85F0E;--brand-ink:#9A4F0B;--brand-soft:#F6E3C9;--on-brand:#fff}@media (prefers-color-scheme:dark){:root{--brand:#F0A04B;--brand-ink:#F0A04B;--brand-soft:#3B2A16;--on-brand:#1A1206}}.hero h1{font-family:"New York",Georgia,serif}</style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","name":"Aheadly: Quarterly Tax Tracker","operatingSystem":"iOS","applicationCategory":"FinanceApplication","description":"Track 1099 income, see what to set aside from each payment, and what to pay the IRS before each quarterly estimated tax due date.","author":{"@type":"Person","name":"Parth Darji","url":"https://parthdarji.com/"}},
+{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","name":"Aheadly: Quarterly Tax Tracker","operatingSystem":"iOS","installUrl":"https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&ct=aheadly&mt=8","applicationCategory":"FinanceApplication","description":"Track 1099 income, see what to set aside from each payment, and what to pay the IRS before each quarterly estimated tax due date.","author":{"@type":"Person","name":"Parth Darji","url":"https://parthdarji.com/"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"When are quarterly estimated taxes due?","acceptedAnswer":{"@type":"Answer","text":"For most people: April 15, June 15, September 15 and January 15 of the next year. If a date falls on a weekend or holiday, it moves to the next business day."}},
 {"@type":"Question","name":"Does Aheadly connect to my bank?","acceptedAnswer":{"@type":"Answer","text":"No. You type in what clients pay you. There is no account, no bank login and no server; your numbers stay on your iPhone."}},
@@ -34,7 +35,7 @@
     <nav class="nav">
       <a class="opt" href="/tools/quarterly-estimated-tax-calculator">Quarterly tax calculator</a>
       <a class="opt" href="/tools/1099-tax-calculator">1099 tax calculator</a>
-      <a class="btn" href="#notify">Get notified</a>
+      <a class="btn" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=aheadly&amp;mt=8">Get the app</a>
     </nav>
   </div>
 </header>
@@ -47,7 +48,7 @@
         <h1>Know what to pay the IRS before every quarterly due date.</h1>
         <p class="lede">Paid on a 1099? Nobody takes tax out for you. Aheadly shows how much of each payment to set aside, and exactly what to send the IRS by April 15, June 15, September 15 and January 15.</p>
         <div class="cta-row">
-          <a class="btn big" href="#notify">Get notified at launch</a>
+          <a class="btn big" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=aheadly&amp;mt=8">Download on the App Store</a>
           <a class="btn ghost big" href="/tools/quarterly-estimated-tax-calculator">Try the free calculator</a>
         </div>
         <p class="fine">iPhone · No account · No bank login · Not tax advice</p>
@@ -111,32 +112,11 @@
     </div>
   </section>
 
-  <section id="notify">
+  <section>
     <div class="wrap read">
-      <h2>Get one email at launch</h2>
-      <p style="color:var(--muted)">Aheadly is in testing now. Leave your email and you'll hear once, when it's on the App Store.</p>
-      <form class="tool" id="wl" style="margin-top:22px" novalidate>
-  <p style="margin:0 0 6px"><strong>Get one email when Aheadly is on the App Store.</strong> No spam, no sharing.</p>
-  <div class="row"><div class="field"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" required placeholder="you@example.com"></div></div>
-  <input type="text" name="website" id="wl-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-  <button class="btn" type="submit">Tell me when it's ready</button>
-  <p class="fine" id="wl-msg" aria-live="polite" style="margin-top:10px">Used only for that launch email. To be removed, write to hello@parthdarji.com. <a href="/tools/privacy">Privacy</a></p>
-</form>
-<script>
-(function () {
-  var f = document.getElementById('wl'), m = document.getElementById('wl-msg'), e = document.getElementById('wl-email');
-  f.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    if (!e.checkValidity()) { m.textContent = 'Please enter a valid email address.'; e.focus(); return; }
-    var b = f.querySelector('button'); b.disabled = true; m.textContent = 'Saving\u2026';
-    fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: e.value, list: '1099-app', website: document.getElementById('wl-web').value }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function (j) { if (j.ok) { f.innerHTML = '<p style="margin:0"><strong>Thanks, you\u2019re on the list.</strong> I\u2019ll email you once, when the app is ready.</p>'; } else { m.textContent = j.error || 'Something went wrong. Please try again.'; b.disabled = false; } })
-      .catch(function () { m.textContent = 'Couldn\u2019t connect. Please try again.'; b.disabled = false; });
-  });
-})();
-</script>
-
+      <h2>Ready for January 15?</h2>
+      <p style="color:var(--muted)">The last estimated tax payment for 2026 is due January 15, 2027. Set up Aheadly in three questions and see your number.</p>
+      <div class="cta-row"><a class="btn big" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=aheadly&amp;mt=8">Download on the App Store</a></div>
     </div>
   </section>
 
