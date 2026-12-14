@@ -15,6 +15,10 @@ const TEMPLATES = {
   loanAsked: (e, by) => ({ title: 'Borrow & Lend', body: `${by} sent you a loan request${money(e.amount)}` }),
   loanAnswered: (_e, by) => ({ title: 'Borrow & Lend', body: `${by} answered your loan request` }),
   loanMoney: (e, by) => ({ title: 'Borrow & Lend', body: `${by} says they sent you${money(e.amount)}. Confirm when you see it.` }),
+  billAssigned: (e, by) => ({ title: 'A bill for you to pay', body: `${by} set up ${e.name || 'a bill'}${money(e.amount)} for you to pay. Accept or decline it.` }),
+  billAccepted: (e, by) => ({ title: 'Bill accepted', body: `${by} accepted ${e.name || 'your bill'}` }),
+  billDeclined: (e, by) => ({ title: 'Bill declined', body: `${by} declined ${e.name || 'your bill'}. See why.` }),
+  billStopAsk: (e, by) => ({ title: 'Asked to stop a bill', body: `${by} asks you to stop ${e.name || 'a bill'}. See why.` }),
   settleReminder: () => ({ title: 'Settle-up soon', body: 'The monthly settle-up is coming. Check what you pay or get.' }),
 };
 
