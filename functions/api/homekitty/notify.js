@@ -19,6 +19,9 @@ const TEMPLATES = {
   billAccepted: (e, by) => ({ title: 'Bill accepted', body: `${by} accepted ${e.name || 'your bill'}` }),
   billDeclined: (e, by) => ({ title: 'Bill declined', body: `${by} declined ${e.name || 'your bill'}. See why.` }),
   billStopAsk: (e, by) => ({ title: 'Asked to stop a bill', body: `${by} asks you to stop ${e.name || 'a bill'}. See why.` }),
+  needAdded: (e, by) => ({ title: 'Home needs', body: `${by} added ${e.name || 'something'} to the list` }),
+  needUrgent: (e, by) => ({ title: 'Needed today', body: `${by} needs ${e.name || 'something'} today` }),
+  needBought: (e, by) => ({ title: 'Bought', body: `${by} bought ${e.name || 'it'}` }),
   settleReminder: () => ({ title: 'Settle-up soon', body: 'The monthly settle-up is coming. Check what you pay or get.' }),
 };
 
