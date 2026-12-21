@@ -22,8 +22,18 @@ const TEMPLATES = {
   needAdded: (e, by) => ({ title: 'Home needs', body: `${by} added ${e.name || 'something'} to the list` }),
   needUrgent: (e, by) => ({ title: 'Needed today', body: `${by} needs ${e.name || 'something'} today` }),
   needBought: (e, by) => ({ title: 'Bought', body: `${by} bought ${e.name || 'it'}` }),
+  mealAdded: (e, by) => ({ title: 'What to cook', body: `${by} added ${e.name || 'a dish'}${mealWhen(e.meal)}` }),
   settleReminder: () => ({ title: 'Settle-up soon', body: 'The monthly settle-up is coming. Check what you pay or get.' }),
 };
+
+/** "2026-12-22_dinner" -> " for dinner tomorrow" (India time). */
+function mealWhen(meal, now = Date.now()) {
+  const m = /^(\d{4}-\d{2}-\d{2})_(lunch|dinner)$/.exec(meal || '');
+  if (!m) return '';
+  const day = (ms) => new Date(ms + 5.5 * 3600e3).toISOString().slice(0, 10);
+  const when = m[1] === day(now) ? ' today' : m[1] === day(now + 864e5) ? ' tomorrow' : '';
+  return ` for ${m[2]}${when}`;
+}
 
 function money(paise) {
   if (typeof paise !== 'number' || !Number.isFinite(paise)) return '';
@@ -112,7 +122,7 @@ export async function onRequestPost({ request: req, env }) {
             message: {
               token: r.token,
               notification: msg,
-              data: { hid, type: ev.type, eventId, ref: String(ev.expenseId || '') },
+              data: { hid, type: ev.type, eventId, ref: String(ev.expenseId || ev.meal || '') },
               apns: { payload: { aps: { sound: 'default' } } },
               android: { priority: 'high' },
             },
