@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=17">
+<link rel="stylesheet" href="/assets/site.css?v=18">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -98,22 +98,16 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="30" height="30" style="border-radius:50%">Parth Darji</a>
-    <nav class="nav">
-      <a href="/#apps">Apps</a>
-      <a href="/tools/">Tools</a>
-      <a href="/hsa/">HSA guides</a>
-    </nav>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+</div></header>
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>2026 donation deduction calculator</h1>
 <p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 26, 2026</p>
-<div class="tldr"><strong>In short</strong>From tax year 2026, people who take the standard deduction can deduct cash gifts to qualified charities up to <strong>$1,000</strong>, or <strong>$2,000</strong> if married filing jointly. Enter your gifts to see how much counts.</div>
+
 <style>.wx td:last-child{text-align:right;white-space:nowrap}</style>
 <div class="tool" id="dc">
   <div class="row">
@@ -127,6 +121,7 @@
   </div>
   <div id="out" aria-live="polite"></div>
 </div>
+<div class="tldr"><strong>In short</strong>From tax year 2026, people who take the standard deduction can deduct cash gifts to qualified charities up to <strong>$1,000</strong>, or <strong>$2,000</strong> if married filing jointly. Enter your gifts to see how much counts.</div>
 <p class="note">Cash means check, card, bank transfer or online payment. The charity must be a qualified organization: check it with the <a href="https://apps.irs.gov/app/eos/" rel="noopener">IRS Tax Exempt Organization Search</a>. This shows the deduction, not your tax savings, which depend on your tax bracket.</p>
 <h2>What counts and what doesn't</h2>
 <p>Read the full rules in the <a href="/tools/charitable-deduction-2026-non-itemizers">2026 charitable deduction guide</a>, and keep the right proof for each gift: <a href="/tools/donation-receipt-requirements">donation receipt requirements</a>.</p>
@@ -160,7 +155,7 @@
 <div class="cards"><a class="card" href="/tools/january-15-estimated-tax-payment"><h3>January 15, 2027 estimated tax payment</h3><p>The last 2026 quarterly payment: who pays, how much, how to pay, the Feb 1 exception, and a calendar reminder.</p></a><a class="card" href="/tools/charitable-deduction-2026-non-itemizers"><h3>2026 charitable deduction if you don't itemize</h3><p>The new $1,000 / $2,000 deduction for cash gifts in 2026, what qualifies, what doesn't, and the records to keep.</p></a><a class="card" href="/tools/donation-receipt-requirements"><h3>Donation receipt requirements (IRS)</h3><p>What a donation receipt must show, the $250 acknowledgment rule, the $75 quid pro quo rule, and the deadline.</p></a><a class="card" href="/tools/form-8283-explained"><h3>Form 8283 explained</h3><p>When you need Form 8283 for donated goods, Section A vs Section B, and the records to keep.</p></a></div><script>
 (function () {
   if (/[?&]embed=1/.test(location.search)) return;
-  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
   var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
   bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
   function draw() {
@@ -171,7 +166,7 @@
       var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
       if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
     });
-    bar.hidden = !cur; if (!cur) return;
+    bar.hidden = !cur || !used; if (bar.hidden) return;
     var p = cur.previousElementSibling;
     lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
     bar.style.marginBottom = off + 'px';
@@ -179,7 +174,7 @@
   function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
   bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, ask); });
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, function (v) { if (v.target.closest && v.target.closest(e === 'click' ? '.tool button' : '.tool')) used = true; ask(); }); });
   if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
   ask();
 })();

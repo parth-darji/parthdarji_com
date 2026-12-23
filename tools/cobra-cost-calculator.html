@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=17">
+<link rel="stylesheet" href="/assets/site.css?v=18">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -114,22 +114,16 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="30" height="30" style="border-radius:50%">Parth Darji</a>
-    <nav class="nav">
-      <a href="/#apps">Apps</a>
-      <a href="/tools/">Tools</a>
-      <a href="/hsa/">HSA guides</a>
-    </nav>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+</div></header>
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>COBRA cost calculator</h1>
 <p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 23, 2026</p>
-<div class="tldr"><strong>In short</strong>With COBRA you keep your work health plan, but you pay the whole premium: your share plus what your employer paid, plus up to 2% for admin. Based on 2026 average premiums, that is about <strong>$833 a month for one person</strong> or <strong>$2,406 for a family</strong>. Coverage usually lasts up to 18 months.</div>
+
 <div class="tool" id="cb">
   <p class="fine" style="margin:0 0 8px">Don't know your numbers? Start with the 2026 average: <button class="chip" type="button" id="avg1">One person</button> <button class="chip" type="button" id="avgf">Family</button></p>
   <div class="row">
@@ -145,6 +139,7 @@
   <p class="fine" id="sub"></p>
 </div>
 <aside class="promo appcard"><img src="/images/apps/shoeboxhsa-192.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>ShoeboxHSA</strong> · Paying COBRA from your HSA? Keep every premium receipt with ShoeboxHSA.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-cobra-cost-calculator&amp;mt=8">Get ShoeboxHSA for iPhone</a> <a class="how" href="/shoeboxhsa/">See how it works</a></div></aside>
+<div class="tldr"><strong>In short</strong>With COBRA you keep your work health plan, but you pay the whole premium: your share plus what your employer paid, plus up to 2% for admin. Based on 2026 average premiums, that is about <strong>$833 a month for one person</strong> or <strong>$2,406 for a family</strong>. Coverage usually lasts up to 18 months.</div>
 <p class="note">Find the employer's share on your benefits statement or W-2 (Box 12, code DD shows the total yearly cost of coverage). Disability extensions can cost up to 150% for the extra months. An estimate; your COBRA notice shows the real price.</p>
 <h2>How much is COBRA insurance on average?</h2>
 <p>These are the 2026 average premiums for job-based plans from the KFF employer survey, plus the 2% fee. Your own plan can cost much more or less.</p>
@@ -197,7 +192,7 @@
 </details><script>
 (function () {
   if (/[?&]embed=1/.test(location.search)) return;
-  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
   var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
   bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
   function draw() {
@@ -208,7 +203,7 @@
       var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
       if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
     });
-    bar.hidden = !cur; if (!cur) return;
+    bar.hidden = !cur || !used; if (bar.hidden) return;
     var p = cur.previousElementSibling;
     lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
     bar.style.marginBottom = off + 'px';
@@ -216,7 +211,7 @@
   function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
   bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, ask); });
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, function (v) { if (v.target.closest && v.target.closest(e === 'click' ? '.tool button' : '.tool')) used = true; ask(); }); });
   if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
   ask();
 })();

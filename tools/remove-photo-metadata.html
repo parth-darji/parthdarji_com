@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=17">
+<link rel="stylesheet" href="/assets/site.css?v=18">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -90,29 +90,24 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="30" height="30" style="border-radius:50%">Parth Darji</a>
-    <nav class="nav">
-      <a href="/#apps">Apps</a>
-      <a href="/tools/">Tools</a>
-      <a href="/hsa/">HSA guides</a>
-    </nav>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+</div></header>
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Remove photo location and metadata</h1>
 <p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 23, 2026</p>
 <p class="tldr"><strong>Private by design</strong>Your photos never leave this device: everything happens inside your browser, and nothing is uploaded to any server. Once you've opened this page, it even works offline.</p>
-<p>Photos from phones often hide the exact GPS location where they were taken, plus the camera model and time. Anyone you send the original file to can read it. This tool makes a clean copy without that data.</p>
+
 <div class="tool" id="rm">
   <div class="field"><label for="files">Choose photos (JPG, PNG, WebP)</label><input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple></div>
   <div class="cta-row"><button class="btn big" type="button" id="go" disabled>Remove metadata</button></div>
   <p class="fine" id="msg" aria-live="polite">Choose one or more photos.</p>
   <div class="results" id="out"></div>
 </div>
+<p>Photos from phones often hide the exact GPS location where they were taken, plus the camera model and time. Anyone you send the original file to can read it. This tool makes a clean copy without that data.</p>
 <p class="note">The clean copy is re-saved at high quality, so it looks the same but contains only the picture. Rotation is applied to the pixels so photos don't end up sideways. Many apps (like iMessage, WhatsApp) strip some data already, but email and file sharing usually keep it.</p>
 <p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=17">
+<link rel="stylesheet" href="/assets/site.css?v=18">
 <script>
 (function () { if (!/[?&]embed=1/.test(location.search)) return;
   document.documentElement.classList.add('embed');
@@ -97,16 +97,10 @@
 </head>
 <body class="shoebox">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/shoeboxhsa/"><img src="/images/apps/shoeboxhsa-192.webp" alt="" width="30" height="30">ShoeboxHSA</a>
-    <nav class="nav">
-      <a class="opt" href="/hsa/">HSA guides</a>
-      <a class="opt" href="/hsa/eligible-expenses">Is it eligible?</a>
-      <a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=hsa-hsa-vs-ppo-calculator&amp;mt=8">Get the app</a>
-    </nav>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a><a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=hsa-hsa-vs-ppo-calculator&amp;mt=8">Get ShoeboxHSA</a></nav>
+</div></header>
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/hsa/">HSA guides</a></div>
@@ -176,7 +170,7 @@
 </details><script>
 (function () {
   if (/[?&]embed=1/.test(location.search)) return;
-  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
   var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
   bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
   function draw() {
@@ -187,7 +181,7 @@
       var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
       if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
     });
-    bar.hidden = !cur; if (!cur) return;
+    bar.hidden = !cur || !used; if (bar.hidden) return;
     var p = cur.previousElementSibling;
     lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
     bar.style.marginBottom = off + 'px';
@@ -195,7 +189,7 @@
   function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
   bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, ask); });
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, function (v) { if (v.target.closest && v.target.closest(e === 'click' ? '.tool button' : '.tool')) used = true; ask(); }); });
   if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
   ask();
 })();

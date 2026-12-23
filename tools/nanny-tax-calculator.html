@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=17">
+<link rel="stylesheet" href="/assets/site.css?v=18">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -98,22 +98,16 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="30" height="30" style="border-radius:50%">Parth Darji</a>
-    <nav class="nav">
-      <a href="/#apps">Apps</a>
-      <a href="/tools/">Tools</a>
-      <a href="/hsa/">HSA guides</a>
-    </nav>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+</div></header>
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Nanny tax calculator 2026</h1>
 <p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 4, 2026</p>
-<div class="tldr"><strong>In short</strong>If you pay one household worker <strong>$3,000 or more</strong> in cash wages in 2026, you owe 7.65% Social Security and Medicare and they owe 7.65%. FUTA adds up to 0.6% of the first $7,000. Enter the pay below to see the numbers.</div>
+
 <style>.wx td:last-child{text-align:right;white-space:nowrap}.q{border:0;padding:0;margin:0 0 14px}.q legend{font-weight:600;margin-bottom:6px}.q label{display:block;padding:6px 0}</style>
 <div class="tool" id="nc">
   <div class="row">
@@ -123,6 +117,7 @@
   </div>
   <div id="out" aria-live="polite"></div>
 </div>
+<div class="tldr"><strong>In short</strong>If you pay one household worker <strong>$3,000 or more</strong> in cash wages in 2026, you owe 7.65% Social Security and Medicare and they owe 7.65%. FUTA adds up to 0.6% of the first $7,000. Enter the pay below to see the numbers.</div>
 <p class="note">Uses 2026 federal rates from IRS Publication 926: Social Security 6.2% each side (up to $184,500 of wages), Medicare 1.45% each side, FUTA 6% of the first $7,000 with up to a 5.4% credit for paying state unemployment. Doesn't include state taxes, the 0.9% Additional Medicare Tax over $200,000, or income tax withholding (optional if you both agree).</p>
 <h2>Who doesn't count</h2>
 <p>Don't count wages you pay to your spouse, your child under 21, your parent (with exceptions), or anyone under 18 at any time in 2026 unless household work is their main job. Not sure? Use <a href="/tools/do-i-owe-nanny-tax">Do I owe nanny tax?</a></p>
@@ -191,7 +186,7 @@
 <div class="cards"><a class="card" href="/tools/do-i-owe-nanny-tax"><h3>Do I owe nanny tax?</h3><p>Answer four questions to see whether 2026 household employment taxes apply to you.</p></a><a class="card" href="/tools/nanny-w2-schedule-h-guide"><h3>Nanny W-2 and Schedule H guide</h3><p>Step by step: EIN, W-2, W-3 and Schedule H for a nanny or caregiver, with 2027 dates.</p></a><a class="card" href="/tools/w-2-vs-1099-taxes"><h3>W-2 vs 1099: how your taxes differ</h3><p>Employee or contractor: who withholds tax, the 15.3% self-employment tax, quarterly payments and what you can deduct.</p></a><a class="card" href="/tools/hsa-first-year-guide"><h3>Your first year with an HSA (2026)</h3><p>New to an HSA? Who can contribute, the 2026 limits, the last-month rule and its testing period, and why to save receipts from day one.</p></a></div><script>
 (function () {
   if (/[?&]embed=1/.test(location.search)) return;
-  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
   var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
   bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
   function draw() {
@@ -202,7 +197,7 @@
       var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
       if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
     });
-    bar.hidden = !cur; if (!cur) return;
+    bar.hidden = !cur || !used; if (bar.hidden) return;
     var p = cur.previousElementSibling;
     lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
     bar.style.marginBottom = off + 'px';
@@ -210,7 +205,7 @@
   function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
   bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, ask); });
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, function (v) { if (v.target.closest && v.target.closest(e === 'click' ? '.tool button' : '.tool')) used = true; ask(); }); });
   if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
   ask();
 })();

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=17">
+<link rel="stylesheet" href="/assets/site.css?v=18">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -106,22 +106,16 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="30" height="30" style="border-radius:50%">Parth Darji</a>
-    <nav class="nav">
-      <a href="/#apps">Apps</a>
-      <a href="/tools/">Tools</a>
-      <a href="/hsa/">HSA guides</a>
-    </nav>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+</div></header>
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>No tax on overtime calculator</h1>
 <p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 23, 2026</p>
-<div class="tldr"><strong>In short</strong>For tax years 2025 through 2028, you can deduct the extra "half" part of overtime pay required by federal law (the premium above your regular rate), up to $12,500 a year, or $25,000 if married filing jointly. It shrinks above $150,000 of income ($300,000 joint). It lowers federal income tax only.</div>
+
 <div class="tool" id="ot">
   <div class="row">
     <div class="field"><label for="rate">Regular hourly rate ($)</label><input id="rate" type="number" min="0" step="0.5" value="28" inputmode="decimal"></div>
@@ -135,6 +129,7 @@
   <div class="big-number" id="ded" aria-live="polite">$0</div>
   <p class="fine" id="sub"></p>
 </div>
+<div class="tldr"><strong>In short</strong>For tax years 2025 through 2028, you can deduct the extra "half" part of overtime pay required by federal law (the premium above your regular rate), up to $12,500 a year, or $25,000 if married filing jointly. It shrinks above $150,000 of income ($300,000 joint). It lowers federal income tax only.</div>
 <p class="note">An estimate based on IRS guidance as of November 2026. Only overtime required by the Fair Labor Standards Act counts, and only the premium part: for time-and-a-half, that's the extra half. Double time still counts as the half. Overtime from union contracts or state law beyond the federal rule may not count. Social Security, Medicare and most state income taxes still apply.</p>
 <h2>How it's calculated</h2>
 <ol class="steps">
@@ -172,7 +167,7 @@
 </details><script>
 (function () {
   if (/[?&]embed=1/.test(location.search)) return;
-  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
   var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
   bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
   function draw() {
@@ -183,7 +178,7 @@
       var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
       if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
     });
-    bar.hidden = !cur; if (!cur) return;
+    bar.hidden = !cur || !used; if (bar.hidden) return;
     var p = cur.previousElementSibling;
     lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
     bar.style.marginBottom = off + 'px';
@@ -191,7 +186,7 @@
   function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
   bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, ask); });
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, function (v) { if (v.target.closest && v.target.closest(e === 'click' ? '.tool button' : '.tool')) used = true; ask(); }); });
   if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
   ask();
 })();

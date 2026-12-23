@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=17">
+<link rel="stylesheet" href="/assets/site.css?v=18">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -98,22 +98,16 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="30" height="30" style="border-radius:50%">Parth Darji</a>
-    <nav class="nav">
-      <a href="/#apps">Apps</a>
-      <a href="/tools/">Tools</a>
-      <a href="/hsa/">HSA guides</a>
-    </nav>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+</div></header>
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Florida nursing CE checker</h1>
 <p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 1, 2026</p>
-<div class="tldr"><strong>In short</strong>Florida RNs need <strong>24 hours</strong> each two-year renewal. Medical errors, laws and rules, and human trafficking are due <strong>every</strong> renewal; recognizing impairment <strong>every other</strong> renewal; domestic violence <strong>every third</strong>, on top of the 24. HIV/AIDS is a one-time course before your first renewal.</div>
+
 <div class="tool" id="fc">
   <div class="row">
     <div class="field"><label for="rn">This renewal is my…</label><select id="rn"><option value="1">1st renewal</option><option value="2">2nd renewal</option><option value="3" selected>3rd renewal</option><option value="4">4th renewal</option><option value="5">5th renewal</option><option value="6">6th renewal</option><option value="7">7th renewal</option><option value="8">8th renewal</option><option value="9">9th renewal</option><option value="10">10th renewal</option><option value="11">11th renewal</option><option value="12">12th renewal</option></select></div>
@@ -121,6 +115,7 @@
   </div>
   <div id="out" aria-live="polite"></div>
 </div>
+<div class="tldr"><strong>In short</strong>Florida RNs need <strong>24 hours</strong> each two-year renewal. Medical errors, laws and rules, and human trafficking are due <strong>every</strong> renewal; recognizing impairment <strong>every other</strong> renewal; domestic violence <strong>every third</strong>, on top of the 24. HIV/AIDS is a one-time course before your first renewal.</div>
 <p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <h2>The Florida RN requirements</h2>
 <table class="wx"><tr><th>Course</th><th>Hours</th><th>How often</th></tr>
@@ -172,7 +167,7 @@
 <div class="cards"><a class="card" href="/tools/nurse-ce-log-template"><h3>Nurse CE log template</h3><p>Free nursing CE log: add your courses and download a spreadsheet (CSV) or print it.</p></a><a class="card" href="/tools/nursing-ce-audit-checklist"><h3>Nursing CE audit checklist</h3><p>Picked for a nursing CE audit? What boards ask for, what a certificate must show and how long to keep records.</p></a><a class="card" href="/tools/embed-calculators"><h3>Embed our calculators on your site</h3><p>Free tax and money calculators for your website, and a branded business version being tested.</p></a><a class="card" href="/tools/incident-log-template"><h3>Incident log builder</h3><p>Keep a dated incident log and save it as a PDF or text file. Private, nothing is stored.</p></a></div><script>
 (function () {
   if (/[?&]embed=1/.test(location.search)) return;
-  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
   var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
   bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
   function draw() {
@@ -183,7 +178,7 @@
       var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
       if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
     });
-    bar.hidden = !cur; if (!cur) return;
+    bar.hidden = !cur || !used; if (bar.hidden) return;
     var p = cur.previousElementSibling;
     lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
     bar.style.marginBottom = off + 'px';
@@ -191,7 +186,7 @@
   function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
   bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, ask); });
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, function (v) { if (v.target.closest && v.target.closest(e === 'click' ? '.tool button' : '.tool')) used = true; ask(); }); });
   if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
   ask();
 })();

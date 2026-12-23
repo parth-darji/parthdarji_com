@@ -40,18 +40,18 @@ h2{font-size:clamp(33px,4.4vw,58px)}
 a{color:inherit}img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;z-index:9;background:var(--sf);padding:8px 14px}
-.w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;white-space:nowrap}.logo img{border-radius:50%}
-nav{display:flex;gap:clamp(14px,2.4vw,30px)}nav a{text-decoration:none;font-weight:600;font-size:17px;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}header .w{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px}[id]{scroll-margin-top:68px}
+.logo{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:-.01em;font-weight:800;text-decoration:none;white-space:nowrap}.logo img{border-radius:50%}
+nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .hero{padding-top:clamp(36px,6vw,84px)}
 .hero p{font-size:clamp(19px,1.8vw,23px);color:var(--mut);max-width:33em;margin-top:24px}
 .fan{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2vw,28px);margin-top:clamp(40px,5vw,72px);height:clamp(230px,34vw,440px);overflow:hidden;padding-top:12px}
-.fan a{display:block;transition:transform .25s ease}.fan a:nth-child(odd){margin-top:clamp(16px,4vw,54px)}.fan a:hover{transform:translateY(-10px)}
+.fan a{display:block;transition:transform .25s ease}.fan a:nth-child(odd){margin-top:clamp(16px,4vw,54px)}.fan span{display:block;margin-bottom:10px;font-weight:700;font-size:clamp(16px,1.5vw,19px)}.fan a{text-decoration:none}.fan a:hover{transform:translateY(-10px)}
 .fan a:focus-visible{outline-offset:-4px;outline-color:var(--link)}
 .fan img,.ph img{border-radius:clamp(18px,3vw,38px);border:clamp(4px,.6vw,8px) solid #0a0c10}
 .app{background:var(--a);color:var(--c);overflow:hidden}
-.in{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:center}
+.in{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:center}
 .app:nth-of-type(even) .copy{order:2}
 .copy{padding:clamp(56px,8vw,120px) 0}
 .name{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;margin-bottom:24px}.name img{border-radius:11px}
@@ -82,22 +82,22 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mut);fon
 @media (max-width:800px){
 .in{grid-template-columns:1fr;gap:0}.app:nth-of-type(even) .copy{order:0}.copy{padding-bottom:8px}.ph{height:430px}.ph img{width:min(78%,300px)}
 .next .g,.free .g,.why .g{grid-template-columns:1fr}.free .g{gap:30px}
-.fan{grid-template-columns:repeat(4,46%);gap:12px;height:330px;overflow-x:auto;overflow-y:hidden;margin-right:-20px;scroll-snap-type:x proximity}.fan a{scroll-snap-align:start}.fan a:nth-child(odd){margin-top:22px}
-nav a{font-size:16px}}
+.fan{grid-template-columns:repeat(4,46%);gap:12px;height:330px;overflow-x:auto;overflow-y:hidden;margin-right:-20px;scroll-snap-type:x proximity}.fan a{scroll-snap-align:start}.fan a:nth-child(odd){margin-top:22px}}
+@media (max-width:420px){nav{gap:14px}nav a{font-size:15px}}
 @media (max-width:374px){header .w{flex-wrap:wrap;gap:0 12px;padding-top:10px}header nav{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="w">
-  <a class="logo" href="/"><img src="/images/logo-96.webp" alt="" width="34" height="34">Parth Darji</a>
+  <a class="logo" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
   <nav aria-label="Main"><a href="#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
 </div></header>
 <main id="main">
 <div class="hero w" id="apps">
   <h1>Small apps for the things you keep putting off.</h1>
   <p>The receipts, the quarterly taxes, the oil change. Each app does one of those jobs, does it on your iPhone, and never asks you to make an account.</p>
-  <div class="fan"><a href="#shoeboxhsa"><img src="/images/home/shoeboxhsa.webp" width="560" height="1217" alt="ShoeboxHSA" fetchpriority=high></a><a href="#aheadly"><img src="/images/home/aheadly.webp" width="560" height="1218" alt="Aheadly"></a><a href="#giveledger"><img src="/images/home/giveledger.webp" width="560" height="1218" alt="GiveLedger"></a><a href="#fuellog"><img src="/images/home/fuellog.webp" width="560" height="1217" alt="Fuel Log"></a></div>
+  <div class="fan"><a href="#shoeboxhsa"><span>ShoeboxHSA</span><img src="/images/home/shoeboxhsa.webp" width="560" height="1217" alt="" fetchpriority=high></a><a href="#aheadly"><span>Aheadly</span><img src="/images/home/aheadly.webp" width="560" height="1218" alt=""></a><a href="#giveledger"><span>GiveLedger</span><img src="/images/home/giveledger.webp" width="560" height="1218" alt=""></a><a href="#fuellog"><span>Fuel Log</span><img src="/images/home/fuellog.webp" width="560" height="1217" alt=""></a></div>
 </div>
 
 <section class="app shoebox" id="shoeboxhsa" aria-labelledby="shoeboxhsa-h">
@@ -109,7 +109,7 @@ nav a{font-size:16px}}
       <ul><li>Scan or import any receipt</li><li>See exactly what is left to claim</li><li>Share one PDF if you are ever asked</li></ul>
       <p class="act"><a class="b" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=home-shoeboxhsa&amp;mt=8">Get ShoeboxHSA free</a><a class="t" href="/shoeboxhsa/">See how it works</a></p>
     </div>
-    <div class="ph"><img src="/images/home/shoeboxhsa.webp" width="560" height="1217" alt="ShoeboxHSA home screen with the total still available to reimburse" loading="lazy"></div>
+    <div class="ph"><img src="/images/shoeboxhsa/05_ledger.webp" width="600" height="1304" alt="ShoeboxHSA receipt list with the total and which receipts are not reimbursed yet" loading="lazy"></div>
   </div>
 </section>
 <section class="app ahead" id="aheadly" aria-labelledby="aheadly-h">
@@ -121,7 +121,7 @@ nav a{font-size:16px}}
       <ul><li>Countdown to the next due date</li><li>The safe harbor amount, worked out</li><li>A log of every payment you made</li></ul>
       <p class="act"><a class="b" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=home-aheadly&amp;mt=8">Get Aheadly free</a><a class="t" href="/aheadly/">See how it works</a></p>
     </div>
-    <div class="ph"><img src="/images/home/aheadly.webp" width="560" height="1218" alt="Aheadly home screen with days left until quarterly tax is due and the amount to pay" loading="lazy"></div>
+    <div class="ph"><img src="/images/aheadly/2_add.webp" width="600" height="1304" alt="Aheadly showing how much of a new $2,400 payment to set aside for taxes" loading="lazy"></div>
   </div>
 </section>
 <section class="app give" id="giveledger" aria-labelledby="giveledger-h">
@@ -133,7 +133,7 @@ nav a{font-size:16px}}
       <ul><li>Flags gifts with a missing record</li><li>Keeps the receipt with each gift</li><li>One report for your tax preparer (Pro)</li></ul>
       <p class="act"><a class="b" href="https://apps.apple.com/app/apple-store/id6839231839?pt=128719990&amp;ct=home-giveledger&amp;mt=8">Get GiveLedger free</a><a class="t" href="/giveledger/">See how it works</a></p>
     </div>
-    <div class="ph"><img src="/images/home/giveledger.webp" width="560" height="1218" alt="GiveLedger home screen with gifts for the year and two gifts that need a record" loading="lazy"></div>
+    <div class="ph"><img src="/images/giveledger/receipt.webp" width="600" height="1304" alt="GiveLedger gift with its receipt attached and the records it needs" loading="lazy"></div>
   </div>
 </section>
 <section class="app fuel" id="fuellog" aria-labelledby="fuellog-h">
@@ -145,7 +145,7 @@ nav a{font-size:16px}}
       <ul><li>Real MPG, tank by tank</li><li>Oil, tires and registration reminders</li><li>Every repair in one logbook</li></ul>
       <p class="act"><a class="b" href="https://apps.apple.com/app/apple-store/id6842913690?pt=128719990&amp;ct=home-fuellog&amp;mt=8">Get Fuel Log free</a><a class="t" href="/fuellog/">See how it works</a></p>
     </div>
-    <div class="ph"><img src="/images/home/fuellog.webp" width="560" height="1217" alt="Fuel Log dashboard with a gauge showing 34.9 MPG and upcoming services" loading="lazy"></div>
+    <div class="ph"><img src="/images/fuellog/stats.webp" width="600" height="1304" alt="Fuel Log charts of MPG per tank and spending over six months" loading="lazy"></div>
   </div>
 </section>
 <div class="next w">
