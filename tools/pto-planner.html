@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -185,7 +185,7 @@
     document.getElementById('list').innerHTML = pick.map(function (r) {
       var takes = [], k = r.a, cost = 0;
       while (k <= r.b) { if (pto[k]) { var s0 = k; while (k <= r.b && pto[k]) k++; cost += k - s0; takes.push(s0 === k - 1 ? fmt.format(days[s0].d) : fmt.format(days[s0].d) + ' – ' + fmt.format(days[k - 1].d)); } else k++; }
-      return '<div class="item"><h3>' + r.len + ' days off: ' + fmt.format(days[r.a].d) + ' – ' + fmt.format(days[r.b].d) + ' <span class="badge ok">' + cost + (cost === 1 ? ' vacation day' : ' vacation days') + '</span></h3><p>Take ' + takes.join(' and ') + ' · around ' + r.h + '</p></div>';
+      return '<div class="item"><h3 aria-level="2">' + r.len + ' days off: ' + fmt.format(days[r.a].d) + ' – ' + fmt.format(days[r.b].d) + ' <span class="badge ok">' + cost + (cost === 1 ? ' vacation day' : ' vacation days') + '</span></h3><p>Take ' + takes.join(' and ') + ' · around ' + r.h + '</p></div>';
     }).join('') || '<p class="fine">Add at least 1 vacation day.</p>';
   }
   ['yr', 'days', 'fri'].forEach(function (i) { document.getElementById(i).addEventListener('input', run); }); run();

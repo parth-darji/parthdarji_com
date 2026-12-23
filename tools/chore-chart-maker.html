@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -118,7 +118,7 @@ Vacuum living room</textarea></div>
     </div>
     <div class="cta-row" style="margin:6px 0 18px"><button class="btn" type="button" id="rot">Rotate again</button><button class="btn big" type="button" id="pr">Print or save as PDF</button></div>
   </div>
-  <div class="doc" id="chart"></div>
+  <div class="doc" id="chart" tabindex="0" role="region" aria-label="Chore chart preview"></div>
 </div>
 <p class="note">Daily chores rotate each day so nobody is stuck with the same one; weekly chores are shared out across people. Tick the boxes when done.</p>
 <p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
@@ -129,7 +129,7 @@ Vacuum living room</textarea></div>
   function lines(id) { return document.getElementById(id).value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
   function run() {
     var who = lines('who'), ch = lines('ch'), wch = lines('wch'), wk = document.getElementById('wk').value;
-    var head = '<div class="doc-head"><h3>' + esc(document.getElementById('title').value || 'Chore chart') + '</h3><div class="r">' + (wk ? 'Week of ' + new Date(wk + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '') + '</div></div>';
+    var head = '<div class="doc-head"><h3 aria-level="2">' + esc(document.getElementById('title').value || 'Chore chart') + '</h3><div class="r">' + (wk ? 'Week of ' + new Date(wk + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '') + '</div></div>';
     if (!who.length || (!ch.length && !wch.length)) { document.getElementById('chart').innerHTML = head + '<p>Add at least one person and one chore.</p>'; return; }
     var t = '<table><tr><th>Chore</th>' + days.map(function (d) { return '<th>' + d + '</th>'; }).join('') + '</tr>';
     ch.forEach(function (c, i) {

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <script>
 (function () { if (!/[?&]embed=1/.test(location.search)) return;
   document.documentElement.classList.add('embed');
@@ -135,12 +135,12 @@
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   function num(i, d) { var v = parseFloat(el[i].value); return isFinite(v) && v >= 0 ? v : d; }
   function run() {
-    var p = num('amt', 0), a = num('yearly', 0), n = Math.min(50, Math.max(1, Math.round(num('yrs', 20)))), r = num('rate', 0) / 100;
+    var p = num('amt', 0), a = num('yearly', 0), n = Math.min(50, Math.max(1, Math.round(num('yrs', 20)))), ask = num('rate', 0), r = Math.min(15, ask) / 100;
     var v = p, put = p, series = [];
     for (var y = 1; y <= n; y++) { v = v * (1 + r) + a; put += a; series.push(v); }
     document.getElementById('fv').textContent = usd.format(v);
     document.getElementById('yrsOut').textContent = n;
-    document.getElementById('split').textContent = usd.format(put) + ' put in · ' + usd.format(Math.max(0, v - put)) + ' estimated growth';
+    document.getElementById('split').textContent = usd.format(put) + ' put in · ' + usd.format(Math.max(0, v - put)) + ' estimated growth' + (ask > 15 ? '. Uses 15% a year, the most this tool allows.' : '');
     var max = series[series.length - 1] || 1, bars = document.getElementById('bars');
     bars.innerHTML = series.map(function (s) { return '<span style="height:' + Math.max(2, s / max * 100) + '%"></span>'; }).join('');
   }

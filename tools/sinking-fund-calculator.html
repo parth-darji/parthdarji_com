@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -127,8 +127,8 @@
   var now = new Date(), ym = function (y, m) { return y + '-' + ('0' + (m + 1)).slice(-2); };
   function row(g) {
     var d = document.createElement('div'); d.className = 'row gl';
-    d.innerHTML = '<div class="field"><label>Goal</label><input type="text" class="nm" autocomplete="off"></div><div class="field"><label>Amount ($)</label><input type="number" min="0" step="50" class="am" inputmode="decimal"></div>' +
-      '<div class="field"><label>Already saved ($)</label><input type="number" min="0" step="50" class="sv" inputmode="decimal"></div><div class="field"><label>Needed by</label><input type="month" class="by"></div>' +
+    d.innerHTML = '<div class="field"><label>Goal</label><input aria-label="Goal" type="text" class="nm" autocomplete="off"></div><div class="field"><label>Amount ($)</label><input aria-label="Amount ($)" type="number" min="0" step="50" class="am" inputmode="decimal"></div>' +
+      '<div class="field"><label>Already saved ($)</label><input aria-label="Already saved ($)" type="number" min="0" step="50" class="sv" inputmode="decimal"></div><div class="field"><label>Needed by</label><input aria-label="Needed by" type="month" class="by"></div>' +
       '<div class="field" style="align-self:end"><button type="button" class="chip del">Remove</button></div>';
     d.querySelector('.nm').value = g[0]; d.querySelector('.am').value = g[1]; d.querySelector('.sv').value = g[2]; d.querySelector('.by').value = g[3];
     d.querySelector('.del').addEventListener('click', function () { d.remove(); run(); });
@@ -146,7 +146,7 @@
       if (!am) return;
       var p = by.split('-'), months = by ? (+p[0] - now.getFullYear()) * 12 + (+p[1] - 1 - now.getMonth()) + 1 : 0, left = Math.max(0, am - sv);
       var per = months > 0 ? left / months : left; total += months > 0 ? per : 0; need += left;
-      rows.push('<div class="item"><h3>' + esc(nm || 'Goal') + ' <span class="badge ' + (months > 0 ? 'ok' : 'no') + '">' + (months > 0 ? usd.format(per) + '/mo' : 'Due now') + '</span></h3><p>' + usd.format(left) + ' to go' + (months > 0 ? ' over ' + months + (months === 1 ? ' month' : ' months') : ' · the date has passed or is this month') + ' · ' + Math.round(sv / am * 100) + '% saved</p></div>');
+      rows.push('<div class="item"><h3 aria-level="2">' + esc(nm || 'Goal') + ' <span class="badge ' + (months > 0 ? 'ok' : 'no') + '">' + (months > 0 ? usd.format(per) + '/mo' : 'Due now') + '</span></h3><p>' + usd.format(left) + ' to go' + (months > 0 ? ' over ' + months + (months === 1 ? ' month' : ' months') : ' · the date has passed or is this month') + ' · ' + Math.round(sv / am * 100) + '% saved</p></div>');
     });
     document.getElementById('out').textContent = usd.format(total);
     document.getElementById('sub').textContent = usd.format(need) + ' still to save across ' + rows.length + (rows.length === 1 ? ' goal' : ' goals') + ' · about ' + usd.format(total * 12 / 26) + ' per biweekly paycheck';

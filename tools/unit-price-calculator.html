@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -123,8 +123,8 @@
   var box = document.getElementById('rows'), basis = document.getElementById('basis');
   function row(name, price, size, unit) {
     var d = document.createElement('div'); d.className = 'row up';
-    d.innerHTML = '<div class="field"><label>Option</label><input type="text" class="nm" autocomplete="off"></div><div class="field"><label>Price ($)</label><input type="number" min="0" step="0.01" class="pr" inputmode="decimal"></div>' +
-      '<div class="field"><label>Size</label><input type="number" min="0" step="0.01" class="sz" inputmode="decimal"></div><div class="field"><label>Unit</label><select class="un"></select></div>' +
+    d.innerHTML = '<div class="field"><label>Option</label><input aria-label="Option" type="text" class="nm" autocomplete="off"></div><div class="field"><label>Price ($)</label><input aria-label="Price ($)" type="number" min="0" step="0.01" class="pr" inputmode="decimal"></div>' +
+      '<div class="field"><label>Size</label><input aria-label="Size" type="number" min="0" step="0.01" class="sz" inputmode="decimal"></div><div class="field"><label>Unit</label><select aria-label="Unit" class="un"></select></div>' +
       '<div class="field" style="align-self:end"><button type="button" class="chip del">Remove</button></div>';
     d.querySelector('.nm').value = name; d.querySelector('.pr').value = price; d.querySelector('.sz').value = size; d.dataset.u = unit || '';
     d.querySelector('.del').addEventListener('click', function () { if (document.querySelectorAll('.up').length > 2) { d.remove(); run(); } });
@@ -147,7 +147,7 @@
     document.getElementById('res').innerHTML = it.map(function (x) {
       if (!x.per) return '<div class="item"><p>' + esc(x.nm) + ': enter price and size</p></div>';
       var pct = (x.per / best - 1) * 100;
-      return '<div class="item"><h3>' + esc(x.nm) + (x.per === best ? ' <span class="badge ok">Best price</span>' : ' <span class="badge lmn">' + pct.toFixed(0) + '% more</span>') + '</h3><p>' + fmt(x.per) + '</p></div>';
+      return '<div class="item"><h3 aria-level="2">' + esc(x.nm) + (x.per === best ? ' <span class="badge ok">Best price</span>' : ' <span class="badge lmn">' + pct.toFixed(0) + '% more</span>') + '</h3><p>' + fmt(x.per) + '</p></div>';
     }).join('');
   }
   document.getElementById('up').addEventListener('input', run); document.getElementById('up').addEventListener('change', run); run();

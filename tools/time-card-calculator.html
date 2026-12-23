@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -166,13 +166,14 @@
   function n(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
   function run() {
     var r = +document.getElementById('rnd').value, total = 0, out = [], rowsT = [], same = [];
+    function t12(v) { var q = v.split(':'), h = +q[0]; return (h % 12 || 12) + ':' + q[1] + (h < 12 ? ' AM' : ' PM'); }
     for (var i = 0; i < 7; i++) {
       var s = mins(document.getElementById('s' + i).value), e = mins(document.getElementById('e' + i).value);
       if (s === null || e === null) continue;
       var w = e - s; if (w === 0) same.push(names[i]); if (w < 0) w += 1440;
       w = Math.max(0, w - n('b' + i));
       if (r) w = Math.round(w / r) * r;
-      rowsT.push('<tr><td>' + names[i] + '</td><td>' + document.getElementById('s' + i).value + '</td><td>' + document.getElementById('e' + i).value + '</td><td class="r">' + n('b' + i) + ' min</td><td class="r">' + (w / 60).toFixed(2) + '</td></tr>');
+      rowsT.push('<tr><td>' + names[i] + '</td><td>' + t12(document.getElementById('s' + i).value) + '</td><td>' + t12(document.getElementById('e' + i).value) + '</td><td class="r">' + n('b' + i) + ' min</td><td class="r">' + (w / 60).toFixed(2) + '</td></tr>');
       total += w; out.push('<div class="item"><p style="display:flex;justify-content:space-between;color:var(--text);font-weight:650;font-size:17px">' + names[i] + ' <span class="badge ok">' + hm(w) + '</span></p><p>' + (w / 60).toFixed(2) + ' hours</p></div>');
     }
     var hrs = total / 60, otAfter = document.getElementById('ot').value === '' ? 40 : n('ot'), reg = Math.min(hrs, otAfter), ot = Math.max(0, hrs - otAfter);
@@ -184,7 +185,7 @@
     document.getElementById('days').innerHTML = out.join('');
     var wk = document.getElementById('wk').value, who = document.getElementById('emp').value;
     function esc(x) { return x.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-    document.getElementById('tsdoc').innerHTML = '<div class="doc-head"><h3>Timesheet</h3><div class="r">' + esc(who || '') + (wk ? '<br>Week of ' + new Date(wk + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '') + '</div></div>' +
+    document.getElementById('tsdoc').innerHTML = '<div class="doc-head"><h3 aria-level="2">Timesheet</h3><div class="r">' + esc(who || '') + (wk ? '<br>Week of ' + new Date(wk + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '') + '</div></div>' +
       '<table><tr><th>Day</th><th>Start</th><th>End</th><th class="r">Break</th><th class="r">Hours</th></tr>' + rowsT.join('') + '</table>' +
       '<div class="r">Regular ' + reg.toFixed(2) + ' h · Overtime ' + ot.toFixed(2) + ' h<div class="doc-total">Total ' + hrs.toFixed(2) + ' h (' + hm(total) + ')</div>' + (rate ? 'Pay ' + usd.format(reg * rate + ot * rate * x) : '') + '</div>' +
       '<p style="margin-top:30px">Employee signature ____________________ &nbsp; Approved by ____________________</p>';

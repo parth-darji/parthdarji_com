@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <script>
 (function () { if (!/[?&]embed=1/.test(location.search)) return;
   document.documentElement.classList.add('embed');
@@ -108,7 +108,7 @@
 <p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 23, 2026</p>
 <p>Enter both plans from your benefits guide. The calculator compares your total yearly cost for the medical spending you expect, and for a bad year when you hit the out-of-pocket maximum.</p>
 <div class="tool">
-  <h3 style="margin-top:0">HSA-eligible plan (high deductible)</h3>
+  <h3 aria-level="2" style="margin-top:0">HSA-eligible plan (high deductible)</h3>
   <div class="row">
     <div class="field"><label for="hp">Your premium per month ($)</label><input id="hp" type="number" min="0" value="120" inputmode="decimal"></div>
     <div class="field"><label for="hd">Deductible ($)</label><input id="hd" type="number" min="0" value="3400" inputmode="decimal"></div>
@@ -117,14 +117,14 @@
     <div class="field"><label for="he">Employer HSA money per year ($)</label><input id="he" type="number" min="0" value="750" inputmode="decimal"></div>
     <div class="field"><label for="hy">You put in the HSA per year ($)</label><input id="hy" type="number" min="0" value="3000" inputmode="decimal"></div>
   </div>
-  <h3>PPO</h3>
+  <h3 aria-level="2">PPO</h3>
   <div class="row">
     <div class="field"><label for="pp">Your premium per month ($)</label><input id="pp" type="number" min="0" value="260" inputmode="decimal"></div>
     <div class="field"><label for="pd">Deductible ($)</label><input id="pd" type="number" min="0" value="1000" inputmode="decimal"></div>
     <div class="field"><label for="pc">Coinsurance after deductible (%)</label><input id="pc" type="number" min="0" max="100" value="20" inputmode="decimal"></div>
     <div class="field"><label for="po">Out-of-pocket max ($)</label><input id="po" type="number" min="0" value="5000" inputmode="decimal"></div>
   </div>
-  <h3>You</h3>
+  <h3 aria-level="2">You</h3>
   <div class="row">
     <div class="field"><label for="sp">Expected medical bills this year ($)</label><input id="sp" type="number" min="0" value="2000" inputmode="decimal"></div>
     <div class="field"><label for="tx">Tax rate on HSA money (%)</label><input id="tx" type="number" min="0" max="60" value="30" inputmode="decimal"></div>

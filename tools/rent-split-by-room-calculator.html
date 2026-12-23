@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -114,7 +114,7 @@
     <div class="field"><label for="com">Part of rent for shared space, split equally (%)</label><input id="com" type="number" min="0" max="100" step="5" value="40" inputmode="decimal"></div>
     <div class="field"><label for="bath">Private bathroom adds (% of that room's value)</label><input id="bath" type="number" min="0" max="100" step="5" value="20" inputmode="decimal"></div>
   </div>
-  <h3>Bedrooms</h3>
+  <h3 aria-level="2">Bedrooms</h3>
   <div id="rooms"></div>
   <button class="btn ghost" type="button" id="addr">+ Add a room</button>
   <div class="results" id="res" style="margin-top:14px"></div>
@@ -128,10 +128,10 @@
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function row(name, sqft, ppl, bath) {
     var d = document.createElement('div'); d.className = 'row rm-row';
-    d.innerHTML = '<div class="field"><label>Who</label><input type="text" class="nm" autocomplete="off"></div>' +
-      '<div class="field"><label>Room size (sq ft)</label><input type="number" min="0" class="sz" inputmode="decimal"></div>' +
-      '<div class="field"><label>People in room</label><select class="pp"><option>1</option><option>2</option></select></div>' +
-      '<div class="field"><label>Private bathroom</label><select class="bt"><option value="0">No</option><option value="1">Yes</option></select></div>' +
+    d.innerHTML = '<div class="field"><label>Who</label><input aria-label="Who" type="text" class="nm" autocomplete="off"></div>' +
+      '<div class="field"><label>Room size (sq ft)</label><input aria-label="Room size (sq ft)" type="number" min="0" class="sz" inputmode="decimal"></div>' +
+      '<div class="field"><label>People in room</label><select aria-label="People in room" class="pp"><option>1</option><option>2</option></select></div>' +
+      '<div class="field"><label>Private bathroom</label><select aria-label="Private bathroom" class="bt"><option value="0">No</option><option value="1">Yes</option></select></div>' +
       '<div class="field" style="align-self:end"><button type="button" class="chip del">Remove</button></div>';
     d.querySelector('.nm').value = name; d.querySelector('.sz').value = sqft; d.querySelector('.pp').value = ppl; d.querySelector('.bt').value = bath;
     d.querySelector('.del').addEventListener('click', function () { if (document.querySelectorAll('.rm-row').length > 1) { d.remove(); run(); } });
@@ -149,7 +149,7 @@
     var w = rs.map(function (r) { return r.sz * (r.bt ? 1 + bath : 1); }), wsum = w.reduce(function (a, b) { return a + b; }, 0);
     document.getElementById('res').innerHTML = rs.map(function (r, i) {
       var common = rent * com / people * r.pp, room = rent * (1 - com) * (wsum ? w[i] / wsum : 1 / rs.length), pay = common + room;
-      return '<div class="item"><h3>' + esc(r.name) + ' <span class="badge ok">' + usd.format(pay) + '/mo</span></h3><p>' + usd.format(room) + ' for the room + ' + usd.format(common) + ' shared space' + (r.pp > 1 ? ' · ' + usd.format(pay / r.pp) + ' each' : '') + '</p></div>';
+      return '<div class="item"><h3 aria-level="2">' + esc(r.name) + ' <span class="badge ok">' + usd.format(pay) + '/mo</span></h3><p>' + usd.format(room) + ' for the room + ' + usd.format(common) + ' shared space' + (r.pp > 1 ? ' · ' + usd.format(pay / r.pp) + ' each' : '') + '</p></div>';
     }).join('');
   }
   document.getElementById('rs').addEventListener('input', run); document.getElementById('rs').addEventListener('change', run); run();

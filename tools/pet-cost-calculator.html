@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -113,14 +113,14 @@
     <div class="field"><label for="kind">Pet</label><select id="kind"><option value="dogl">Large dog</option><option value="dogs" selected>Small or medium dog</option><option value="cat">Cat</option></select></div>
     <div class="field"><label for="life">Expected lifespan (years)</label><input id="life" type="number" min="1" max="30" step="1" value="13" inputmode="numeric"></div>
   </div>
-  <h3>One-time costs (first year)</h3>
+  <h3 aria-level="2">One-time costs (first year)</h3>
   <div class="row">
     <div class="field"><label for="o-adopt">Adoption or purchase ($)</label><input id="o-adopt" class="o" type="number" min="0" inputmode="decimal"></div>
     <div class="field"><label for="o-vet">Spay/neuter, first shots, microchip ($)</label><input id="o-vet" class="o" type="number" min="0" inputmode="decimal"></div>
     <div class="field"><label for="o-gear">Crate, bed, bowls, leash, toys ($)</label><input id="o-gear" class="o" type="number" min="0" inputmode="decimal"></div>
     <div class="field"><label for="o-train">Training classes ($)</label><input id="o-train" class="o" type="number" min="0" inputmode="decimal"></div>
   </div>
-  <h3>Yearly costs</h3>
+  <h3 aria-level="2">Yearly costs</h3>
   <div class="row">
     <div class="field"><label for="y-food">Food and treats ($)</label><input id="y-food" class="y" type="number" min="0" inputmode="decimal"></div>
     <div class="field"><label for="y-vet">Checkups, vaccines, prevention ($)</label><input id="y-vet" class="y" type="number" min="0" inputmode="decimal"></div>

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -105,7 +105,7 @@
 Sam
 Jordan
 Priya</textarea></div>
-  <h3>Expenses</h3>
+  <h3 aria-level="2">Expenses</h3>
   <div id="exps"></div>
   <button class="btn ghost" type="button" id="addx">+ Add expense</button>
   <div class="row" style="margin-top:12px"><div class="field"><label for="cur">Currency</label><select id="cur"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>INR</option></select></div></div>
@@ -125,9 +125,9 @@ Priya</textarea></div>
   function names() { var s = {}, out = []; ppl.value.split('\n').forEach(function (x) { x = x.trim(); if (x && !s[x.toLowerCase()]) { s[x.toLowerCase()] = 1; out.push(x); } }); return out; }
   function row(e) {
     var d = document.createElement('div'); d.className = 'item ex';
-    d.innerHTML = '<div class="row"><div class="field"><label>What</label><input type="text" class="w" autocomplete="off"></div>' +
-      '<div class="field"><label>Amount</label><input type="number" min="0" step="0.01" class="a" inputmode="decimal"></div>' +
-      '<div class="field"><label>Paid by</label><select class="by"></select></div></div>' +
+    d.innerHTML = '<div class="row"><div class="field"><label>What</label><input aria-label="What" type="text" class="w" autocomplete="off"></div>' +
+      '<div class="field"><label>Amount</label><input aria-label="Amount" type="number" min="0" step="0.01" class="a" inputmode="decimal"></div>' +
+      '<div class="field"><label>Paid by</label><select aria-label="Paid by" class="by"></select></div></div>' +
       '<div class="field"><label>Who it was for</label><div class="chips fo"></div></div><button type="button" class="chip del">Remove expense</button>';
     d.querySelector('.w').value = e.w || ''; d.querySelector('.a').value = e.a || ''; d.dataset.by = e.by || ''; d.dataset.fo = JSON.stringify(e.fo || null);
     d.querySelector('.del').addEventListener('click', function () { d.remove(); run(); });
@@ -186,8 +186,8 @@ Priya</textarea></div>
       var m = Math.min(db[i][1], cr[j][1]); pays.push([db[i][0], cr[j][0], m]);
       db[i][1] -= m; cr[j][1] -= m; if (db[i][1] < 0.005) i++; if (cr[j][1] < 0.005) j++;
     }
-    document.getElementById('pay').innerHTML = pays.length ? '<h3>Payments to settle up</h3>' + pays.map(function (q) {
-      return '<div class="item"><h3>' + esc(q[0]) + ' pays ' + esc(q[1]) + ' <span class="badge ok">' + money.format(q[2]) + '</span></h3></div>'; }).join('') : '<p class="fine">Everyone is settled up.</p>';
+    document.getElementById('pay').innerHTML = pays.length ? '<h3 aria-level="2">Payments to settle up</h3>' + pays.map(function (q) {
+      return '<div class="item"><h3 aria-level="2">' + esc(q[0]) + ' pays ' + esc(q[1]) + ' <span class="badge ok">' + money.format(q[2]) + '</span></h3></div>'; }).join('') : '<p class="fine">Everyone is settled up.</p>';
     document.getElementById('bal').innerHTML = ns.map(function (x) { var v = bal[x]; return '<div class="item"><p>' + esc(x) + ': ' + (Math.abs(v) < 0.005 ? 'even' : v > 0 ? 'is owed ' + money.format(v) : 'owes ' + money.format(-v)) + '</p></div>'; }).join('');
     try { localStorage.setItem(KEY, JSON.stringify(state())); } catch (e) {}
   }

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -156,7 +156,7 @@
     el.cap.disabled = rule !== 'c';
     var risk = left - saved, t = '';
     var end = new Date(el.end.value + 'T23:59:59'), days = Math.ceil((end - new Date()) / 864e5);
-    if (isFinite(days)) t += days > 0 ? days + (days === 1 ? ' day' : ' days') + ' left · ' : 'Deadline passed · ';
+    if (isFinite(days)) t += days > 0 ? days + (days === 1 ? ' day' : ' days') + ' left, counting today · ' : 'Deadline passed · ';
     if (rule === 'g') t += 'A grace period gives you extra time (often until mid-March) to spend this ' + usd.format(left) + ', so the risk is lower if you use it then.';
     else if (rule === 'c') t += usd.format(saved) + ' carries over to next year' + (risk ? '; spend ' + usd.format(risk) + ' more to avoid losing it.' : '. Nothing to lose.');
     else t += risk ? 'Spend ' + usd.format(risk) + ' more on eligible items before the deadline.' : 'Nothing to lose.';

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -124,7 +124,7 @@ client@example.com</textarea></div>
       <div class="field"><label for="due">Due date</label><input id="due" type="date"></div>
       <div class="field"><label for="cur">Currency</label><select id="cur"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>INR</option></select></div>
     </div>
-    <h3>Items</h3>
+    <h3 aria-level="2">Items</h3>
     <div id="items"></div>
     <button class="btn ghost" type="button" id="add">+ Add item</button>
     <div class="row" style="margin-top:14px">
@@ -158,9 +158,9 @@ client@example.com</textarea></div>
   function n(v) { v = parseFloat(v); return isFinite(v) && v > 0 ? v : 0; }
   function row(d, q, r) {
     var el = document.createElement('div'); el.className = 'row it';
-    el.innerHTML = '<div class="field" style="grid-column:span 2"><label>Description</label><input type="text" class="d" autocomplete="off"></div>' +
-      '<div class="field"><label>Qty / hours</label><input type="number" min="0" step="0.25" class="q" inputmode="decimal"></div>' +
-      '<div class="field"><label>Rate</label><input type="number" min="0" step="0.01" class="r" inputmode="decimal"></div>' +
+    el.innerHTML = '<div class="field" style="grid-column:span 2"><label>Description</label><input aria-label="Description" type="text" class="d" autocomplete="off"></div>' +
+      '<div class="field"><label>Qty / hours</label><input aria-label="Qty / hours" type="number" min="0" step="0.25" class="q" inputmode="decimal"></div>' +
+      '<div class="field"><label>Rate</label><input aria-label="Rate" type="number" min="0" step="0.01" class="r" inputmode="decimal"></div>' +
       '<div class="field" style="align-self:end"><button type="button" class="chip del">Remove</button></div>';
     el.querySelector('.d').value = d; el.querySelector('.q').value = q; el.querySelector('.r').value = r;
     el.querySelector('.del').addEventListener('click', function () { el.remove(); run(); });
@@ -189,7 +189,7 @@ client@example.com</textarea></div>
       return '<tr><td>' + esc(i[0]) + '</td><td class="r">' + n(i[1]) + '</td><td class="r">' + money.format(n(i[2])) + '</td><td class="r">' + money.format(n(i[1]) * n(i[2])) + '</td></tr>';
     }).join('');
     document.getElementById('doc').innerHTML =
-      '<div class="doc-head"><div><h3>Invoice</h3><div>' + esc(g('num')) + '</div></div><div class="r">Date: ' + fd(g('date')) + '<br>Due: ' + fd(g('due')) + '</div></div>' +
+      '<div class="doc-head"><div><h3 aria-level="2">Invoice</h3><div>' + esc(g('num')) + '</div></div><div class="r">Date: ' + fd(g('date')) + '<br>Due: ' + fd(g('due')) + '</div></div>' +
       '<div class="doc-head" style="margin-top:18px"><div><strong>From</strong><br>' + esc(g('from')).replace(/\n/g, '<br>') + '</div><div><strong>Bill to</strong><br>' + esc(g('to')).replace(/\n/g, '<br>') + '</div></div>' +
       '<table><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>' + rows + '</table>' +
       '<div class="r">Subtotal: ' + money.format(sub) + (disc ? '<br>Discount: −' + money.format(disc) : '') + (tax ? '<br>Tax (' + n(g('tax')) + '%): ' + money.format(tax) : '') +
