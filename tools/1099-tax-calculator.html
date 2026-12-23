@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Self-Employed Tax Calculator 2026 (1099): Set-Aside Amount</title>
-<meta name="description" content="Free self-employed tax calculator for 2026 (1099): self-employment tax (15.3%), federal income tax with the 2026 brackets, and how much of each payment to…">
+<title>1099 Tax Calculator 2026: With Deductions and Take-Home Pay</title>
+<meta name="description" content="Free 1099 tax calculator with deductions: see your self-employment tax, 2026 federal income tax, take-home pay and what to set aside from each payment.">
 <link rel="canonical" href="https://parthdarji.com/tools/1099-tax-calculator">
 <meta name="apple-itunes-app" content="app-id=6838603879">
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Self-employed tax calculator 2026 (1099)">
-<meta property="og:description" content="Free self-employed tax calculator for 2026 (1099): self-employment tax (15.3%), federal income tax with the 2026 brackets, and how much of each payment to…">
+<meta property="og:title" content="1099 tax calculator 2026">
+<meta property="og:description" content="Free 1099 tax calculator with deductions: see your self-employment tax, 2026 federal income tax, take-home pay and what to set aside from each payment.">
 <meta property="og:url" content="https://parthdarji.com/tools/1099-tax-calculator">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-1099-tax-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -20,6 +20,7 @@
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="stylesheet" href="/assets/site.css?v=16">
+<style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
 (function () { if (!/[?&]embed=1/.test(location.search)) return;
@@ -36,8 +37,8 @@
  "@graph": [
   {
    "@type": "WebApplication",
-   "name": "Self-employed tax calculator 2026 (1099)",
-   "description": "Free self-employed tax calculator for 2026 (1099): self-employment tax (15.3%), federal income tax with the 2026 brackets, and how much of each payment to\u2026",
+   "name": "1099 tax calculator 2026",
+   "description": "Free 1099 tax calculator with deductions: see your self-employment tax, 2026 federal income tax, take-home pay and what to set aside from each payment.",
    "url": "https://parthdarji.com/tools/1099-tax-calculator",
    "inLanguage": "en-US",
    "author": {
@@ -58,10 +59,18 @@
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "How do I calculate my take-home pay on a 1099?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Subtract business expenses from your 1099 income, then subtract self-employment tax, federal income tax and any state tax. For example, a single filer with $50,000 of 1099 income, no expenses and no state tax keeps about $39,539 in 2026."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "How much should I set aside for taxes on 1099 income?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Many freelancers set aside 25-30% of each payment, but it depends on your profit, filing status, other income and state. Self-employment tax alone is about 14.1% of profit (15.3% on 92.35% of it); income tax comes on top."
+      "text": "Many people start at 25-30% of each payment, but it depends on your profit, filing status, other income and state. Self-employment tax alone is about 14.1% of profit (15.3% on 92.35% of it); income tax comes on top."
      }
     },
     {
@@ -102,7 +111,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Self-employed tax calculator 2026 (1099)",
+     "name": "1099 tax calculator 2026",
      "item": "https://parthdarji.com/tools/1099-tax-calculator"
     }
    ]
@@ -126,15 +135,16 @@
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
-<h1>Self-employed tax calculator 2026 (1099)</h1>
-<p class="meta">By Parth Darji · Updated November 24, 2026</p>
-<div class="tldr"><strong>In short</strong>When you're paid on a 1099, no tax is taken out. You owe <strong>self-employment tax</strong> (15.3% on 92.35% of your profit, for Social Security and Medicare) plus <strong>income tax</strong>. Many freelancers set aside 25-30% of every payment; this calculator works out your own number with the 2026 rates.</div>
+<h1>1099 tax calculator 2026</h1>
+<p class="meta">By Parth Darji · Updated December 23, 2026</p>
+<div class="tldr"><strong>In short</strong>When you're paid on a 1099, no tax is taken out. You owe <strong>self-employment tax</strong> (15.3% on 92.35% of your profit, for Social Security and Medicare) plus <strong>income tax</strong>. Enter your income and deductions to see your tax, your take-home pay and the share of each payment to set aside.</div>
 <style>.breakdown td:last-child{text-align:right;white-space:nowrap}.breakdown tr.total td{font-weight:700}.breakdown tr.past td{color:var(--muted)}label.check{display:flex;gap:10px;align-items:center;font-weight:500;cursor:pointer;min-height:44px}label.check input{width:20px;height:20px;flex:none}</style>
 <div class="tool" id="nt">
   <div class="row">
     <div class="field"><label for="gross">1099 income this year ($)</label><input id="gross" type="number" min="0" step="1000" value="85000" inputmode="decimal"></div>
     <div class="field"><label for="exp">Business expenses ($)</label><input id="exp" type="number" min="0" step="500" value="9000" inputmode="decimal"></div>
-    <div class="field"><label for="fs">Filing status</label><select id="fs"><option value="s">Single</option><option value="j">Married filing jointly</option></select></div>
+    <div class="field"><label for="fs">Filing status</label><select id="fs"><option value="s">Single</option><option value="j">Married filing jointly</option><option value="h">Head of household</option></select></div>
+    <div class="field"><label for="adj">Health insurance and retirement deductions ($)</label><input id="adj" type="number" min="0" step="500" value="0" inputmode="decimal"></div>
     <div class="field"><label for="wages">W-2 wages, if any ($)</label><input id="wages" type="number" min="0" step="1000" value="0" inputmode="decimal"></div>
     <div class="field"><label for="st">State income tax rate (%)</label><input id="st" type="number" min="0" max="15" step="0.1" value="0" inputmode="decimal"></div>
     <div class="field"><label class="check"><input id="qbi" type="checkbox"> Include the 20% qualified business income deduction</label></div>
@@ -144,55 +154,74 @@
   <p class="fine" id="sum"></p>
   <table class="breakdown" aria-label="Tax breakdown"><tbody id="rows"></tbody></table>
 </div>
-<p class="note">An estimate for tax year 2026, using the IRS 2026 brackets and standard deduction, and the $184,500 Social Security wage base. It doesn't include credits, other deductions (health insurance, retirement, HSA), head of household status or local taxes. The QBI deduction is simplified (20%, no high-income limits). Not tax advice.</p>
 <p class="tldr" style="margin-top:22px"><strong>Want a reminder before each due date?</strong>Aheadly is my iPhone app that shows what to set aside from each payment and what to send the IRS. Pro adds reminders before every quarterly deadline. <a href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-1099-tax-calculator&amp;mt=8">Get Aheadly on the App Store →</a> or <a href="/aheadly/">see how it works</a>.</p>
+<p class="note">An estimate for tax year 2026, using the IRS 2026 brackets and standard deduction, and the $184,500 Social Security wage base. It doesn't include credits, itemized deductions or local taxes. The QBI deduction is simplified (20%, no high-income limits). Not tax advice.</p>
+<h2>How much tax on 1099 income? Examples</h2>
+<p>Single filer, tax year 2026, no expenses, no other income and no state tax. Real deductions lower these numbers.</p>
+<style>.ex th,.ex td{padding-left:8px;padding-right:8px}</style><div style="overflow-x:auto"><table class="breakdown ex"><thead><tr><th>Income</th><th>Total tax</th><th>Set aside</th><th>Take-home</th></tr></thead><tbody><tr><td>$25,000</td><td>$4,245</td><td>17%</td><td>$20,754</td></tr><tr><td>$50,000</td><td>$10,461</td><td>21%</td><td>$39,539</td></tr><tr><td>$75,000</td><td>$17,101</td><td>23%</td><td>$57,899</td></tr><tr><td>$100,000</td><td>$25,746</td><td>26%</td><td>$74,255</td></tr><tr><td>$150,000</td><td>$43,385</td><td>29%</td><td>$106,615</td></tr></tbody></table></div>
+<h2>Which deductions lower 1099 tax?</h2>
+<ul>
+<li><strong>Business expenses</strong> (software, supplies, mileage, home office) lower both self-employment tax and income tax. See the <a href="/tools/freelancer-tax-deductions">deductions checklist</a>.</li>
+<li><strong>Self-employed health insurance and retirement contributions</strong> (such as a SEP IRA or solo 401(k)) lower income tax, but not self-employment tax. Limits apply.</li>
+<li><strong>Half of your self-employment tax</strong> is deducted for you. This calculator does it automatically.</li>
+</ul>
+<h2>How it is worked out</h2>
+<ol>
+<li>Income minus business expenses is your profit.</li>
+<li>Self-employment tax is 15.3% of 92.35% of that profit (the Social Security part stops at $184,500).</li>
+<li>Income tax uses the 2026 brackets after half of the self-employment tax, your other deductions and the standard deduction ($16,100 single, $32,200 joint, $24,150 head of household).</li>
+<li>Take-home pay is your profit minus all of that tax.</li>
+</ol>
+<p>The next federal estimated payment, for income earned September to December 2026, is due <strong>January 15, 2027</strong>.</p>
 <p>Next: see what to pay each quarter and when, with the <a href="/tools/quarterly-estimated-tax-calculator">quarterly estimated tax calculator</a>. Setting your rate? Try the <a href="/tools/freelance-rate-calculator">freelance rate calculator</a>.</p>
 <aside class="promo">
   <img src="/images/apps/shoeboxhsa-192.webp" alt="" width="64" height="64" loading="lazy">
   <div><p><strong>ShoeboxHSA</strong> · Self-employed with a health savings account? Keep every medical receipt and reimburse yourself tax-free later.</p>
   <a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-1099-tax-calculator&amp;mt=8">Download for iPhone</a> <span class="fine" style="margin-left:8px">Free to try · No account</span></div>
 </aside>
-<p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p><h2>Sources</h2><ul><li><a href="https://www.irs.gov/taxtopics/tc554" rel="noopener">IRS Topic 554: Self-employment tax</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS Rev. Proc. 2025-32: 2026 brackets and standard deduction</a></li><li><a href="https://www.irs.gov/faqs/estimated-tax/individuals/individuals-2" rel="noopener">IRS: Estimated tax due dates</a></li></ul><p class="fine">Checked December 23, 2026.</p>
 <script>
 (function () {
   var BR = { s: [[12400, .10], [50400, .12], [105700, .22], [201775, .24], [256225, .32], [640600, .35], [Infinity, .37]],
-             j: [[24800, .10], [100800, .12], [211400, .22], [403550, .24], [512450, .32], [768700, .35], [Infinity, .37]] };
-  var STD = { s: 16100, j: 32200 };
+             j: [[24800, .10], [100800, .12], [211400, .22], [403550, .24], [512450, .32], [768700, .35], [Infinity, .37]],
+             h: [[17700, .10], [67450, .12], [105700, .22], [201750, .24], [256200, .32], [640600, .35], [Infinity, .37]] };
+  var STD = { s: 16100, j: 32200, h: 24150 };
   function incomeTax(t, fs) { var tax = 0, lo = 0; BR[fs].forEach(function (b) { if (t > lo) tax += (Math.min(t, b[0]) - lo) * b[1]; lo = b[0]; }); return tax; }
 
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-  var ids = ['gross', 'exp', 'fs', 'wages', 'st', 'qbi'], el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
+  var ids = ['gross', 'exp', 'fs', 'adj', 'wages', 'st', 'qbi'], el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
   function n(i) { var v = parseFloat(el[i].value); return isFinite(v) && v > 0 ? v : 0; }
   function run() {
-    var fs = el.fs.value, net = Math.max(0, n('gross') - n('exp')), w = n('wages'), base = net * 0.9235;
+    var fs = el.fs.value, net = Math.max(0, n('gross') - n('exp')), w = n('wages'), adj = n('adj'), base = net * 0.9235;
     if (base < 400) base = 0;
     var ss = Math.max(0, Math.min(base, 184500 - w)) * 0.124, med = base * 0.029, thr = fs === 'j' ? 250000 : 200000;
     var addl = Math.max(0, base - Math.max(0, thr - w)) * 0.009, se = ss + med;
-    var qbi = el.qbi.checked ? 0.2 * Math.max(0, net - se / 2) : 0;
-    var tiWith = Math.max(0, w + net - se / 2 - STD[fs]), tiWithout = Math.max(0, w - STD[fs]);
+    var qbi = el.qbi.checked ? 0.2 * Math.max(0, net - se / 2 - adj) : 0;
+    var tiWith = Math.max(0, w + net - se / 2 - adj - STD[fs]), tiWithout = Math.max(0, w - STD[fs]);
     qbi = Math.min(qbi, 0.2 * tiWith);
     var inc = incomeTax(Math.max(0, tiWith - qbi), fs) - incomeTax(tiWithout, fs);
     var state = net * Math.min(n('st'), 15) / 100, total = se + addl + inc + state;
     var pct = n('gross') > 0 ? total / n('gross') * 100 : 0;
     document.getElementById('pct').textContent = (Math.ceil(pct * 10) / 10).toFixed(1) + '%';
-    document.getElementById('sum').textContent = 'About ' + usd.format(total) + ' for the year, or ' + usd.format(total / 4) + ' a quarter. Profit after expenses: ' + usd.format(net) + '.';
-    var r = [['Self-employment tax (Social Security + Medicare)', se], ['Additional Medicare tax (0.9%)', addl], ['Federal income tax on this income', inc], ['State income tax (your rate)', state], ['Total to set aside', total]];
+    document.getElementById('sum').textContent = 'About ' + usd.format(total) + ' for the year, or ' + usd.format(total / 4) + ' a quarter. Take-home pay after expenses and tax: ' + usd.format(net - total) + '.';
+    var r = [['Self-employment tax (Social Security + Medicare)', se], ['Additional Medicare tax (0.9%)', addl], ['Federal income tax on this income', inc], ['State income tax (your rate)', state], ['Total to set aside', total]], take = '<tr class="total"><td>Take-home pay</td><td>' + (net - total < 0 ? '−' : '') + usd.format(Math.abs(net - total)) + '</td></tr>';
     if (qbi) r.splice(3, 0, ['QBI deduction used (lowers income tax)', -qbi]);
     document.getElementById('rows').innerHTML = r.filter(function (x, i) { return x[1] !== 0 || i === r.length - 1 || i === 0; })
-      .map(function (x, i, a) { return '<tr' + (i === a.length - 1 ? ' class="total"' : '') + '><td>' + x[0] + '</td><td>' + (x[1] < 0 ? '−' + usd.format(-x[1]) : usd.format(x[1])) + '</td></tr>'; }).join('');
+      .map(function (x, i, a) { return '<tr' + (i === a.length - 1 ? ' class="total"' : '') + '><td>' + x[0] + '</td><td>' + (x[1] < 0 ? '−' + usd.format(-x[1]) : usd.format(x[1])) + '</td></tr>'; }).join('') + take;
   }
   ids.forEach(function (i) { el[i].addEventListener('input', run); el[i].addEventListener('change', run); }); run();
 })();
-</script>
+</script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/quarterly-estimated-tax-calculator"><h3>Quarterly estimated tax calculator</h3><p>What to pay each quarter, the 2026 and 2027 due dates, and the safe harbor.</p></a><a class="card" href="/tools/self-employment-tax-explained"><h3>Self-employment tax explained</h3><p>What the 15.3% covers, who pays it, and how it's worked out in 2026.</p></a><a class="card" href="/tools/home-office-deduction-freelancers"><h3>Home office deduction for freelancers</h3><p>Who qualifies, the $5 per square foot method, and the regular method.</p></a><a class="card" href="/tools/how-to-pay-quarterly-taxes-online"><h3>How to pay quarterly taxes online</h3><p>IRS Direct Pay, EFTPS, your IRS account or card, step by step.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
-<textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/1099-tax-calculator?embed=1&quot; title=&quot;Self-employed tax calculator 2026 (1099)&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/1099-tax-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
+<textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/1099-tax-calculator?embed=1&quot; title=&quot;1099 tax calculator 2026&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/1099-tax-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
 <button class="btn ghost" type="button" onclick="var t=this.previousElementSibling;t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy embed code</button>
 </details>
 <h2>Questions</h2>
-<details><summary>How much should I set aside for taxes on 1099 income?</summary><p>Many freelancers set aside 25-30% of each payment, but it depends on your profit, filing status, other income and state. Self-employment tax alone is about 14.1% of profit (15.3% on 92.35% of it); income tax comes on top.</p></details>
+<details><summary>How do I calculate my take-home pay on a 1099?</summary><p>Subtract business expenses from your 1099 income, then subtract self-employment tax, federal income tax and any state tax. For example, a single filer with $50,000 of 1099 income, no expenses and no state tax keeps about $39,539 in 2026.</p></details>
+<details><summary>How much should I set aside for taxes on 1099 income?</summary><p>Many people start at 25-30% of each payment, but it depends on your profit, filing status, other income and state. Self-employment tax alone is about 14.1% of profit (15.3% on 92.35% of it); income tax comes on top.</p></details>
 <details><summary>What is the self-employment tax rate for 2026?</summary><p>15.3%: 12.4% for Social Security on up to $184,500 of earnings in 2026 and 2.9% for Medicare on all of it, applied to 92.35% of your net profit. An extra 0.9% Medicare tax applies above $200,000 ($250,000 joint), and you deduct half of the 15.3% when figuring income tax.</p></details>
 <details><summary>Do I pay taxes on 1099 income if I made less than $400?</summary><p>You don't owe self-employment tax if your net earnings from self-employment are under $400, but the income may still be subject to income tax.</p></details>
 <details><summary>Are business expenses deducted before tax?</summary><p>Yes. Self-employment tax and income tax are based on your profit: 1099 income minus ordinary and necessary business expenses.</p></details>

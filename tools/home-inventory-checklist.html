@@ -20,6 +20,7 @@
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="stylesheet" href="/assets/site.css?v=16">
+<style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
 <script type="application/ld+json">
@@ -137,10 +138,10 @@
 <p>Ask your insurer whether your policy pays <strong>actual cash value</strong> (after depreciation) or <strong>replacement cost</strong>, what the deductible is, and which items have sub-limits. This is general information, not insurance advice; the terms of your own policy decide.</p>
 <p>Track each warranty date with the <a href="/tools/warranty-expiry-calculator">warranty expiry calculator</a>.</p>
 <form class="tool" id="wl" style="margin-top:22px" novalidate>
-  <p style="margin:0 0 6px"><strong>Tired of losing receipts and warranty dates?</strong> I'm building a small iPhone app that scans receipts, tracks every warranty, and reminds you before each one ends. Leave your email and I'll send you <strong>one email when it's ready</strong>. No spam, no sharing.</p>
+  <p style="margin:0 0 6px"><strong>Tired of losing receipts and warranty dates?</strong> I'm considering a small iPhone app that scans receipts, tracks every warranty, and reminds you before each one ends. If you'd use it, leave your email and I'll send you <strong>one email if it launches</strong>. No spam, no sharing.</p>
   <div class="row"><div class="field"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" required placeholder="you@example.com"></div></div>
   <input type="text" name="website" id="wl-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-  <button class="btn" type="submit">Tell me when it's ready</button>
+  <button class="btn" type="submit">Tell me if it launches</button>
   <p class="fine" id="wl-msg" aria-live="polite" style="margin-top:10px">Used only for that launch email. To be removed, write to hello@parthdarji.com. <a href="/tools/privacy">Privacy</a></p>
 </form>
 <script>
@@ -152,7 +153,7 @@
     var b = f.querySelector('button'); b.disabled = true; m.textContent = 'Saving\u2026';
     fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: e.value, list: 'warranty-app', website: document.getElementById('wl-web').value }) })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function (j) { if (j.ok) { f.innerHTML = '<p style="margin:0"><strong>Thanks, you\u2019re on the list.</strong> I\u2019ll email you once, when the app is ready.</p>'; } else { m.textContent = j.error || 'Something went wrong. Please try again.'; b.disabled = false; } })
+      .then(function (j) { if (j.ok) { f.innerHTML = '<p style="margin:0"><strong>Thanks, you\u2019re on the list.</strong> I\u2019ll email you once, if the app launches.</p>'; } else { m.textContent = j.error || 'Something went wrong. Please try again.'; b.disabled = false; } })
       .catch(function () { m.textContent = 'Couldn\u2019t connect. Please try again.'; b.disabled = false; });
   });
 })();

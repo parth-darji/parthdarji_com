@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>COBRA Cost Calculator: Estimate Your Monthly COBRA Premium</title>
-<meta name="description" content="Free COBRA cost calculator: estimate your monthly and total COBRA premium (up to 102% of the full plan cost) after leaving a job, and compare it with a…">
+<title>COBRA Cost Calculator 2026: How Much Is COBRA Insurance?</title>
+<meta name="description" content="See how much COBRA costs per month and for 18 months, with 2026 averages for one person and a family, and compare it with a Marketplace plan. Free.">
 <link rel="canonical" href="https://parthdarji.com/tools/cobra-cost-calculator">
 <meta name="apple-itunes-app" content="app-id=6813872704">
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="COBRA cost calculator">
-<meta property="og:description" content="Free COBRA cost calculator: estimate your monthly and total COBRA premium (up to 102% of the full plan cost) after leaving a job, and compare it with a…">
+<meta property="og:description" content="See how much COBRA costs per month and for 18 months, with 2026 averages for one person and a family, and compare it with a Marketplace plan. Free.">
 <meta property="og:url" content="https://parthdarji.com/tools/cobra-cost-calculator">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-cobra-cost-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -20,6 +20,7 @@
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="stylesheet" href="/assets/site.css?v=16">
+<style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
 (function () { if (!/[?&]embed=1/.test(location.search)) return;
@@ -37,7 +38,7 @@
   {
    "@type": "WebApplication",
    "name": "COBRA cost calculator",
-   "description": "Free COBRA cost calculator: estimate your monthly and total COBRA premium (up to 102% of the full plan cost) after leaving a job, and compare it with a\u2026",
+   "description": "See how much COBRA costs per month and for 18 months, with 2026 averages for one person and a family, and compare it with a Marketplace plan. Free.",
    "url": "https://parthdarji.com/tools/cobra-cost-calculator",
    "inLanguage": "en-US",
    "author": {
@@ -58,10 +59,18 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "How much does COBRA cost?",
+     "name": "How much is COBRA insurance per month?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Up to 102% of the full premium: your share plus your employer's share, plus a 2% admin fee. Many people pay three to five times what came out of their paycheck."
+      "text": "Up to 102% of the full premium: your share plus your employer's share, plus a 2% admin fee. Using 2026 average premiums, that is about $833 a month for one person and $2,406 for a family."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I figure out my COBRA cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Add what you pay each month to what your employer pays, then multiply by 1.02. The yearly total of both shares is often on your W-2 in Box 12 with code DD; divide it by the months you were covered."
      }
     },
     {
@@ -119,9 +128,10 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>COBRA cost calculator</h1>
-<p class="meta">By Parth Darji · Updated November 23, 2026</p>
-<div class="tldr"><strong>In short</strong>With COBRA you keep your work health plan, but you pay the whole premium: your share plus what your employer paid, plus up to 2% for admin. Coverage usually lasts up to 18 months.</div>
+<p class="meta">By Parth Darji · Updated December 23, 2026</p>
+<div class="tldr"><strong>In short</strong>With COBRA you keep your work health plan, but you pay the whole premium: your share plus what your employer paid, plus up to 2% for admin. Based on 2026 average premiums, that is about <strong>$833 a month for one person</strong> or <strong>$2,406 for a family</strong>. Coverage usually lasts up to 18 months.</div>
 <div class="tool" id="cb">
+  <p class="fine" style="margin:0 0 8px">Don't know your numbers? Start with the 2026 average: <button class="chip" type="button" id="avg1">One person</button> <button class="chip" type="button" id="avgf">Family</button></p>
   <div class="row">
     <div class="field"><label for="you">Your share per paycheck ($)</label><input id="you" type="number" min="0" step="5" value="120" inputmode="decimal"></div>
     <div class="field"><label for="per">Paychecks per year</label><select id="per"><option value="52">52 (weekly)</option><option value="26" selected>26 (every 2 weeks)</option><option value="24">24 (twice a month)</option><option value="12">12 (monthly)</option></select></div>
@@ -136,10 +146,21 @@
 </div>
 <p class="tldr" style="margin-top:14px"><strong>Next step</strong>Paying COBRA from your HSA? Keep every premium receipt with ShoeboxHSA. <a href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-cobra-cost-calculator&amp;mt=8">Get ShoeboxHSA for iPhone →</a></p>
 <p class="note">Find the employer's share on your benefits statement or W-2 (Box 12, code DD shows the total yearly cost of coverage). Disability extensions can cost up to 150% for the extra months. An estimate; your COBRA notice shows the real price.</p>
+<h2>How much is COBRA insurance on average?</h2>
+<p>These are the 2026 average premiums for job-based plans from the KFF employer survey, plus the 2% fee. Your own plan can cost much more or less.</p>
+<div style="overflow-x:auto"><table class="breakdown"><thead><tr><th>Plan</th><th>Worker pays now</th><th>COBRA a month</th><th>18 months</th></tr></thead><tbody>
+<tr><td>One person</td><td>$139</td><td>$833</td><td>$15,000</td></tr>
+<tr><td>Family</td><td>$623</td><td>$2,406</td><td>$43,304</td></tr></tbody></table></div>
+<p>The survey has one average for all family sizes, so a family of four should use the Family row, or better, the full premium from their own benefits statement.</p>
+<h2>COBRA or a Marketplace (ACA) plan?</h2>
+<ul>
+<li><strong>COBRA keeps your plan,</strong> doctors and the deductible you have already met this year. You pay the full price.</li>
+<li><strong>A Marketplace plan may cost less</strong> if your income qualifies you for savings. You can enroll within 60 days of losing job coverage. Get a quote and type it in the calculator above.</li>
+<li><strong>Don't drop COBRA early without a plan.</strong> Stopping it by choice doesn't open a special enrollment period, so you may have to wait for the next Open Enrollment.</li>
+</ul>
 <h2>Ways to pay less</h2>
 <ul>
-<li><strong>Compare the marketplace.</strong> Losing job coverage lets you enroll at HealthCare.gov within 60 days, and you may qualify for savings based on income.</li>
-<li><strong>Use the 60-day election window.</strong> You have 60 days to elect COBRA, and coverage is retroactive once you pay.</li>
+<li><strong>Use the 60-day election window.</strong> You have at least 60 days to choose COBRA, then 45 days to make the first payment.</li>
 <li><strong>Use your HSA.</strong> COBRA premiums are one of the few premiums your HSA can pay. See <a href="/hsa/hsa-insurance-premiums">HSA and insurance premiums</a>.</li>
 </ul>
 <aside class="promo">
@@ -147,6 +168,7 @@
   <div><p><strong>ShoeboxHSA</strong> · Save COBRA premium statements as HSA receipts.</p>
   <a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-cobra-cost-calculator&amp;mt=8">Download for iPhone</a> <span class="fine" style="margin-left:8px">Free to try · No account</span></div>
 </aside><p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<h2>Sources</h2><ul><li><a href="https://www.kff.org/health-costs/2026-employer-health-benefits-survey/" rel="noopener">KFF: 2026 Employer Health Benefits Survey</a></li><li><a href="https://www.dol.gov/sites/dolgov/files/ebsa/about-ebsa/our-activities/resource-center/faqs/cobra-continuation-health-coverage-consumer.pdf" rel="noopener">US Department of Labor: COBRA FAQs for workers</a></li><li><a href="https://www.healthcare.gov/unemployed/cobra-coverage/" rel="noopener">HealthCare.gov: COBRA coverage and the Marketplace</a></li></ul><p class="fine">Checked December 23, 2026.</p>
 <script>
 (function () {
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -156,13 +178,16 @@
     var mine = n('you') * (+el.per.value) / 12, full = mine + n('emp'), cobra = full * (1 + (+el.fee.value) / 100);
     var months = Math.min(36, Math.max(1, Math.round(n('mo')) || 1)), mk = n('mk');
     document.getElementById('out').textContent = usd.format(cobra);
-    var t = 'Now you pay about ' + usd.format(mine) + ' a month · COBRA is ' + usd.format(cobra - mine) + ' more · ' + usd.format(cobra * months) + ' for ' + months + (months === 1 ? ' month' : ' months');
+    var t = 'Now you pay about ' + usd.format(mine) + ' a month · COBRA is ' + usd.format(cobra - mine) + ' more · ' + usd.format(cobra * months) + ' for ' + months + (months === 1 ? ' month' : ' months') + (months === 18 ? '' : ' · ' + usd.format(cobra * 18) + ' for 18 months');
     if (mk) t += ' · Marketplace: ' + usd.format(mk * months) + ' (' + (mk < cobra ? usd.format((cobra - mk) * months) + ' less' : usd.format((mk - cobra) * months) + ' more') + ')';
     document.getElementById('sub').textContent = t;
   }
   ids.forEach(function (i) { el[i].addEventListener('input', run); }); run();
+  function avg(y, e) { el.per.value = '12'; el.you.value = y; el.emp.value = e; run(); }
+  document.getElementById('avg1').addEventListener('click', function () { avg(139.33, 677.67); });
+  document.getElementById('avgf').addEventListener('click', function () { avg(622.58, 1736); });
 })();
-</script>
+</script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/coinsurance-calculator"><h3>Coinsurance and out-of-pocket calculator</h3><p>What you'll pay on a medical bill after deductible and coinsurance.</p></a><a class="card" href="/tools/medicare-irmaa-calculator"><h3>Medicare IRMAA calculator 2026</h3><p>Your 2026 Part B and Part D premiums by income.</p></a><a class="card" href="/tools/dependent-care-fsa-calculator"><h3>Dependent care FSA calculator 2026</h3><p>Tax saved with the new $7,500 dependent care FSA.</p></a><a class="card" href="/tools/fsa-use-it-or-lose-it-calculator"><h3>FSA use it or lose it calculator</h3><p>How much FSA money you could lose, and what to buy before the deadline.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
@@ -171,7 +196,8 @@
 <button class="btn ghost" type="button" onclick="var t=this.previousElementSibling;t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy embed code</button>
 </details>
 <h2>Questions</h2>
-<details><summary>How much does COBRA cost?</summary><p>Up to 102% of the full premium: your share plus your employer's share, plus a 2% admin fee. Many people pay three to five times what came out of their paycheck.</p></details>
+<details><summary>How much is COBRA insurance per month?</summary><p>Up to 102% of the full premium: your share plus your employer's share, plus a 2% admin fee. Using 2026 average premiums, that is about $833 a month for one person and $2,406 for a family.</p></details>
+<details><summary>How do I figure out my COBRA cost?</summary><p>Add what you pay each month to what your employer pays, then multiply by 1.02. The yearly total of both shares is often on your W-2 in Box 12 with code DD; divide it by the months you were covered.</p></details>
 <details><summary>How long does COBRA last?</summary><p>Usually up to 18 months after leaving a job. A disability extension can add 11 months, and some events for family members allow up to 36 months.</p></details>
 <details><summary>Can I pay COBRA with my HSA?</summary><p>Yes. COBRA premiums are a qualified HSA expense.</p></details>
 </article>

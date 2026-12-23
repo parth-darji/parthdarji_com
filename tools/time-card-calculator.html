@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Time Card Calculator with Lunch Breaks and Overtime (Free)</title>
-<meta name="description" content="Free time card calculator with lunch breaks and overtime: total weekly hours in decimal and hours:minutes, pay, and a printable timesheet PDF.">
+<title>Time Card Calculator With Lunch Break and Overtime (Free)</title>
+<meta name="description" content="Free time card calculator with lunch: enter start, end and lunch break to get daily and weekly hours, overtime and pay. Print a timesheet. No sign-up.">
 <link rel="canonical" href="https://parthdarji.com/tools/time-card-calculator">
 
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Time card calculator">
-<meta property="og:description" content="Free time card calculator with lunch breaks and overtime: total weekly hours in decimal and hours:minutes, pay, and a printable timesheet PDF.">
+<meta property="og:title" content="Time card calculator with lunch break">
+<meta property="og:description" content="Free time card calculator with lunch: enter start, end and lunch break to get daily and weekly hours, overtime and pay. Print a timesheet. No sign-up.">
 <meta property="og:url" content="https://parthdarji.com/tools/time-card-calculator">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-time-card-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -20,6 +20,7 @@
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="stylesheet" href="/assets/site.css?v=16">
+<style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
 (function () { if (!/[?&]embed=1/.test(location.search)) return;
@@ -36,8 +37,8 @@
  "@graph": [
   {
    "@type": "WebApplication",
-   "name": "Time card calculator",
-   "description": "Free time card calculator with lunch breaks and overtime: total weekly hours in decimal and hours:minutes, pay, and a printable timesheet PDF.",
+   "name": "Time card calculator with lunch break",
+   "description": "Free time card calculator with lunch: enter start, end and lunch break to get daily and weekly hours, overtime and pay. Print a timesheet. No sign-up.",
    "url": "https://parthdarji.com/tools/time-card-calculator",
    "inLanguage": "en-US",
    "author": {
@@ -94,7 +95,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Time card calculator",
+     "name": "Time card calculator with lunch break",
      "item": "https://parthdarji.com/tools/time-card-calculator"
     }
    ]
@@ -118,10 +119,11 @@
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
-<h1>Time card calculator</h1>
-<p class="meta">By Parth Darji · Updated November 23, 2026</p>
-<p>Enter start and end times for each day. Overnight shifts work too (an end time earlier than the start counts as the next day). Leave a day empty if you didn't work.</p>
+<h1>Time card calculator with lunch break</h1>
+<p class="meta">By Parth Darji · Updated December 23, 2026</p>
+<p>Enter your start time, end time and lunch for each day to get your hours and pay for the week. Overnight shifts work too (an end time earlier than the start counts as the next day). Leave a day empty if you didn't work.</p>
 <div class="tool" id="tc">
+  <div class="field"><label for="lunch">Same unpaid lunch every day</label><select id="lunch"><option value="">Set each day myself</option><option value="0">No lunch break</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option></select></div>
   <div class="row tc-day" data-i="0"><div class="field"><label for="s0">Monday start</label><input id="s0" type="time" value="09:00"></div><div class="field"><label for="e0">Monday end</label><input id="e0" type="time" value="17:30"></div><div class="field"><label for="b0">Unpaid break (min)</label><input id="b0" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="1"><div class="field"><label for="s1">Tuesday start</label><input id="s1" type="time" value="09:00"></div><div class="field"><label for="e1">Tuesday end</label><input id="e1" type="time" value="17:30"></div><div class="field"><label for="b1">Unpaid break (min)</label><input id="b1" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="2"><div class="field"><label for="s2">Wednesday start</label><input id="s2" type="time" value="09:00"></div><div class="field"><label for="e2">Wednesday end</label><input id="e2" type="time" value="17:30"></div><div class="field"><label for="b2">Unpaid break (min)</label><input id="b2" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="3"><div class="field"><label for="s3">Thursday start</label><input id="s3" type="time" value="09:00"></div><div class="field"><label for="e3">Thursday end</label><input id="e3" type="time" value="17:30"></div><div class="field"><label for="b3">Unpaid break (min)</label><input id="b3" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="4"><div class="field"><label for="s4">Friday start</label><input id="s4" type="time" value="09:00"></div><div class="field"><label for="e4">Friday end</label><input id="e4" type="time" value="17:30"></div><div class="field"><label for="b4">Unpaid break (min)</label><input id="b4" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="5"><div class="field"><label for="s5">Saturday start</label><input id="s5" type="time" value=""></div><div class="field"><label for="e5">Saturday end</label><input id="e5" type="time" value=""></div><div class="field"><label for="b5">Unpaid break (min)</label><input id="b5" type="number" min="0" step="5" value="0" inputmode="numeric"></div></div><div class="row tc-day" data-i="6"><div class="field"><label for="s6">Sunday start</label><input id="s6" type="time" value=""></div><div class="field"><label for="e6">Sunday end</label><input id="e6" type="time" value=""></div><div class="field"><label for="b6">Unpaid break (min)</label><input id="b6" type="number" min="0" step="5" value="0" inputmode="numeric"></div></div>
   <div class="row">
     <div class="field"><label for="rnd">Round each day to</label><select id="rnd"><option value="0">No rounding</option><option value="15">Nearest 15 minutes</option><option value="6">Nearest 6 minutes (tenth of an hour)</option><option value="5">Nearest 5 minutes</option></select></div>
@@ -142,9 +144,25 @@
 </div>
 <style>@media print { #tc > *:not(#tsdoc) { display: none !important; } }</style>
 <p class="note">Federal law requires overtime after 40 hours in a workweek for most hourly employees; some states, like California, also count daily overtime. Rounding to the nearest 15 minutes is a common payroll practice, but it has to be neutral over time. Check your employer's policy.</p>
+<p class="tldr"><strong>Prefer to tap in and out?</strong>Clocked is my iPhone time card app: one tap to start, breaks and overtime included. It is waiting for App Store review. <a href="/clocked/">See how it works</a>.</p>
+<h2>Hours worked with a lunch break: examples</h2>
+<div style="overflow-x:auto"><table class="breakdown"><thead><tr><th>Shift</th><th>Unpaid lunch</th><th>Hours worked</th><th>Five days</th></tr></thead><tbody>
+<tr><td>9:00 am to 5:00 pm</td><td>30 min</td><td>7.5</td><td>37.5</td></tr>
+<tr><td>9:00 am to 5:00 pm</td><td>1 hour</td><td>7</td><td>35</td></tr>
+<tr><td>8:00 am to 4:30 pm</td><td>30 min</td><td>8</td><td>40</td></tr>
+<tr><td>8:00 am to 5:00 pm</td><td>1 hour</td><td>8</td><td>40</td></tr>
+<tr><td>7:00 am to 5:30 pm</td><td>30 min</td><td>10</td><td>50</td></tr></tbody></table></div>
+<h2>Is lunch paid or unpaid?</h2>
+<ul>
+<li><strong>Meal breaks</strong> of about 30 minutes or more are generally unpaid under federal law, if you are fully relieved from work.</li>
+<li><strong>If you work while you eat,</strong> such as answering phones at your desk, that time counts as work.</li>
+<li><strong>Short breaks</strong> of about 20 minutes or less are normally paid, so don't subtract them.</li>
+</ul>
+<p>State rules can be stricter. Check your state labor office.</p>
 <h2>Converting minutes to decimal hours</h2>
 <p>Divide minutes by 60: 15 min = 0.25, 30 min = 0.5, 45 min = 0.75, 6 min = 0.1. So 7 hours 45 minutes is 7.75 hours.</p>
 <p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<h2>Sources</h2><ul><li><a href="https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked" rel="noopener">US Department of Labor Fact Sheet 22: Hours worked</a></li><li><a href="https://www.dol.gov/agencies/whd/fact-sheets/53-healthcare-hours-worked" rel="noopener">US Department of Labor Fact Sheet 53: Rounding and breaks</a></li></ul><p class="fine">Checked December 23, 2026.</p>
 <script>
 (function () {
   var names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -161,7 +179,7 @@
       w = Math.max(0, w - n('b' + i));
       if (r) w = Math.round(w / r) * r;
       rowsT.push('<tr><td>' + names[i] + '</td><td>' + document.getElementById('s' + i).value + '</td><td>' + document.getElementById('e' + i).value + '</td><td class="r">' + n('b' + i) + ' min</td><td class="r">' + (w / 60).toFixed(2) + '</td></tr>');
-      total += w; out.push('<div class="item"><h3>' + names[i] + ' <span class="badge ok">' + hm(w) + '</span></h3><p>' + (w / 60).toFixed(2) + ' hours</p></div>');
+      total += w; out.push('<div class="item"><p style="display:flex;justify-content:space-between;color:var(--text);font-weight:650;font-size:17px">' + names[i] + ' <span class="badge ok">' + hm(w) + '</span></p><p>' + (w / 60).toFixed(2) + ' hours</p></div>');
     }
     var hrs = total / 60, otAfter = document.getElementById('ot').value === '' ? 40 : n('ot'), reg = Math.min(hrs, otAfter), ot = Math.max(0, hrs - otAfter);
     document.getElementById('out').textContent = hm(total);
@@ -176,16 +194,17 @@
       '<div class="r">Regular ' + reg.toFixed(2) + ' h · Overtime ' + ot.toFixed(2) + ' h<div class="doc-total">Total ' + hrs.toFixed(2) + ' h (' + hm(total) + ')</div>' + (rate ? 'Pay ' + usd.format(reg * rate + ot * rate * x) : '') + '</div>' +
       '<p style="margin-top:30px">Employee signature ____________________ &nbsp; Approved by ____________________</p>';
   }
+  document.getElementById('lunch').addEventListener('change', function () { if (this.value === '') return; for (var i = 0; i < 7; i++) document.getElementById('b' + i).value = document.getElementById('s' + i).value ? this.value : 0; run(); });
   document.getElementById('prt').addEventListener('click', function () { window.print(); });
   document.getElementById('tc').addEventListener('input', run); document.getElementById('tc').addEventListener('change', run); run();
 })();
 </script>
-<p class="fine app-strip" style="margin-top:22px">More from me: <a href="/shoeboxhsa/">ShoeboxHSA</a> (HSA receipts, iPhone) · <a href="/aheadly/">Aheadly</a> (quarterly taxes, iPhone) · <a href="https://apps.apple.com/app/apple-store/id6839231839?pt=128719990&amp;ct=tools-time-card-calculator&amp;mt=8">GiveLedger</a> (donation records, iPhone) · <a href="/fuellog/">Fuel Log</a> (gas and car care, iPhone)</p>
+<p class="fine app-strip" style="margin-top:22px">More from me: <a href="/shoeboxhsa/">ShoeboxHSA</a> (HSA receipts, iPhone) · <a href="/aheadly/">Aheadly</a> (quarterly taxes, iPhone) · <a href="https://apps.apple.com/app/apple-store/id6839231839?pt=128719990&amp;ct=tools-time-card-calculator&amp;mt=8">GiveLedger</a> (donation records, iPhone) · <a href="/fuellog/">Fuel Log</a> (gas and car care, iPhone)</p><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/freelance-rate-calculator"><h3>Freelance hourly rate calculator</h3><p>The hourly rate you need to reach your income goal.</p></a><a class="card" href="/tools/late-fee-calculator"><h3>Invoice late fee calculator</h3><p>Interest and late fees on an overdue invoice.</p></a><a class="card" href="/tools/meeting-cost-calculator"><h3>Meeting cost calculator</h3><p>What a meeting costs, with a live running timer.</p></a><a class="card" href="/tools/pto-planner"><h3>PTO and long weekend planner</h3><p>Turn your vacation days into the longest breaks around holidays.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
-<textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/time-card-calculator?embed=1&quot; title=&quot;Time card calculator&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/time-card-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
+<textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/time-card-calculator?embed=1&quot; title=&quot;Time card calculator with lunch break&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/time-card-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
 <button class="btn ghost" type="button" onclick="var t=this.previousElementSibling;t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy embed code</button>
 </details>
 <h2>Questions</h2>

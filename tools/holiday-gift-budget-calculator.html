@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Holiday Gift Budget Calculator: Plan Christmas Gifts and Spending</title>
-<meta name="description" content="Free holiday budget calculator: list everyone you&#x27;re buying for, add food, decorations, travel and shipping, and see your total and how much to save each…">
+<title>Christmas Budget Calculator: Holiday Gifts and Spending</title>
+<meta name="description" content="Free Christmas budget calculator: add gifts per person, food, travel and shipping to see your holiday total and how much to save each week. No sign-up.">
 <link rel="canonical" href="https://parthdarji.com/tools/holiday-gift-budget-calculator">
 
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Holiday gift budget calculator">
-<meta property="og:description" content="Free holiday budget calculator: list everyone you&#x27;re buying for, add food, decorations, travel and shipping, and see your total and how much to save each…">
+<meta property="og:title" content="Christmas and holiday budget calculator">
+<meta property="og:description" content="Free Christmas budget calculator: add gifts per person, food, travel and shipping to see your holiday total and how much to save each week. No sign-up.">
 <meta property="og:url" content="https://parthdarji.com/tools/holiday-gift-budget-calculator">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-holiday-gift-budget-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -20,6 +20,7 @@
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="stylesheet" href="/assets/site.css?v=16">
+<style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
 (function () { if (!/[?&]embed=1/.test(location.search)) return;
@@ -36,8 +37,8 @@
  "@graph": [
   {
    "@type": "WebApplication",
-   "name": "Holiday gift budget calculator",
-   "description": "Free holiday budget calculator: list everyone you're buying for, add food, decorations, travel and shipping, and see your total and how much to save each\u2026",
+   "name": "Christmas and holiday budget calculator",
+   "description": "Free Christmas budget calculator: add gifts per person, food, travel and shipping to see your holiday total and how much to save each week. No sign-up.",
    "url": "https://parthdarji.com/tools/holiday-gift-budget-calculator",
    "inLanguage": "en-US",
    "author": {
@@ -61,7 +62,7 @@
      "name": "How much should I spend on Christmas gifts?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Start from what you can pay without debt, then split it across people. Many people set a per-person cap and budget 20-40% extra for food, wrapping and shipping."
+      "text": "Start from what you can pay without debt, then split it across people. Set a cap for each person, and add food, wrapping and shipping before you decide what is left for gifts."
      }
     },
     {
@@ -86,7 +87,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Holiday gift budget calculator",
+     "name": "Christmas and holiday budget calculator",
      "item": "https://parthdarji.com/tools/holiday-gift-budget-calculator"
     }
    ]
@@ -110,14 +111,14 @@
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
-<h1>Holiday gift budget calculator</h1>
-<p class="meta">By Parth Darji · Updated November 23, 2026</p>
+<h1>Christmas and holiday budget calculator</h1>
+<p class="meta">By Parth Darji · Updated December 23, 2026</p>
 <p>Add everyone you're buying for and the extras that sneak up on you. You'll see the total and how much to set aside each week. Your list stays in this browser.</p>
 <div class="tool" id="hb">
-  <h3 style="margin-top:0">Gifts</h3>
+  <h2 style="margin:0 0 8px;font-size:19px">Gifts</h2>
   <div id="people"></div>
   <button class="btn ghost" type="button" id="add">+ Add a person</button>
-  <h3>Extras</h3>
+  <h2 style="margin:24px 0 8px;font-size:19px">Extras</h2>
   <div class="row">
     <div class="field"><label for="x-food">Food and hosting ($)</label><input id="x-food" class="x" type="number" min="0" value="150" inputmode="decimal"></div>
     <div class="field"><label for="x-dec">Decorations ($)</label><input id="x-dec" class="x" type="number" min="0" value="50" inputmode="decimal"></div>
@@ -135,10 +136,13 @@
 <h2>Tips that actually help</h2>
 <ul>
 <li><strong>Set the total first,</strong> then split it across people. It's easier to stick to one number than to twenty.</li>
-<li><strong>Don't forget the extras.</strong> Food, wrapping and shipping often add 20-40% on top of gifts.</li>
-<li><strong>Pay cash or debit</strong> if you can. Holiday spending on a credit card at 20%+ interest can cost you for months.</li>
+<li><strong>Don't forget the extras.</strong> Food, wrapping, travel and shipping belong in the total too.</li>
+<li><strong>Pay cash or debit</strong> if you can. Credit card interest can keep you paying for this year's gifts well into next year.</li>
 <li><strong>Agree on limits</strong> with family: a gift exchange or a price cap per person saves everyone money.</li>
 </ul>
+<h2>How much to save each week for next Christmas</h2>
+<p>Starting in January spreads the cost over the whole year. These are weekly amounts over 50, 25 and 12 weeks. Change the holiday date above to get your own.</p>
+<div style="overflow-x:auto"><table class="breakdown"><thead><tr><th>Budget</th><th>From January</th><th>From July</th><th>From October</th></tr></thead><tbody><tr><td>$500</td><td>$10</td><td>$20</td><td>$42</td></tr><tr><td>$1,000</td><td>$20</td><td>$40</td><td>$84</td></tr><tr><td>$1,500</td><td>$30</td><td>$60</td><td>$125</td></tr><tr><td>$2,500</td><td>$50</td><td>$100</td><td>$209</td></tr></tbody></table></div>
 <p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
@@ -150,8 +154,8 @@
   try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   function row(name, amt) {
     var d = document.createElement('div'); d.className = 'row person';
-    d.innerHTML = '<div class="field"><label>Name or group</label><input type="text" class="pn" autocomplete="off"></div>' +
-      '<div class="field"><label>Gift budget ($)</label><input type="number" min="0" class="pa" inputmode="decimal"></div>' +
+    d.innerHTML = '<div class="field"><label>Name or group<input type="text" class="pn" autocomplete="off" style="margin-top:8px"></label></div>' +
+      '<div class="field"><label>Gift budget ($)<input type="number" min="0" class="pa" inputmode="decimal" style="margin-top:8px"></label></div>' +
       '<div class="field" style="align-self:end"><button type="button" class="chip rm" aria-label="Remove">Remove</button></div>';
     d.querySelector('.pn').value = name; d.querySelector('.pa').value = amt;
     d.querySelector('.rm').addEventListener('click', function () { d.remove(); run(); });
@@ -173,7 +177,7 @@
     document.getElementById('total').textContent = usd.format(total);
     var target = new Date(day.value + 'T00:00:00'), days = Math.ceil((target - new Date()) / 864e5), weeks = Math.max(1, Math.ceil(days / 7));
     var parts = [usd.format(gifts) + ' gifts · ' + usd.format(extras) + ' extras'];
-    if (days > 0) parts.push('Save about ' + usd.format(total / weeks) + ' a week for ' + weeks + (weeks === 1 ? ' week' : ' weeks'));
+    if (days >= 7) parts.push('Save about ' + usd.format(total / weeks) + ' a week for ' + weeks + (weeks === 1 ? ' week' : ' weeks'));
     if (limit) parts.push(total > limit ? usd.format(total - limit) + ' over your budget' : usd.format(limit - total) + ' under your budget');
     document.getElementById('sub').textContent = parts.join(' · ');
     try { localStorage.setItem(KEY, JSON.stringify({ p: p, x: xs, d: day.value, l: document.getElementById('limit').value })); } catch (e) {}
@@ -183,14 +187,14 @@
 </script>
 <p class="fine app-strip" style="margin-top:22px">More from me: <a href="/shoeboxhsa/">ShoeboxHSA</a> (HSA receipts, iPhone) · <a href="/aheadly/">Aheadly</a> (quarterly taxes, iPhone) · <a href="https://apps.apple.com/app/apple-store/id6839231839?pt=128719990&amp;ct=tools-holiday-gift-budget-calculator&amp;mt=8">GiveLedger</a> (donation records, iPhone) · <a href="/fuellog/">Fuel Log</a> (gas and car care, iPhone)</p>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/warranty-expiry-calculator"><h3>Warranty expiry calculator</h3><p>Find the end date of a warranty and add a reminder before it runs out.</p></a><a class="card" href="/tools/home-inventory-checklist"><h3>Home inventory checklist</h3><p>Room-by-room list of what to record for insurance, plus what to save for each item.</p></a><a class="card" href="/tools/trip-expense-splitter"><h3>Trip expense splitter</h3><p>Who owes whom after a trip or group dinner, in the fewest payments.</p></a><a class="card" href="/tools/bill-split-by-income-calculator"><h3>Bill split by income calculator</h3><p>Split shared bills fairly by each person's income.</p></a></div>
+<div class="cards"><a class="card" href="/tools/warranty-expiry-calculator"><h3>Warranty expiration date calculator</h3><p>Find the end date of a warranty and add a reminder before it runs out.</p></a><a class="card" href="/tools/home-inventory-checklist"><h3>Home inventory checklist</h3><p>Room-by-room list of what to record for insurance, plus what to save for each item.</p></a><a class="card" href="/tools/trip-expense-splitter"><h3>Trip expense splitter</h3><p>Who owes whom after a trip or group dinner, in the fewest payments.</p></a><a class="card" href="/tools/bill-split-by-income-calculator"><h3>Bill split by income calculator</h3><p>Split shared bills fairly by each person's income.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
-<textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/holiday-gift-budget-calculator?embed=1&quot; title=&quot;Holiday gift budget calculator&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/holiday-gift-budget-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
+<textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/holiday-gift-budget-calculator?embed=1&quot; title=&quot;Christmas and holiday budget calculator&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/holiday-gift-budget-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
 <button class="btn ghost" type="button" onclick="var t=this.previousElementSibling;t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy embed code</button>
 </details>
 <h2>Questions</h2>
-<details><summary>How much should I spend on Christmas gifts?</summary><p>Start from what you can pay without debt, then split it across people. Many people set a per-person cap and budget 20-40% extra for food, wrapping and shipping.</p></details>
+<details><summary>How much should I spend on Christmas gifts?</summary><p>Start from what you can pay without debt, then split it across people. Set a cap for each person, and add food, wrapping and shipping before you decide what is left for gifts.</p></details>
 <details><summary>How do I make a holiday budget?</summary><p>List everyone you buy for with an amount, add extras like food, decorations, travel and shipping, compare the total to what you can afford, and save a set amount each week until the holiday.</p></details>
 </article>
 </main>
