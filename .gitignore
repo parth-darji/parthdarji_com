@@ -1,4 +1,4 @@
-node_modules/.vite/
+node_modules/
 .vite/
 .DS_Store
 *.log
