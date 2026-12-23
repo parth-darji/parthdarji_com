@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=16">
+<link rel="stylesheet" href="/assets/site.css?v=17">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -36,7 +36,7 @@
    "author": {
     "@type": "Person",
     "name": "Parth Darji",
-    "url": "https://parthdarji.com/"
+    "url": "https://parthdarji.com/about"
    },
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "Any",
@@ -104,7 +104,7 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Trip expense splitter</h1>
-<p class="meta">By Parth Darji · Updated November 23, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 23, 2026</p>
 <p>Add the people, then each expense with who paid and who it was for. You'll get the simplest set of payments to settle up. Nothing is uploaded; use the share link to send the group the same view.</p>
 <div class="tool" id="tx">
   <div class="field"><label for="ppl">People, one per line</label><textarea id="ppl" rows="4" >Alex
@@ -207,9 +207,34 @@ Priya</textarea></div>
   sync(); run();
 })();
 </script>
-<p class="fine app-strip" style="margin-top:22px">More from me: <a href="/shoeboxhsa/">ShoeboxHSA</a> (HSA receipts, iPhone) · <a href="/aheadly/">Aheadly</a> (quarterly taxes, iPhone) · <a href="https://apps.apple.com/app/apple-store/id6839231839?pt=128719990&amp;ct=tools-trip-expense-splitter&amp;mt=8">GiveLedger</a> (donation records, iPhone) · <a href="/fuellog/">Fuel Log</a> (gas and car care, iPhone)</p>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/bill-split-by-income-calculator"><h3>Bill split by income calculator</h3><p>Split shared bills fairly by each person's income.</p></a><a class="card" href="/tools/rent-split-by-room-calculator"><h3>Rent split by room size calculator</h3><p>Split rent fairly between roommates by room size.</p></a><a class="card" href="/tools/sinking-fund-calculator"><h3>Sinking fund planner</h3><p>How much to save each month for several goals at once.</p></a><a class="card" href="/tools/unit-price-calculator"><h3>Unit price comparison</h3><p>Which size or brand is really cheaper per ounce, gram or item.</p></a></div>
+<div class="cards"><a class="card" href="/tools/bill-split-by-income-calculator"><h3>Bill split by income calculator</h3><p>Split shared bills fairly by each person's income.</p></a><a class="card" href="/tools/rent-split-by-room-calculator"><h3>Rent split by room size calculator</h3><p>Split rent fairly between roommates by room size.</p></a><a class="card" href="/tools/sinking-fund-calculator"><h3>Sinking fund planner</h3><p>How much to save each month for several goals at once.</p></a><a class="card" href="/tools/unit-price-calculator"><h3>Unit price comparison</h3><p>Which size or brand is really cheaper per ounce, gram or item.</p></a></div><script>
+(function () {
+  if (/[?&]embed=1/.test(location.search)) return;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false;
+  var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
+  bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
+  function draw() {
+    queued = false; cur = null;
+    var h = vv ? vv.height : innerHeight, off = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    tools.forEach(function (t) {
+      var n = t.querySelector('.big-number'); if (cur || !n || !n.textContent.trim()) return;
+      var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
+      if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
+    });
+    bar.hidden = !cur; if (!cur) return;
+    var p = cur.previousElementSibling;
+    lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
+    bar.style.marginBottom = off + 'px';
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, ask); });
+  if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
+  ask();
+})();
+</script>
 <h2>Questions</h2>
 <details><summary>How do you split trip expenses fairly?</summary><p>Add every expense with who paid and who it was for. Each person's share is what they owe; subtract it from what they paid. People who paid more than their share get paid back by those who paid less.</p></details>
 <details><summary>How do I figure out who owes whom?</summary><p>Work out each person's balance (paid minus share), then match the people who owe with the people who are owed. This tool does that with the fewest payments.</p></details>
@@ -223,7 +248,8 @@ Priya</textarea></div>
       <a href="/hsa/">HSA guides</a>
       <a href="/tools/privacy">Privacy</a>
       <a href="/terms">Terms</a>
-      <a href="mailto:hello@parthdarji.com">Contact</a>
+      <a href="/about">About</a>
+      <a href="mailto:support@parthdarji.com">Contact</a>
     </nav>
     <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
   </div>

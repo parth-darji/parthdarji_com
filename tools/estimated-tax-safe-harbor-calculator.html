@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=16">
+<link rel="stylesheet" href="/assets/site.css?v=17">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -36,7 +36,7 @@
    "author": {
     "@type": "Person",
     "name": "Parth Darji",
-    "url": "https://parthdarji.com/"
+    "url": "https://parthdarji.com/about"
    },
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "Any",
@@ -112,7 +112,7 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Estimated tax safe harbor calculator 2026</h1>
-<p class="meta">By Parth Darji · Updated December 4, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 4, 2026</p>
 <div class="tldr"><strong>In short</strong>You generally avoid the IRS underpayment penalty for 2026 if withholding plus estimated payments reach the smaller of <strong>90% of your 2026 tax</strong> or <strong>100% of your 2025 tax</strong> (<strong>110%</strong> if your 2025 AGI was over $150,000, or $75,000 married filing separately).</div>
 <style>.wx td:last-child{text-align:right;white-space:nowrap}</style>
 <div class="tool" id="sh">
@@ -127,7 +127,7 @@
   </div>
   <div id="out" aria-live="polite"></div>
 </div>
-<p class="tldr" style="margin-top:14px"><strong>Never miss a quarter</strong>Aheadly is my iPhone app for 1099 workers: it shows what to set aside from each payment and what to send the IRS before every due date. <a href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-estimated-tax-safe-harbor-calculat&amp;mt=8">Get Aheadly on the App Store →</a> or <a href="/aheadly/">see how it works</a>.</p>
+<aside class="promo appcard"><img src="/images/apps/aheadly-192.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Aheadly</strong> · Never miss a quarter. See what to set aside from each payment and what to send the IRS before every due date.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-estimated-tax-safe-harbor-calculat&amp;mt=8">Get Aheadly for iPhone</a> <a class="how" href="/aheadly/">See how it works</a></div></aside>
 <p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <h2>Where to find the numbers</h2>
 <p>Your 2025 total tax is on line 24 of your 2025 Form 1040. Your AGI is on line 11. Your 2025 return must have covered a full 12 months to use the prior-year rule.</p>
@@ -164,9 +164,35 @@
   }
   $('sh').addEventListener('input', run); $('sh').addEventListener('change', run); run();
 })();
-</script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
+</script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/missed-estimated-tax-payment"><h3>Missed an estimated tax payment?</h3><p>What to do if you missed or paid a quarterly estimated tax payment late, and how the penalty works.</p></a><a class="card" href="/tools/self-employment-tax-calculator-2026"><h3>Self-employment tax calculator 2026</h3><p>Work out 2026 self-employment tax from net profit, with the half you can deduct.</p></a><a class="card" href="/tools/nanny-tax-calculator"><h3>Nanny tax calculator 2026</h3><p>Work out 2026 nanny tax: Social Security, Medicare and FUTA for you and your household employee.</p></a><a class="card" href="/tools/do-i-owe-nanny-tax"><h3>Do I owe nanny tax?</h3><p>Answer four questions to see whether 2026 household employment taxes apply to you.</p></a></div>
+<div class="cards"><a class="card" href="/tools/missed-estimated-tax-payment"><h3>Missed an estimated tax payment?</h3><p>What to do if you missed or paid a quarterly estimated tax payment late, and how the penalty works.</p></a><a class="card" href="/tools/self-employment-tax-calculator-2026"><h3>Self-employment tax calculator 2026</h3><p>Work out 2026 self-employment tax from net profit, with the half you can deduct.</p></a><a class="card" href="/tools/nanny-tax-calculator"><h3>Nanny tax calculator 2026</h3><p>Work out 2026 nanny tax: Social Security, Medicare and FUTA for you and your household employee.</p></a><a class="card" href="/tools/do-i-owe-nanny-tax"><h3>Do I owe nanny tax?</h3><p>Answer four questions to see whether 2026 household employment taxes apply to you.</p></a></div><script>
+(function () {
+  if (/[?&]embed=1/.test(location.search)) return;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false;
+  var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
+  bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
+  function draw() {
+    queued = false; cur = null;
+    var h = vv ? vv.height : innerHeight, off = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    tools.forEach(function (t) {
+      var n = t.querySelector('.big-number'); if (cur || !n || !n.textContent.trim()) return;
+      var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
+      if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
+    });
+    bar.hidden = !cur; if (!cur) return;
+    var p = cur.previousElementSibling;
+    lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
+    bar.style.marginBottom = off + 'px';
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, ask); });
+  if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
+  ask();
+})();
+</script>
 <h2>Questions</h2>
 <details><summary>What is the estimated tax safe harbor?</summary><p>If your 2026 withholding and estimated payments reach the smaller of 90% of your 2026 tax or 100% of your 2025 tax (110% if 2025 AGI was over $150,000), you generally avoid the underpayment penalty, even if you owe more when you file.</p></details>
 <details><summary>Do I still owe the rest of my tax?</summary><p>Yes. The safe harbor only avoids the penalty. Any remaining tax is due by April 15, 2027.</p></details>
@@ -181,7 +207,8 @@
       <a href="/hsa/">HSA guides</a>
       <a href="/tools/privacy">Privacy</a>
       <a href="/terms">Terms</a>
-      <a href="mailto:hello@parthdarji.com">Contact</a>
+      <a href="/about">About</a>
+      <a href="mailto:support@parthdarji.com">Contact</a>
     </nav>
     <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
   </div>

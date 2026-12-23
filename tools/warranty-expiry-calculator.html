@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=16">
+<link rel="stylesheet" href="/assets/site.css?v=17">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -36,7 +36,7 @@
    "author": {
     "@type": "Person",
     "name": "Parth Darji",
-    "url": "https://parthdarji.com/"
+    "url": "https://parthdarji.com/about"
    },
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "Any",
@@ -120,7 +120,7 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Warranty expiration date calculator</h1>
-<p class="meta">By Parth Darji · Updated December 23, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 23, 2026</p>
 <div class="tldr"><strong>In short</strong>Enter the date you bought something and how long the warranty lasts. You get the end date, how many days are left, and a calendar reminder so you can make a claim in time.</div>
 <style>.wx td:last-child{text-align:right;white-space:nowrap}.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:14px}.pill.ok{background:var(--brand-soft);color:var(--brand-ink)}.pill.soon{background:var(--amber-soft);color:var(--amber)}.pill.gone{background:var(--red-soft);color:var(--red)}</style>
 <div class="tool" id="wc">
@@ -181,7 +181,7 @@
   <div class="row"><div class="field"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" required placeholder="you@example.com"></div></div>
   <input type="text" name="website" id="wl-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
   <button class="btn" type="submit">Tell me if it launches</button>
-  <p class="fine" id="wl-msg" aria-live="polite" style="margin-top:10px">Used only for that launch email. To be removed, write to hello@parthdarji.com. <a href="/tools/privacy">Privacy</a></p>
+  <p class="fine" id="wl-msg" aria-live="polite" style="margin-top:10px">Used only for that launch email. To be removed, write to support@parthdarji.com. <a href="/tools/privacy">Privacy</a></p>
 </form>
 <script>
 (function () {
@@ -216,6 +216,7 @@
   function run() {
     var p = parse($('buy').value), len = parseFloat($('len').value), unit = $('unit').value;
     if (!p || !(len > 0)) { $('out').innerHTML = '<p class="fine">Enter the purchase date and the warranty length.</p>'; cur = null; $('ics').disabled = true; return; }
+    if (len > { days: 36525, months: 1200, years: 100 }[unit]) { $('out').innerHTML = '<p class="fine">That is longer than 100 years. Check the length and the unit.</p>'; cur = null; $('ics').disabled = true; return; }
     var months = unit === 'years' ? Math.round(len * 12) : Math.round(len), byDay = unit === 'days';
     var end = byDay ? new Date(p.getFullYear(), p.getMonth(), p.getDate() + months) : addMonths(p, months), days = Math.round((end - today()) / 86400000);
     var lead = Math.max(0, parseInt($('lead').value, 10) || 0), rem = new Date(end.getFullYear(), end.getMonth(), end.getDate() - lead);
@@ -251,9 +252,35 @@
   $('buy').value = iso(today());
   $('wc').addEventListener('input', run); $('wc').addEventListener('change', run); run();
 })();
-</script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
+</script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/home-inventory-checklist"><h3>Home inventory checklist</h3><p>Room-by-room list of what to record for insurance, plus what to save for each item.</p></a><a class="card" href="/tools/trip-expense-splitter"><h3>Trip expense splitter</h3><p>Who owes whom after a trip or group dinner, in the fewest payments.</p></a><a class="card" href="/tools/bill-split-by-income-calculator"><h3>Bill split by income calculator</h3><p>Split shared bills fairly by each person's income.</p></a><a class="card" href="/tools/rent-split-by-room-calculator"><h3>Rent split by room size calculator</h3><p>Split rent fairly between roommates by room size.</p></a></div>
+<div class="cards"><a class="card" href="/tools/home-inventory-checklist"><h3>Home inventory checklist</h3><p>Room-by-room list of what to record for insurance, plus what to save for each item.</p></a><a class="card" href="/tools/trip-expense-splitter"><h3>Trip expense splitter</h3><p>Who owes whom after a trip or group dinner, in the fewest payments.</p></a><a class="card" href="/tools/bill-split-by-income-calculator"><h3>Bill split by income calculator</h3><p>Split shared bills fairly by each person's income.</p></a><a class="card" href="/tools/rent-split-by-room-calculator"><h3>Rent split by room size calculator</h3><p>Split rent fairly between roommates by room size.</p></a></div><script>
+(function () {
+  if (/[?&]embed=1/.test(location.search)) return;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false;
+  var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
+  bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
+  function draw() {
+    queued = false; cur = null;
+    var h = vv ? vv.height : innerHeight, off = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    tools.forEach(function (t) {
+      var n = t.querySelector('.big-number'); if (cur || !n || !n.textContent.trim()) return;
+      var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
+      if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
+    });
+    bar.hidden = !cur; if (!cur) return;
+    var p = cur.previousElementSibling;
+    lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
+    bar.style.marginBottom = off + 'px';
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, ask); });
+  if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
+  ask();
+})();
+</script>
 <h2>Questions</h2>
 <details><summary>How do I calculate when a warranty ends?</summary><p>Add the warranty length to the purchase date. A 12-month warranty bought on June 10 ends on June 10 of the next year. Check your terms, since some start on delivery or installation.</p></details>
 <details><summary>How is an extended warranty refund calculated?</summary><p>Often as the unused share of the contract times the price you paid, minus a cancellation fee. Car contracts may use time or miles, whichever leaves less. Your contract sets the exact method.</p></details>
@@ -269,7 +296,8 @@
       <a href="/hsa/">HSA guides</a>
       <a href="/tools/privacy">Privacy</a>
       <a href="/terms">Terms</a>
-      <a href="mailto:hello@parthdarji.com">Contact</a>
+      <a href="/about">About</a>
+      <a href="mailto:support@parthdarji.com">Contact</a>
     </nav>
     <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
   </div>

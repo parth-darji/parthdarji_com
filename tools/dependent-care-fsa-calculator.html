@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=16">
+<link rel="stylesheet" href="/assets/site.css?v=17">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -44,7 +44,7 @@
    "author": {
     "@type": "Person",
     "name": "Parth Darji",
-    "url": "https://parthdarji.com/"
+    "url": "https://parthdarji.com/about"
    },
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "Any",
@@ -112,7 +112,7 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Dependent care FSA calculator 2026</h1>
-<p class="meta">By Parth Darji · Updated November 23, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 23, 2026</p>
 <div class="tldr"><strong>In short</strong>For 2026 the dependent care FSA limit rose to $7,500 per household ($3,750 if married filing separately). Money you set aside skips federal income tax, Social Security and Medicare tax, and usually state tax. Your employer's plan may use a lower limit, so check.</div>
 <div class="tool" id="dc">
   <div class="row">
@@ -126,7 +126,7 @@
   <div class="big-number" id="out" aria-live="polite">$0</div>
   <p class="fine" id="sub"></p>
 </div>
-<p class="tldr" style="margin-top:14px"><strong>Next step</strong>Keep every care receipt and FSA or HSA claim organized on your iPhone with ShoeboxHSA. <a href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-dependent-care-fsa-calculator&amp;mt=8">Get ShoeboxHSA for iPhone →</a></p>
+<aside class="promo appcard"><img src="/images/apps/shoeboxhsa-192.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>ShoeboxHSA</strong> · Keep every care receipt and FSA or HSA claim organized on your iPhone with ShoeboxHSA.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-dependent-care-fsa-calculator&amp;mt=8">Get ShoeboxHSA for iPhone</a> <a class="how" href="/shoeboxhsa/">See how it works</a></div></aside>
 <p class="note">Qualifying care is for children under 13 or a spouse or dependent who can't care for themselves, so you (and your spouse) can work or look for work. Money left at the end of the plan year can be lost, so don't put in more than you'll spend. Expenses paid with the FSA can't also count toward the Child and Dependent Care Credit. Payroll tax savings stop above the Social Security wage limit. An estimate.</p>
 <h2>FSA or the child care credit?</h2>
 <p>The credit covers up to $3,000 of expenses for one child or $6,000 for two or more. Many families with income above modest levels save more with the FSA, and some can use both on different expenses. A tax professional or your tax software can compare the two for your income.</p>
@@ -154,7 +154,33 @@
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
 <textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/dependent-care-fsa-calculator?embed=1&quot; title=&quot;Dependent care FSA calculator 2026&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/dependent-care-fsa-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
 <button class="btn ghost" type="button" onclick="var t=this.previousElementSibling;t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy embed code</button>
-</details>
+</details><script>
+(function () {
+  if (/[?&]embed=1/.test(location.search)) return;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false;
+  var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
+  bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
+  function draw() {
+    queued = false; cur = null;
+    var h = vv ? vv.height : innerHeight, off = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    tools.forEach(function (t) {
+      var n = t.querySelector('.big-number'); if (cur || !n || !n.textContent.trim()) return;
+      var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
+      if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
+    });
+    bar.hidden = !cur; if (!cur) return;
+    var p = cur.previousElementSibling;
+    lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
+    bar.style.marginBottom = off + 'px';
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, ask); });
+  if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
+  ask();
+})();
+</script>
 <h2>Questions</h2>
 <details><summary>What is the dependent care FSA limit for 2026?</summary><p>$7,500 per household, or $3,750 if married filing separately. The One Big Beautiful Bill Act raised it from $5,000. Employers can keep a lower plan limit.</p></details>
 <details><summary>How much does a dependent care FSA save?</summary><p>Your contribution skips federal income tax, 7.65% Social Security and Medicare tax, and usually state tax. At a 22% bracket and 5% state tax, $7,500 saves about $2,600.</p></details>
@@ -168,7 +194,8 @@
       <a href="/hsa/">HSA guides</a>
       <a href="/tools/privacy">Privacy</a>
       <a href="/terms">Terms</a>
-      <a href="mailto:hello@parthdarji.com">Contact</a>
+      <a href="/about">About</a>
+      <a href="mailto:support@parthdarji.com">Contact</a>
     </nav>
     <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
   </div>

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=16">
+<link rel="stylesheet" href="/assets/site.css?v=17">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -44,7 +44,7 @@
    "author": {
     "@type": "Person",
     "name": "Parth Darji",
-    "url": "https://parthdarji.com/"
+    "url": "https://parthdarji.com/about"
    },
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "Any",
@@ -120,11 +120,11 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Time card calculator with lunch break</h1>
-<p class="meta">By Parth Darji · Updated December 23, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 23, 2026</p>
 <p>Enter your start time, end time and lunch for each day to get your hours and pay for the week. Overnight shifts work too (an end time earlier than the start counts as the next day). Leave a day empty if you didn't work.</p>
 <div class="tool" id="tc">
   <div class="field"><label for="lunch">Same unpaid lunch every day</label><select id="lunch"><option value="">Set each day myself</option><option value="0">No lunch break</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option></select></div>
-  <div class="row tc-day" data-i="0"><div class="field"><label for="s0">Monday start</label><input id="s0" type="time" value="09:00"></div><div class="field"><label for="e0">Monday end</label><input id="e0" type="time" value="17:30"></div><div class="field"><label for="b0">Unpaid break (min)</label><input id="b0" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="1"><div class="field"><label for="s1">Tuesday start</label><input id="s1" type="time" value="09:00"></div><div class="field"><label for="e1">Tuesday end</label><input id="e1" type="time" value="17:30"></div><div class="field"><label for="b1">Unpaid break (min)</label><input id="b1" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="2"><div class="field"><label for="s2">Wednesday start</label><input id="s2" type="time" value="09:00"></div><div class="field"><label for="e2">Wednesday end</label><input id="e2" type="time" value="17:30"></div><div class="field"><label for="b2">Unpaid break (min)</label><input id="b2" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="3"><div class="field"><label for="s3">Thursday start</label><input id="s3" type="time" value="09:00"></div><div class="field"><label for="e3">Thursday end</label><input id="e3" type="time" value="17:30"></div><div class="field"><label for="b3">Unpaid break (min)</label><input id="b3" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="4"><div class="field"><label for="s4">Friday start</label><input id="s4" type="time" value="09:00"></div><div class="field"><label for="e4">Friday end</label><input id="e4" type="time" value="17:30"></div><div class="field"><label for="b4">Unpaid break (min)</label><input id="b4" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="5"><div class="field"><label for="s5">Saturday start</label><input id="s5" type="time" value=""></div><div class="field"><label for="e5">Saturday end</label><input id="e5" type="time" value=""></div><div class="field"><label for="b5">Unpaid break (min)</label><input id="b5" type="number" min="0" step="5" value="0" inputmode="numeric"></div></div><div class="row tc-day" data-i="6"><div class="field"><label for="s6">Sunday start</label><input id="s6" type="time" value=""></div><div class="field"><label for="e6">Sunday end</label><input id="e6" type="time" value=""></div><div class="field"><label for="b6">Unpaid break (min)</label><input id="b6" type="number" min="0" step="5" value="0" inputmode="numeric"></div></div>
+  <div class="row tc-day" data-i="0"><div class="field"><label for="s0">Monday start</label><input id="s0" type="time" value="09:00"></div><div class="field"><label for="e0">Monday end</label><input id="e0" type="time" value="17:30"></div><div class="field"><label for="b0">Break (min)</label><input id="b0" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="1"><div class="field"><label for="s1">Tuesday start</label><input id="s1" type="time" value="09:00"></div><div class="field"><label for="e1">Tuesday end</label><input id="e1" type="time" value="17:30"></div><div class="field"><label for="b1">Break (min)</label><input id="b1" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="2"><div class="field"><label for="s2">Wednesday start</label><input id="s2" type="time" value="09:00"></div><div class="field"><label for="e2">Wednesday end</label><input id="e2" type="time" value="17:30"></div><div class="field"><label for="b2">Break (min)</label><input id="b2" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="3"><div class="field"><label for="s3">Thursday start</label><input id="s3" type="time" value="09:00"></div><div class="field"><label for="e3">Thursday end</label><input id="e3" type="time" value="17:30"></div><div class="field"><label for="b3">Break (min)</label><input id="b3" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="4"><div class="field"><label for="s4">Friday start</label><input id="s4" type="time" value="09:00"></div><div class="field"><label for="e4">Friday end</label><input id="e4" type="time" value="17:30"></div><div class="field"><label for="b4">Break (min)</label><input id="b4" type="number" min="0" step="5" value="30" inputmode="numeric"></div></div><div class="row tc-day" data-i="5"><div class="field"><label for="s5">Saturday start</label><input id="s5" type="time" value=""></div><div class="field"><label for="e5">Saturday end</label><input id="e5" type="time" value=""></div><div class="field"><label for="b5">Break (min)</label><input id="b5" type="number" min="0" step="5" value="0" inputmode="numeric"></div></div><div class="row tc-day" data-i="6"><div class="field"><label for="s6">Sunday start</label><input id="s6" type="time" value=""></div><div class="field"><label for="e6">Sunday end</label><input id="e6" type="time" value=""></div><div class="field"><label for="b6">Break (min)</label><input id="b6" type="number" min="0" step="5" value="0" inputmode="numeric"></div></div>
   <div class="row">
     <div class="field"><label for="rnd">Round each day to</label><select id="rnd"><option value="0">No rounding</option><option value="15">Nearest 15 minutes</option><option value="6">Nearest 6 minutes (tenth of an hour)</option><option value="5">Nearest 5 minutes</option></select></div>
     <div class="field"><label for="rate">Hourly rate ($, optional)</label><input id="rate" type="number" min="0" step="0.25" value="" placeholder="e.g. 22" inputmode="decimal"></div>
@@ -142,7 +142,7 @@
   <button class="btn" type="button" id="prt">Print or save timesheet as PDF</button>
   <div class="doc print-only" id="tsdoc"></div>
 </div>
-<style>@media print { #tc > *:not(#tsdoc) { display: none !important; } }</style>
+<style>@media (max-width: 600px) { .tc-day { grid-template-columns: 1fr 1fr 78px; gap: 8px; } .tc-day .field { margin-bottom: 10px; } .tc-day label { font-size: 13px; white-space: nowrap; } .tc-day input { padding: 10px 8px; font-size: 16px; } .tc-day input::-webkit-calendar-picker-indicator { display: none; } } @media print { #tc > *:not(#tsdoc) { display: none !important; } }</style>
 <p class="note">Federal law requires overtime after 40 hours in a workweek for most hourly employees; some states, like California, also count daily overtime. Rounding to the nearest 15 minutes is a common payroll practice, but it has to be neutral over time. Check your employer's policy.</p>
 <p class="tldr"><strong>Prefer to tap in and out?</strong>Clocked is my iPhone time card app: one tap to start, breaks and overtime included. It is waiting for App Store review. <a href="/clocked/">See how it works</a>.</p>
 <h2>Hours worked with a lunch break: examples</h2>
@@ -171,11 +171,11 @@
   function hm(m) { m = Math.round(m); return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2); }
   function n(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
   function run() {
-    var r = +document.getElementById('rnd').value, total = 0, out = [], rowsT = [];
+    var r = +document.getElementById('rnd').value, total = 0, out = [], rowsT = [], same = [];
     for (var i = 0; i < 7; i++) {
       var s = mins(document.getElementById('s' + i).value), e = mins(document.getElementById('e' + i).value);
       if (s === null || e === null) continue;
-      var w = e - s; if (w <= 0) w += 1440;
+      var w = e - s; if (w === 0) same.push(names[i]); if (w < 0) w += 1440;
       w = Math.max(0, w - n('b' + i));
       if (r) w = Math.round(w / r) * r;
       rowsT.push('<tr><td>' + names[i] + '</td><td>' + document.getElementById('s' + i).value + '</td><td>' + document.getElementById('e' + i).value + '</td><td class="r">' + n('b' + i) + ' min</td><td class="r">' + (w / 60).toFixed(2) + '</td></tr>');
@@ -185,6 +185,7 @@
     document.getElementById('out').textContent = hm(total);
     var rate = n('rate'), x = +document.getElementById('otx').value, t = hrs.toFixed(2) + ' hours · ' + reg.toFixed(2) + ' regular · ' + ot.toFixed(2) + ' overtime';
     if (rate) t += ' · Pay ' + usd.format(reg * rate + ot * rate * x) + ' (' + usd.format(reg * rate) + ' regular + ' + usd.format(ot * rate * x) + ' overtime)';
+    if (same.length) t += ' · ' + same.join(', ') + ': start and end are the same, so counted as 0 hours.';
     document.getElementById('sub').textContent = t;
     document.getElementById('days').innerHTML = out.join('');
     var wk = document.getElementById('wk').value, who = document.getElementById('emp').value;
@@ -198,15 +199,40 @@
   document.getElementById('prt').addEventListener('click', function () { window.print(); });
   document.getElementById('tc').addEventListener('input', run); document.getElementById('tc').addEventListener('change', run); run();
 })();
-</script>
-<p class="fine app-strip" style="margin-top:22px">More from me: <a href="/shoeboxhsa/">ShoeboxHSA</a> (HSA receipts, iPhone) · <a href="/aheadly/">Aheadly</a> (quarterly taxes, iPhone) · <a href="https://apps.apple.com/app/apple-store/id6839231839?pt=128719990&amp;ct=tools-time-card-calculator&amp;mt=8">GiveLedger</a> (donation records, iPhone) · <a href="/fuellog/">Fuel Log</a> (gas and car care, iPhone)</p><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
+</script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/freelance-rate-calculator"><h3>Freelance hourly rate calculator</h3><p>The hourly rate you need to reach your income goal.</p></a><a class="card" href="/tools/late-fee-calculator"><h3>Invoice late fee calculator</h3><p>Interest and late fees on an overdue invoice.</p></a><a class="card" href="/tools/meeting-cost-calculator"><h3>Meeting cost calculator</h3><p>What a meeting costs, with a live running timer.</p></a><a class="card" href="/tools/pto-planner"><h3>PTO and long weekend planner</h3><p>Turn your vacation days into the longest breaks around holidays.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
 <textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/time-card-calculator?embed=1&quot; title=&quot;Time card calculator with lunch break&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/time-card-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
 <button class="btn ghost" type="button" onclick="var t=this.previousElementSibling;t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy embed code</button>
-</details>
+</details><script>
+(function () {
+  if (/[?&]embed=1/.test(location.search)) return;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false;
+  var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
+  bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
+  function draw() {
+    queued = false; cur = null;
+    var h = vv ? vv.height : innerHeight, off = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    tools.forEach(function (t) {
+      var n = t.querySelector('.big-number'); if (cur || !n || !n.textContent.trim()) return;
+      var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
+      if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
+    });
+    bar.hidden = !cur; if (!cur) return;
+    var p = cur.previousElementSibling;
+    lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
+    bar.style.marginBottom = off + 'px';
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, ask); });
+  if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
+  ask();
+})();
+</script>
 <h2>Questions</h2>
 <details><summary>How do I calculate hours worked with a lunch break?</summary><p>Subtract the start time from the end time, then subtract the unpaid break. 9:00 to 5:30 with a 30-minute lunch is 8 hours.</p></details>
 <details><summary>How do I convert hours and minutes to decimal?</summary><p>Divide the minutes by 60 and add them to the hours. 7 hours 45 minutes is 7 + 45/60 = 7.75 hours.</p></details>
@@ -221,7 +247,8 @@
       <a href="/hsa/">HSA guides</a>
       <a href="/tools/privacy">Privacy</a>
       <a href="/terms">Terms</a>
-      <a href="mailto:hello@parthdarji.com">Contact</a>
+      <a href="/about">About</a>
+      <a href="mailto:support@parthdarji.com">Contact</a>
     </nav>
     <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
   </div>

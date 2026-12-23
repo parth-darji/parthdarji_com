@@ -20,7 +20,7 @@
 <link rel="manifest" href="/manifest.json">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://parthdarji.com/#site","name":"Parth Darji","url":"https://parthdarji.com/","publisher":{"@id":"https://parthdarji.com/#parth"}},
-{"@type":"Person","@id":"https://parthdarji.com/#parth","name":"Parth Darji","url":"https://parthdarji.com/","jobTitle":"Independent app developer"},
+{"@type":"Person","@id":"https://parthdarji.com/#parth","name":"Parth Darji","url":"https://parthdarji.com/","jobTitle":"Independent app developer","mainEntityOfPage":"https://parthdarji.com/about"},
 {"@type":"SoftwareApplication","name":"ShoeboxHSA","operatingSystem":"iOS","applicationCategory":"FinanceApplication","url":"https://parthdarji.com/shoeboxhsa/","author":{"@id":"https://parthdarji.com/#parth"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
 {"@type":"SoftwareApplication","name":"Aheadly","operatingSystem":"iOS","applicationCategory":"FinanceApplication","url":"https://parthdarji.com/aheadly/","author":{"@id":"https://parthdarji.com/#parth"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
 {"@type":"SoftwareApplication","name":"GiveLedger","operatingSystem":"iOS","applicationCategory":"FinanceApplication","url":"https://parthdarji.com/giveledger/","author":{"@id":"https://parthdarji.com/#parth"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
@@ -84,6 +84,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mut);fon
 .next .g,.free .g,.why .g{grid-template-columns:1fr}.free .g{gap:30px}
 .fan{grid-template-columns:repeat(4,46%);gap:12px;height:330px;overflow-x:auto;overflow-y:hidden;margin-right:-20px;scroll-snap-type:x proximity}.fan a{scroll-snap-align:start}.fan a:nth-child(odd){margin-top:22px}
 nav a{font-size:16px}}
+@media (max-width:374px){header .w{flex-wrap:wrap;gap:0 12px;padding-top:10px}header nav{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -165,10 +166,10 @@ nav a{font-size:16px}}
   <div>
     <p>I'm Parth, an independent developer. I design, build and support every app here myself.</p>
     <p>The apps are free to start, with a paid upgrade if you want more. There are no ads. Your records stay on your iPhone, and where an app talks about tax rules, it links to the official source so you can check it.</p>
-    <p>Something broken, or an idea for the next one? Write to <a href="mailto:support@parthdarji.com">support@parthdarji.com</a>.</p>
+    <p>Something broken, or an idea for the next one? Write to <a href="mailto:support@parthdarji.com">support@parthdarji.com</a>, or read <a href="/about">how I check the numbers</a>.</p>
   </div>
 </div></div>
 </main>
-<footer><div class="w"><a href="/#apps">All apps</a><a href="/tools/">Free tools</a><a href="/hsa/">HSA guides</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@parthdarji.com">Contact</a><p>The apps and tools keep records and show official rules. They are not tax, legal or medical advice.</p></div></footer>
+<footer><div class="w"><a href="/#apps">All apps</a><a href="/tools/">Free tools</a><a href="/hsa/">HSA guides</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/about">About</a><a href="mailto:support@parthdarji.com">Contact</a><p>The apps and tools keep records and show official rules. They are not tax, legal or medical advice.</p></div></footer>
 </body>
 </html>

@@ -86,13 +86,13 @@
   </url>
   <url>
     <loc>https://parthdarji.com/hsa/contribution-limits</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://parthdarji.com/hsa/hsa-eligible-health-plan</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://parthdarji.com/tools/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://parthdarji.com/tools/holiday-gift-budget-calculator</loc>
@@ -232,7 +232,7 @@
   </url>
   <url>
     <loc>https://parthdarji.com/tools/hsa-year-end-checklist-2026</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://parthdarji.com/tools/1099-forms-january-2027</loc>
@@ -272,11 +272,11 @@
   </url>
   <url>
     <loc>https://parthdarji.com/tools/1099-taxes-nevada</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://parthdarji.com/tools/1099-taxes-tennessee</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://parthdarji.com/tools/incident-log-template</loc>
@@ -464,11 +464,11 @@
   </url>
   <url>
     <loc>https://parthdarji.com/tools/1099-taxes-texas</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://parthdarji.com/tools/1099-taxes-florida</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://parthdarji.com/tools/warranty-expiry-calculator</loc>
@@ -553,5 +553,9 @@
   </url>
   <url>
     <loc>https://parthdarji.com/spoonwise-privacy-policy</loc>
+  </url>
+  <url>
+    <loc>https://parthdarji.com/about</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>
