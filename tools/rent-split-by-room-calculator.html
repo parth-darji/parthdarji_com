@@ -7,8 +7,8 @@
 <meta name="description" content="Free fair rent calculator for roommates: split rent by bedroom size, with a shared-space share split equally, extras for a private bathroom, and couples…">
 <link rel="canonical" href="https://parthdarji.com/tools/rent-split-by-room-calculator">
 
-<meta name="theme-color" content="#0b100f" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f5f7f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rent split by room size calculator">
 <meta property="og:description" content="Free fair rent calculator for roommates: split rent by bedroom size, with a shared-space share split equally, extras for a private bathroom, and couples…">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=15">
+<link rel="stylesheet" href="/assets/site.css?v=16">
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
 (function () { if (!/[?&]embed=1/.test(location.search)) return;
@@ -30,7 +30,6 @@
     [].forEach.call(document.querySelectorAll('a[href^="/"]'), function (l) { l.target = '_blank'; l.rel = 'noopener'; }); });
 })();
 </script>
-<meta name="theme-color" content="#0e7c66">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -102,9 +101,9 @@
   <div class="wrap">
     <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="30" height="30" style="border-radius:50%">Parth Darji</a>
     <nav class="nav">
+      <a href="/#apps">Apps</a>
       <a href="/tools/">Tools</a>
       <a href="/hsa/">HSA guides</a>
-      <a class="opt" href="/#apps">Apps</a>
     </nav>
   </div>
 </header>
@@ -161,9 +160,9 @@
   document.getElementById('rs').addEventListener('input', run); document.getElementById('rs').addEventListener('change', run); run();
 })();
 </script>
-<p class="fine app-strip" style="margin-top:22px">More from me: <a href="/shoeboxhsa/">ShoeboxHSA</a> (HSA receipts, iPhone) · <a href="/aheadly/">Aheadly</a> (quarterly taxes, iPhone) · <a href="https://apps.apple.com/app/apple-store/id6839231839?pt=128719990&amp;ct=tools-rent-split-by-room-calculator&amp;mt=8">GiveLedger</a> (donation records, iPhone)</p>
+<p class="fine app-strip" style="margin-top:22px">More from me: <a href="/shoeboxhsa/">ShoeboxHSA</a> (HSA receipts, iPhone) · <a href="/aheadly/">Aheadly</a> (quarterly taxes, iPhone) · <a href="https://apps.apple.com/app/apple-store/id6839231839?pt=128719990&amp;ct=tools-rent-split-by-room-calculator&amp;mt=8">GiveLedger</a> (donation records, iPhone) · <a href="/fuellog/">Fuel Log</a> (gas and car care, iPhone)</p>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/holiday-gift-budget-calculator"><h3>Holiday gift budget calculator</h3><p>Plan gifts per person and holiday extras, and see how much to save each week.</p></a><a class="card" href="/tools/warranty-expiry-calculator"><h3>Warranty expiry calculator</h3><p>Find the end date of a warranty and add a reminder before it runs out.</p></a><a class="card" href="/tools/home-inventory-checklist"><h3>Home inventory checklist</h3><p>Room-by-room list of what to record for insurance, plus what to save for each item.</p></a><a class="card" href="/tools/trip-expense-splitter"><h3>Trip expense splitter</h3><p>Who owes whom after a trip or group dinner, in the fewest payments.</p></a></div>
+<div class="cards"><a class="card" href="/tools/sinking-fund-calculator"><h3>Sinking fund planner</h3><p>How much to save each month for several goals at once.</p></a><a class="card" href="/tools/unit-price-calculator"><h3>Unit price comparison</h3><p>Which size or brand is really cheaper per ounce, gram or item.</p></a><a class="card" href="/tools/electricity-cost-calculator"><h3>Appliance electricity cost calculator</h3><p>What any appliance costs to run per day, month and year.</p></a><a class="card" href="/tools/ev-vs-gas-calculator"><h3>EV vs gas cost calculator</h3><p>Yearly fuel cost of an electric car vs a gas car.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
 <textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/rent-split-by-room-calculator?embed=1&quot; title=&quot;Rent split by room size calculator&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/rent-split-by-room-calculator&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
@@ -178,82 +177,10 @@
   <div class="wrap">
     <nav>
       <a href="/tools/">All free tools</a>
-      <a href="/tools/holiday-gift-budget-calculator">Holiday gift budget calculator</a>
-<a href="/tools/no-tax-on-overtime-calculator">No tax on overtime calculator</a>
-<a href="/tools/pto-planner">PTO and long weekend planner</a>
-<a href="/tools/medical-expense-deduction-calculator">Medical expense deduction calculator</a>
-<a href="/tools/cobra-cost-calculator">COBRA cost calculator</a>
-<a href="/tools/coinsurance-calculator">Coinsurance and out-of-pocket calculator</a>
-<a href="/tools/bill-split-by-income-calculator">Bill split by income calculator</a>
-<a href="/tools/electricity-cost-calculator">Appliance electricity cost calculator</a>
-<a href="/tools/time-card-calculator">Time card calculator</a>
-<a href="/tools/freelance-rate-calculator">Freelance hourly rate calculator</a>
-<a href="/tools/ev-vs-gas-calculator">EV vs gas cost calculator</a>
-<a href="/tools/dependent-care-fsa-calculator">Dependent care FSA calculator 2026</a>
-<a href="/tools/medicare-irmaa-calculator">Medicare IRMAA calculator 2026</a>
-<a href="/tools/pet-cost-calculator">Cost of owning a dog calculator</a>
-<a href="/tools/no-tax-on-tips-calculator">No tax on tips calculator</a>
-<a href="/tools/senior-deduction-calculator">$6,000 senior deduction calculator</a>
-<a href="/tools/car-loan-interest-deduction-calculator">Car loan interest deduction calculator</a>
-<a href="/tools/fsa-use-it-or-lose-it-calculator">FSA use it or lose it calculator</a>
-<a href="/tools/secret-santa-generator">Secret Santa generator</a>
-<a href="/tools/invoice-generator">Free invoice generator</a>
-<a href="/tools/trip-expense-splitter">Trip expense splitter</a>
-<a href="/tools/random-team-generator">Random team generator</a>
-<a href="/tools/chore-chart-maker">Chore chart maker</a>
-<a href="/tools/late-fee-calculator">Invoice late fee calculator</a>
-<a href="/tools/unit-price-calculator">Unit price comparison</a>
-<a href="/tools/sinking-fund-calculator">Sinking fund planner</a>
-<a href="/tools/meeting-cost-calculator">Meeting cost calculator</a>
-<a href="/tools/merge-pdf">Merge PDF without uploading</a>
-<a href="/tools/heic-to-jpg">HEIC to JPG converter (no upload)</a>
-<a href="/tools/image-to-pdf">Image to PDF (no upload)</a>
-<a href="/tools/compress-image">Compress, resize and convert images</a>
-<a href="/tools/remove-photo-metadata">Remove photo location and metadata</a>
-<a href="/tools/qr-code-generator">QR code generator (never expires)</a>
-<a href="/tools/1099-tax-calculator">1099 tax calculator 2026</a>
-<a href="/tools/quarterly-estimated-tax-calculator">Quarterly estimated tax calculator</a>
-<a href="/tools/self-employment-tax-explained">Self-employment tax explained</a>
-<a href="/tools/home-office-deduction-freelancers">Home office deduction for freelancers</a>
-<a href="/tools/how-to-pay-quarterly-taxes-online">How to pay quarterly taxes online</a>
-<a href="/tools/1099-nec-vs-1099-k">1099-NEC vs 1099-K</a>
-<a href="/tools/sole-proprietor-vs-llc-taxes">Sole proprietor vs LLC taxes</a>
-<a href="/tools/freelancer-tax-deductions">Freelancer tax deductions</a>
-<a href="/tools/warranty-expiry-calculator">Warranty expiry calculator</a>
-<a href="/tools/home-inventory-checklist">Home inventory checklist</a>
-<a href="/tools/mileage-deduction-freelancers">Mileage deduction for freelancers</a>
-<a href="/tools/do-i-need-to-pay-estimated-taxes">Do I need to pay estimated taxes?</a>
-<a href="/tools/underpayment-penalty-estimated-taxes">Underpayment penalty explained</a>
-<a href="/tools/1099-taxes-texas">1099 taxes in Texas</a>
-<a href="/tools/1099-taxes-florida">1099 taxes in Florida</a>
-<a href="/tools/incident-log-template">Incident log builder</a>
-<a href="/tools/1099-taxes-nevada">1099 taxes in Nevada</a>
-<a href="/tools/1099-taxes-tennessee">1099 taxes in Tennessee</a>
-<a href="/tools/embed-calculators">Embed our calculators on your site</a>
-<a href="/tools/donation-log-builder">Donation log builder</a>
-<a href="/tools/donated-items-value-guide">How to value donated clothes and household items</a>
-<a href="/tools/donation-receipt-requirements">Donation receipt requirements (IRS)</a>
-<a href="/tools/form-8283-explained">Form 8283 explained</a>
-<a href="/tools/charitable-deduction-2026-non-itemizers">2026 charitable deduction if you don't itemize</a>
-<a href="/tools/donation-deduction-calculator-2026">2026 donation deduction calculator</a>
-<a href="/tools/january-15-estimated-tax-payment">January 15, 2027 estimated tax payment</a>
-<a href="/tools/donate-by-december-31-2026">Donating by December 31, 2026: what counts</a>
-<a href="/tools/hsa-year-end-checklist-2026">HSA year-end checklist for 2026</a>
-<a href="/tools/1099-forms-january-2027">1099 forms in January 2027: what freelancers get</a>
-<a href="/tools/w-2-vs-1099-taxes">W-2 vs 1099: how your taxes differ</a>
-<a href="/tools/hsa-first-year-guide">Your first year with an HSA (2026)</a>
-<a href="/tools/donation-receipt-deadline">Donation receipt deadline: when you need it by</a>
-<a href="/tools/florida-nursing-ce-checker">Florida nursing CE checker</a>
-<a href="/tools/nurse-ce-log-template">Nurse CE log template</a>
-<a href="/tools/nursing-ce-audit-checklist">Nursing CE audit checklist</a>
-<a href="/tools/nanny-tax-calculator">Nanny tax calculator 2026</a>
-<a href="/tools/do-i-owe-nanny-tax">Do I owe nanny tax?</a>
-<a href="/tools/nanny-w2-schedule-h-guide">Nanny W-2 and Schedule H guide</a>
-<a href="/tools/estimated-tax-safe-harbor-calculator">Estimated tax safe harbor calculator 2026</a>
-<a href="/tools/missed-estimated-tax-payment">Missed an estimated tax payment?</a>
-<a href="/tools/self-employment-tax-calculator-2026">Self-employment tax calculator 2026</a>
+      <a href="/#apps">Apps</a>
       <a href="/hsa/">HSA guides</a>
-      <a href="/">Home</a>
+      <a href="/tools/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
       <a href="mailto:hello@parthdarji.com">Contact</a>
     </nav>
     <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
