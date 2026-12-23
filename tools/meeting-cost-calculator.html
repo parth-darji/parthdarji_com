@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -100,7 +100,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <article class="article read">
@@ -127,7 +127,7 @@
 <p class="note">Yearly pay is converted at 2,080 working hours. Overhead covers benefits, payroll taxes and office costs; 25–40% is a common rough figure. Prep and follow-up time aren't included.</p>
 <h2>Make meetings cheaper</h2>
 <ul><li>Invite only people who need to decide or contribute; share notes with the rest.</li><li>Default to 25 or 50 minutes instead of 30 or 60.</li><li>Send the agenda first, and end early when it's done.</li></ul>
-<p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -151,8 +151,11 @@
   ids.forEach(function (i) { el[i].addEventListener('input', function () { run(); tick(); }); el[i].addEventListener('change', function () { run(); tick(); }); }); run(); tick();
 })();
 </script>
+<h2>Questions</h2>
+<details><summary>How do you calculate the cost of a meeting?</summary><p>Attendees × average hourly pay (plus overhead) × hours. Six people at $85,000 a year with 30% overhead cost about $319 for a one-hour meeting.</p></details>
+<details><summary>How much do weekly meetings cost a year?</summary><p>The cost of one meeting times 52. A $319 weekly meeting costs about $16,600 a year.</p></details>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/pto-planner"><h3>PTO and long weekend planner</h3><p>Turn your vacation days into the longest breaks around holidays.</p></a><a class="card" href="/tools/florida-nursing-ce-checker"><h3>Florida nursing CE checker</h3><p>Which Florida RN CE courses are due at your renewal: required topics and hours by renewal number.</p></a><a class="card" href="/tools/nurse-ce-log-template"><h3>Nurse CE log template</h3><p>Free nursing CE log: add your courses and download a spreadsheet (CSV) or print it.</p></a><a class="card" href="/tools/nursing-ce-audit-checklist"><h3>Nursing CE audit checklist</h3><p>Picked for a nursing CE audit? What boards ask for, what a certificate must show and how long to keep records.</p></a></div>
+<div class="cards"><a class="card" href="/tools/incident-log-template"><h3>Incident log builder</h3><p>Keep a dated incident log and save it as a PDF or text file. Private, nothing is stored.</p></a><a class="card" href="/tools/florida-nursing-ce-checker"><h3>Florida nursing CE checker</h3><p>Which Florida RN CE courses are due at your renewal: required topics and hours by renewal number.</p></a><a class="card" href="/tools/nurse-ce-log-template"><h3>Nurse CE log template</h3><p>Free nursing CE log: add your courses and download a spreadsheet (CSV) or print it.</p></a><a class="card" href="/tools/nursing-ce-audit-checklist"><h3>Nursing CE audit checklist</h3><p>Picked for a nursing CE audit? What boards ask for, what a certificate must show and how long to keep records.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
 <textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/meeting-cost-calculator?embed=1&quot; title=&quot;Meeting cost calculator&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/meeting-cost-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
@@ -184,9 +187,6 @@
   ask();
 })();
 </script>
-<h2>Questions</h2>
-<details><summary>How do you calculate the cost of a meeting?</summary><p>Attendees × average hourly pay (plus overhead) × hours. Six people at $85,000 a year with 30% overhead cost about $319 for a one-hour meeting.</p></details>
-<details><summary>How much do weekly meetings cost a year?</summary><p>The cost of one meeting times 52. A $319 weekly meeting costs about $16,600 a year.</p></details>
 </article>
 </main>
 <footer class="foot">

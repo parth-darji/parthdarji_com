@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -100,7 +100,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <article class="article read">
@@ -115,7 +115,7 @@
   <div class="results" id="res" style="margin-top:14px"></div>
 </div>
 <p class="note">Check the shelf tag too: stores often show unit prices, but sometimes in different units for different brands. A bigger pack only saves money if you'll use it before it expires.</p>
-<p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -153,6 +153,9 @@
   document.getElementById('up').addEventListener('input', run); document.getElementById('up').addEventListener('change', run); run();
 })();
 </script>
+<h2>Questions</h2>
+<details><summary>How do you calculate unit price?</summary><p>Divide the price by the size in a common unit. $5.99 for 24 oz is $0.25 per ounce; compare that with other sizes or brands in the same unit.</p></details>
+<details><summary>Is buying in bulk always cheaper?</summary><p>Often but not always; compare unit prices, since sales and store brands can make smaller packs cheaper, and only buy what you'll use.</p></details>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/electricity-cost-calculator"><h3>Appliance electricity cost calculator</h3><p>What any appliance costs to run per day, month and year.</p></a><a class="card" href="/tools/ev-vs-gas-calculator"><h3>EV vs gas cost calculator</h3><p>Yearly fuel cost of an electric car vs a gas car.</p></a><a class="card" href="/tools/pet-cost-calculator"><h3>Cost of owning a dog calculator</h3><p>Monthly, yearly and lifetime cost of a dog or cat.</p></a><a class="card" href="/tools/holiday-gift-budget-calculator"><h3>Christmas budget calculator</h3><p>Plan gifts per person and holiday extras, and see how much to save each week.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
@@ -160,9 +163,6 @@
 <textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/unit-price-calculator?embed=1&quot; title=&quot;Unit price comparison&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/unit-price-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
 <button class="btn ghost" type="button" onclick="var t=this.previousElementSibling;t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy embed code</button>
 </details>
-<h2>Questions</h2>
-<details><summary>How do you calculate unit price?</summary><p>Divide the price by the size in a common unit. $5.99 for 24 oz is $0.25 per ounce; compare that with other sizes or brands in the same unit.</p></details>
-<details><summary>Is buying in bulk always cheaper?</summary><p>Often but not always; compare unit prices, since sales and store brands can make smaller packs cheaper, and only buy what you'll use.</p></details>
 </article>
 </main>
 <footer class="foot">

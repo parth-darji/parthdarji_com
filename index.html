@@ -74,7 +74,7 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:600;font-size:1
 .free .l{color:var(--mut);margin-top:18px;max-width:34em}
 .free .g{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:44px 0 36px}
 .free h3{font-size:20px;margin-bottom:8px}.free li a{display:block;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--link);font-weight:600}.free li a:hover{text-decoration:underline;text-underline-offset:4px}
-.all{font-weight:700;color:var(--link);text-underline-offset:5px}
+.more{display:flex;flex-wrap:wrap;gap:14px 32px}.all{font-weight:700;color:var(--link);text-underline-offset:5px}
 .why{border-top:1px solid var(--line);padding:clamp(64px,8vw,120px) 0}.why .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px)}
 .why p{color:var(--mut)}.why p+p{margin-top:16px}.why a{color:var(--link)}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mut);font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:10px 26px}footer a{text-underline-offset:4px;padding:6px 0}footer p{flex-basis:100%}
@@ -91,7 +91,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mut);fon
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="w">
   <a class="logo" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav aria-label="Main"><a href="#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav aria-label="Main"><a href="#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main id="main">
 <div class="hero w" id="apps">
@@ -148,6 +148,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mut);fon
     <div class="ph"><img src="/images/fuellog/stats.webp" width="600" height="1304" alt="Fuel Log charts of MPG per tank and spending over six months" loading="lazy"></div>
   </div>
 </section>
+<div class="free"><div class="w">
+  <h2>Free tools, no app needed</h2>
+  <p class="l">Calculators, makers and plain-English guides that open in your browser. No account needed.</p>
+  <div class="g"><div><h3>Money and taxes</h3><ul><li><a href="/tools/1099-tax-calculator">1099 tax calculator</a></li><li><a href="/tools/no-tax-on-overtime-calculator">No tax on overtime calculator</a></li><li><a href="/tools/medicare-irmaa-calculator">Medicare IRMAA calculator</a></li><li><a href="/tools/donation-deduction-calculator-2026">Donation deduction calculator</a></li></ul></div><div><h3>Work</h3><ul><li><a href="/tools/invoice-generator">Invoice generator</a></li><li><a href="/tools/freelance-rate-calculator">Freelance rate calculator</a></li><li><a href="/tools/late-fee-calculator">Late fee calculator</a></li><li><a href="/tools/pto-planner">PTO and long weekend planner</a></li></ul></div><div><h3>Family and food</h3><ul><li><a href="/tools/baby-food-safety-guide">Baby food safety guide</a></li><li><a href="/tools/pregnancy-food-safety-guide">Pregnancy food safety guide</a></li><li><a href="/tools/chore-chart-maker">Chore chart maker</a></li><li><a href="/tools/holiday-gift-budget-calculator">Holiday gift budget</a></li></ul></div></div>
+  <p class="more"><a class="all" href="/tools/">See all free tools</a><a class="all" href="/hsa/">Read the HSA guides</a></p>
+</div></div>
 <div class="next w">
   <h2>What I'm working on next</h2>
   <div class="g">
@@ -155,12 +161,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mut);fon
     <article><img src="/images/home/spoonwise-icon.webp" width="76" height="76" alt="" loading="lazy"><div><h3>Spoonwise</h3><p>The same quick answer for babies starting solids: okay, be careful, or skip, and how to serve it.</p><p class="st">In development</p></div></article>
   </div>
 </div>
-<div class="free"><div class="w">
-  <h2>Free tools, no app needed</h2>
-  <p class="l">Calculators, makers and plain-English guides that open in your browser. No account needed.</p>
-  <div class="g"><div><h3>Money and taxes</h3><ul><li><a href="/tools/1099-tax-calculator">1099 tax calculator</a></li><li><a href="/tools/no-tax-on-overtime-calculator">No tax on overtime calculator</a></li><li><a href="/tools/medicare-irmaa-calculator">Medicare IRMAA calculator</a></li><li><a href="/tools/donation-deduction-calculator-2026">Donation deduction calculator</a></li></ul></div><div><h3>Work</h3><ul><li><a href="/tools/invoice-generator">Invoice generator</a></li><li><a href="/tools/freelance-rate-calculator">Freelance rate calculator</a></li><li><a href="/tools/late-fee-calculator">Late fee calculator</a></li><li><a href="/tools/pto-planner">PTO and long weekend planner</a></li></ul></div><div><h3>Family and food</h3><ul><li><a href="/tools/baby-food-safety-guide">Baby food safety guide</a></li><li><a href="/tools/pregnancy-food-safety-guide">Pregnancy food safety guide</a></li><li><a href="/tools/chore-chart-maker">Chore chart maker</a></li><li><a href="/tools/holiday-gift-budget-calculator">Holiday gift budget</a></li></ul></div></div>
-  <a class="all" href="/tools/">See all free tools</a>
-</div></div>
 <div class="why"><div class="w g">
   <h2>Made by one person, on purpose.</h2>
   <div>

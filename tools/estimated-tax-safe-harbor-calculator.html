@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -100,7 +100,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <article class="article read">
@@ -123,11 +123,15 @@
 </div>
 <aside class="promo appcard"><img src="/images/apps/aheadly-192.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Aheadly</strong> · Never miss a quarter. See what to set aside from each payment and what to send the IRS before every due date.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-estimated-tax-safe-harbor-calculat&amp;mt=8">Get Aheadly for iPhone</a> <a class="how" href="/aheadly/">See how it works</a></div></aside>
 <div class="tldr"><strong>In short</strong>You generally avoid the IRS underpayment penalty for 2026 if withholding plus estimated payments reach the smaller of <strong>90% of your 2026 tax</strong> or <strong>100% of your 2025 tax</strong> (<strong>110%</strong> if your 2025 AGI was over $150,000, or $75,000 married filing separately).</div>
-<p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <h2>Where to find the numbers</h2>
 <p>Your 2025 total tax is on line 24 of your 2025 Form 1040. Your AGI is on line 11. Your 2025 return must have covered a full 12 months to use the prior-year rule.</p>
 <h2>Paying it on time</h2>
 <p>The safe harbor counts only if each quarter's share is paid by its due date. The last 2026 payment is due <strong>January 15, 2027</strong>. See <a href="/tools/january-15-estimated-tax-payment">the January 15 payment guide</a>, or <a href="/tools/quarterly-estimated-tax-calculator">estimate your quarterly payments</a>.</p>
+<h2>Questions</h2>
+<details><summary>What is the estimated tax safe harbor?</summary><p>If your 2026 withholding and estimated payments reach the smaller of 90% of your 2026 tax or 100% of your 2025 tax (110% if 2025 AGI was over $150,000), you generally avoid the underpayment penalty, even if you owe more when you file.</p></details>
+<details><summary>Do I still owe the rest of my tax?</summary><p>Yes. The safe harbor only avoids the penalty. Any remaining tax is due by April 15, 2027.</p></details>
+<details><summary>Does withholding count?</summary><p>Yes. Federal income tax withheld from wages counts toward the safe harbor, and it's treated as paid evenly through the year.</p></details>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://www.irs.gov/publications/p505">IRS Publication 505 (2026), Tax Withholding and Estimated Tax</a></li>
@@ -161,7 +165,7 @@
 })();
 </script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/missed-estimated-tax-payment"><h3>Missed an estimated tax payment?</h3><p>What to do if you missed or paid a quarterly estimated tax payment late, and how the penalty works.</p></a><a class="card" href="/tools/self-employment-tax-calculator-2026"><h3>Self-employment tax calculator 2026</h3><p>Work out 2026 self-employment tax from net profit, with the half you can deduct.</p></a><a class="card" href="/tools/nanny-tax-calculator"><h3>Nanny tax calculator 2026</h3><p>Work out 2026 nanny tax: Social Security, Medicare and FUTA for you and your household employee.</p></a><a class="card" href="/tools/do-i-owe-nanny-tax"><h3>Do I owe nanny tax?</h3><p>Answer four questions to see whether 2026 household employment taxes apply to you.</p></a></div><script>
+<div class="cards"><a class="card" href="/tools/1099-forms-january-2027"><h3>1099 forms in January 2027: what freelancers get</h3><p>When your 1099-NEC and 1099-K should arrive for 2026, the $20,000 / 200 rule, and what to do if a form is wrong or missing.</p></a><a class="card" href="/tools/missed-estimated-tax-payment"><h3>Missed an estimated tax payment?</h3><p>What to do if you missed or paid a quarterly estimated tax payment late, and how the penalty works.</p></a><a class="card" href="/tools/self-employment-tax-calculator-2026"><h3>Self-employment tax calculator 2026</h3><p>Work out 2026 self-employment tax from net profit, with the half you can deduct.</p></a><a class="card" href="/tools/nanny-tax-calculator"><h3>Nanny tax calculator 2026</h3><p>Work out 2026 nanny tax: Social Security, Medicare and FUTA for you and your household employee.</p></a></div><script>
 (function () {
   if (/[?&]embed=1/.test(location.search)) return;
   var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
@@ -188,10 +192,6 @@
   ask();
 })();
 </script>
-<h2>Questions</h2>
-<details><summary>What is the estimated tax safe harbor?</summary><p>If your 2026 withholding and estimated payments reach the smaller of 90% of your 2026 tax or 100% of your 2025 tax (110% if 2025 AGI was over $150,000), you generally avoid the underpayment penalty, even if you owe more when you file.</p></details>
-<details><summary>Do I still owe the rest of my tax?</summary><p>Yes. The safe harbor only avoids the penalty. Any remaining tax is due by April 15, 2027.</p></details>
-<details><summary>Does withholding count?</summary><p>Yes. Federal income tax withheld from wages counts toward the safe harbor, and it's treated as paid evenly through the year.</p></details>
 </article>
 </main>
 <footer class="foot">

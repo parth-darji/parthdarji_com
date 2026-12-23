@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -100,7 +100,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <article class="article read">
@@ -122,7 +122,7 @@
 <p class="note">Uses the 11 US federal holidays with weekend observance rules (a Saturday holiday is observed Friday, a Sunday holiday Monday). Your employer's holidays may differ; days are suggestions, ranked by days off per vacation day.</p>
 <h2>How it picks</h2>
 <p>Every stretch of workdays between weekends and holidays is a chance to bridge. Taking 1 day next to a Monday holiday gives a 4-day weekend; taking the 4 workdays of a holiday week gives 9 days off. The planner ranks every option by days off per vacation day and fills your days from the best.</p>
-<p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
   var fmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
@@ -191,8 +191,11 @@
   ['yr', 'days', 'fri'].forEach(function (i) { document.getElementById(i).addEventListener('input', run); }); run();
 })();
 </script>
+<h2>Questions</h2>
+<details><summary>How do I get the most days off with PTO?</summary><p>Take vacation days next to weekends and holidays. One day next to a Monday holiday makes a 4-day weekend, and the 4 workdays in a holiday week can give 9 days off.</p></details>
+<details><summary>What are the US federal holidays in 2027?</summary><p>New Year's Day (Fri Jan 1), MLK Day (Jan 18), Presidents' Day (Feb 15), Memorial Day (May 31), Juneteenth (observed Fri Jun 18), Independence Day (observed Mon Jul 5), Labor Day (Sep 6), Columbus Day (Oct 11), Veterans Day (Nov 11), Thanksgiving (Nov 25), Christmas (observed Fri Dec 24), and New Year's Day 2028 observed Fri Dec 31, 2027.</p></details>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/florida-nursing-ce-checker"><h3>Florida nursing CE checker</h3><p>Which Florida RN CE courses are due at your renewal: required topics and hours by renewal number.</p></a><a class="card" href="/tools/nurse-ce-log-template"><h3>Nurse CE log template</h3><p>Free nursing CE log: add your courses and download a spreadsheet (CSV) or print it.</p></a><a class="card" href="/tools/nursing-ce-audit-checklist"><h3>Nursing CE audit checklist</h3><p>Picked for a nursing CE audit? What boards ask for, what a certificate must show and how long to keep records.</p></a><a class="card" href="/tools/embed-calculators"><h3>Embed our calculators on your site</h3><p>Free tax and money calculators for your website, and a branded business version being tested.</p></a></div>
+<div class="cards"><a class="card" href="/tools/meeting-cost-calculator"><h3>Meeting cost calculator</h3><p>What a meeting costs, with a live running timer.</p></a><a class="card" href="/tools/incident-log-template"><h3>Incident log builder</h3><p>Keep a dated incident log and save it as a PDF or text file. Private, nothing is stored.</p></a><a class="card" href="/tools/florida-nursing-ce-checker"><h3>Florida nursing CE checker</h3><p>Which Florida RN CE courses are due at your renewal: required topics and hours by renewal number.</p></a><a class="card" href="/tools/nurse-ce-log-template"><h3>Nurse CE log template</h3><p>Free nursing CE log: add your courses and download a spreadsheet (CSV) or print it.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
 <textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/pto-planner?embed=1&quot; title=&quot;PTO and long weekend planner&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/pto-planner&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
@@ -224,9 +227,6 @@
   ask();
 })();
 </script>
-<h2>Questions</h2>
-<details><summary>How do I get the most days off with PTO?</summary><p>Take vacation days next to weekends and holidays. One day next to a Monday holiday makes a 4-day weekend, and the 4 workdays in a holiday week can give 9 days off.</p></details>
-<details><summary>What are the US federal holidays in 2027?</summary><p>New Year's Day (Fri Jan 1), MLK Day (Jan 18), Presidents' Day (Feb 15), Memorial Day (May 31), Juneteenth (observed Fri Jun 18), Independence Day (observed Mon Jul 5), Labor Day (Sep 6), Columbus Day (Oct 11), Veterans Day (Nov 11), Thanksgiving (Nov 25), Christmas (observed Fri Dec 24), and New Year's Day 2028 observed Fri Dec 31, 2027.</p></details>
 </article>
 </main>
 <footer class="foot">

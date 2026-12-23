@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -100,7 +100,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <article class="article read">
@@ -147,7 +147,7 @@
 <li>Switch remaining bulbs to LED: about 10 W instead of 60 W.</li>
 <li>Run the dryer and dishwasher at off-peak hours if your plan has time-of-use rates.</li>
 </ul>
-<p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
@@ -165,6 +165,9 @@
   ids.forEach(function (i) { el[i].addEventListener('input', function () { if (i === 'w' || i === 'h') ap.value = ''; run(); }); }); run();
 })();
 </script>
+<h2>Questions</h2>
+<details><summary>How do I calculate electricity cost for an appliance?</summary><p>Multiply watts by hours of use and divide by 1,000 to get kWh, then multiply by your rate. A 1,500 W heater for 4 hours uses 6 kWh; at 17 cents per kWh that's $1.02.</p></details>
+<details><summary>How much does it cost to run a space heater?</summary><p>A typical 1,500 W space heater costs about 26 cents an hour at 17 cents per kWh, or about $31 a month at 4 hours a day.</p></details>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/ev-vs-gas-calculator"><h3>EV vs gas cost calculator</h3><p>Yearly fuel cost of an electric car vs a gas car.</p></a><a class="card" href="/tools/pet-cost-calculator"><h3>Cost of owning a dog calculator</h3><p>Monthly, yearly and lifetime cost of a dog or cat.</p></a><a class="card" href="/tools/holiday-gift-budget-calculator"><h3>Christmas budget calculator</h3><p>Plan gifts per person and holiday extras, and see how much to save each week.</p></a><a class="card" href="/tools/warranty-expiry-calculator"><h3>Warranty expiration date calculator</h3><p>Find the end date of a warranty and add a reminder before it runs out.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
@@ -198,9 +201,6 @@
   ask();
 })();
 </script>
-<h2>Questions</h2>
-<details><summary>How do I calculate electricity cost for an appliance?</summary><p>Multiply watts by hours of use and divide by 1,000 to get kWh, then multiply by your rate. A 1,500 W heater for 4 hours uses 6 kWh; at 17 cents per kWh that's $1.02.</p></details>
-<details><summary>How much does it cost to run a space heater?</summary><p>A typical 1,500 W space heater costs about 26 cents an hour at 17 cents per kWh, or about $31 a month at 4 hours a day.</p></details>
 </article>
 </main>
 <footer class="foot">

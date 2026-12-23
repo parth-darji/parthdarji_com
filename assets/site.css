@@ -344,7 +344,8 @@ details.more { background: transparent; margin: 0 0 16px; }
 details.more .row { margin-top: 14px; }
 .embed .tool details { display: block !important; }
 .appcard { margin: 22px 0; }
-.appcard .how { margin-left: 12px; font-size: 15px; font-weight: 600; display: inline-block; padding: 8px 0; }
+.appcard .btn { margin-right: 12px; }
+.appcard .how { font-size: 15px; font-weight: 600; display: inline-block; padding: 8px 0; }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; position: sticky; top: 68px; z-index: 5; background: var(--bg); padding: 10px 0; }
 .jump .chip { display: inline-flex; align-items: center; text-decoration: none; padding: 9px 11px; font-size: 14px; white-space: nowrap; border-color: var(--v); color: var(--text); background: var(--surface); }
 /* Food answers: the same three words and colours in the menu, the headings and on every food */

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 
@@ -100,7 +100,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <article class="article read">
@@ -115,17 +115,22 @@
     <div class="field"><label for="it">Do you itemize?</label><select id="it"><option value="no">No, standard deduction</option><option value="unsure">Not sure</option><option value="yes">Yes, I itemize</option></select></div>
   </div>
   <div class="row">
-    <div class="field"><label for="cash">Cash gifts in 2026 ($)</label><input id="cash" inputmode="decimal" value="750"></div>
-    <div class="field"><label for="daf">Of that, to a donor advised fund ($)</label><input id="daf" inputmode="decimal" value="0"></div>
-    <div class="field"><label for="goods">Donated items, value ($)</label><input id="goods" inputmode="decimal" value="0"></div>
+    <div class="field"><label for="cash">Cash gifts in 2026 ($)</label><input id="cash" type="text" inputmode="decimal" value="750"></div>
+    <div class="field"><label for="daf">Of that, to a donor advised fund ($)</label><input id="daf" type="text" inputmode="decimal" value="0"></div>
+    <div class="field"><label for="goods">Donated items, value ($)</label><input id="goods" type="text" inputmode="decimal" value="0"></div>
   </div>
   <div id="out" aria-live="polite"></div>
 </div>
+<aside class="promo appcard"><img src="/images/home/giveledger-icon.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>GiveLedger</strong> · This number only counts with the right records. GiveLedger keeps each gift with its receipt and flags the ones missing something the IRS asks for.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6839231839?pt=128719990&amp;ct=tools-donation-deduction-calculator-2026&amp;mt=8">Get GiveLedger for iPhone</a> <a class="how" href="/giveledger/">See how it works</a></div></aside>
 <div class="tldr"><strong>In short</strong>From tax year 2026, people who take the standard deduction can deduct cash gifts to qualified charities up to <strong>$1,000</strong>, or <strong>$2,000</strong> if married filing jointly. Enter your gifts to see how much counts.</div>
 <p class="note">Cash means check, card, bank transfer or online payment. The charity must be a qualified organization: check it with the <a href="https://apps.irs.gov/app/eos/" rel="noopener">IRS Tax Exempt Organization Search</a>. This shows the deduction, not your tax savings, which depend on your tax bracket.</p>
 <h2>What counts and what doesn't</h2>
 <p>Read the full rules in the <a href="/tools/charitable-deduction-2026-non-itemizers">2026 charitable deduction guide</a>, and keep the right proof for each gift: <a href="/tools/donation-receipt-requirements">donation receipt requirements</a>.</p>
-<h2>Sources</h2><ul><li><a href="https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize" rel="noopener">IRS: Permanent charitable deduction for taxpayers who do not itemize</a></li><li><a href="https://www.irs.gov/publications/p526" rel="noopener">IRS Publication 526: Charitable contributions</a></li></ul><p class="fine">Checked against these official pages on November 26, 2026.</p><p class="tldr" style="margin-top:14px"><strong>Keep every donation in one place</strong>GiveLedger is my iPhone app for logging gifts to charity: cash and goods, receipt photos, and a year-end PDF report that flags missing records. <a href="/giveledger/">See GiveLedger →</a></p><p class="note">General information, not tax advice. Your situation may differ; check with a tax professional.</p><script>
+<h2>Questions</h2>
+<details><summary>How much can I deduct for charity in 2026 without itemizing?</summary><p>Up to $1,000 of cash gifts to qualified charities, or $2,000 if married filing jointly.</p></details>
+<details><summary>How do I check if a charity is tax-deductible?</summary><p>Search for it in the IRS Tax Exempt Organization Search at apps.irs.gov/app/eos.</p></details>
+<details><summary>Does this calculator store my numbers?</summary><p>No. It runs in your browser and nothing is sent anywhere.</p></details>
+<h2>Sources</h2><ul><li><a href="https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize" rel="noopener">IRS: Permanent charitable deduction for taxpayers who do not itemize</a></li><li><a href="https://www.irs.gov/publications/p526" rel="noopener">IRS Publication 526: Charitable contributions</a></li></ul><p class="fine">Checked against these official pages on November 26, 2026.</p><p class="note">General information, not tax advice. Your situation may differ; check with a tax professional.</p><script>
 (function () {
   function $(id) { return document.getElementById(id); }
   function num(id) { var v = parseFloat(String($(id).value).replace(/[$,\s]/g, '')); return isFinite(v) && v > 0 ? v : 0; }
@@ -152,7 +157,7 @@
 })();
 </script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/january-15-estimated-tax-payment"><h3>January 15, 2027 estimated tax payment</h3><p>The last 2026 quarterly payment: who pays, how much, how to pay, the Feb 1 exception, and a calendar reminder.</p></a><a class="card" href="/tools/charitable-deduction-2026-non-itemizers"><h3>2026 charitable deduction if you don't itemize</h3><p>The new $1,000 / $2,000 deduction for cash gifts in 2026, what qualifies, what doesn't, and the records to keep.</p></a><a class="card" href="/tools/donation-receipt-requirements"><h3>Donation receipt requirements (IRS)</h3><p>What a donation receipt must show, the $250 acknowledgment rule, the $75 quid pro quo rule, and the deadline.</p></a><a class="card" href="/tools/form-8283-explained"><h3>Form 8283 explained</h3><p>When you need Form 8283 for donated goods, Section A vs Section B, and the records to keep.</p></a></div><script>
+<div class="cards"><a class="card" href="/tools/january-15-estimated-tax-payment"><h3>January 15, 2027 estimated tax payment</h3><p>The last 2026 quarterly payment: who pays, how much, how to pay, the Feb 1 exception, and a calendar reminder.</p></a><a class="card" href="/tools/freelancer-tax-deductions"><h3>Freelancer tax deductions</h3><p>A checklist of common self-employed deductions and the records to keep.</p></a><a class="card" href="/tools/no-tax-on-tips-calculator"><h3>No tax on tips calculator</h3><p>Estimate your 2025-2028 tips deduction and tax saved.</p></a><a class="card" href="/tools/senior-deduction-calculator"><h3>$6,000 senior deduction calculator</h3><p>The new extra deduction for people 65 and older.</p></a></div><script>
 (function () {
   if (/[?&]embed=1/.test(location.search)) return;
   var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
@@ -179,10 +184,6 @@
   ask();
 })();
 </script>
-<h2>Questions</h2>
-<details><summary>How much can I deduct for charity in 2026 without itemizing?</summary><p>Up to $1,000 of cash gifts to qualified charities, or $2,000 if married filing jointly.</p></details>
-<details><summary>How do I check if a charity is tax-deductible?</summary><p>Search for it in the IRS Tax Exempt Organization Search at apps.irs.gov/app/eos.</p></details>
-<details><summary>Does this calculator store my numbers?</summary><p>No. It runs in your browser and nothing is sent anywhere.</p></details>
 </article>
 </main>
 <footer class="foot">

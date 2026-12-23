@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -100,7 +100,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <article class="article read">
@@ -128,11 +128,7 @@
 <p>Doctor, dentist and hospital bills, prescriptions, glasses and contacts, insurance premiums you paid with after-tax money, and travel for medical care, under <a href="https://www.irs.gov/publications/p502">IRS Publication 502</a>. Keep the receipts. Look up items in the <a href="/hsa/eligible-expenses">eligibility lookup</a>.</p>
 <h2>HSA or deduction?</h2>
 <p>If you have an HSA, paying medical bills from it (or reimbursing yourself later) is usually better than the deduction: it's tax-free from the first dollar, with no 7.5% floor. See <a href="/hsa/shoebox-strategy">the shoebox strategy</a>.</p>
-<aside class="promo">
-  <img src="/images/apps/shoeboxhsa-192.webp" alt="" width="64" height="64" loading="lazy">
-  <div><p><strong>ShoeboxHSA</strong> · Keep every medical receipt in one place, ready for taxes or your HSA.</p>
-  <a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-medical-expense-deduction-calculat&amp;mt=8">Download for iPhone</a> <span class="fine" style="margin-left:8px">Free to try · No account</span></div>
-</aside><p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -152,8 +148,11 @@
   ids.forEach(function (i) { el[i].addEventListener('input', run); }); run();
 })();
 </script>
+<h2>Questions</h2>
+<details><summary>Can I deduct medical expenses in 2026?</summary><p>Yes, if you itemize: the part of your qualified medical expenses above 7.5% of your adjusted gross income. It only helps if your total itemized deductions exceed the standard deduction ($16,100 single, $32,200 joint for 2026).</p></details>
+<details><summary>Can I deduct medical bills paid with my HSA?</summary><p>No. Expenses paid with HSA or FSA money are already tax-free, so they can't also be deducted.</p></details>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/estimated-tax-safe-harbor-calculator"><h3>Estimated tax safe harbor calculator 2026</h3><p>See the smallest 2026 estimated tax payments that avoid the IRS underpayment penalty.</p></a><a class="card" href="/tools/missed-estimated-tax-payment"><h3>Missed an estimated tax payment?</h3><p>What to do if you missed or paid a quarterly estimated tax payment late, and how the penalty works.</p></a><a class="card" href="/tools/self-employment-tax-calculator-2026"><h3>Self-employment tax calculator 2026</h3><p>Work out 2026 self-employment tax from net profit, with the half you can deduct.</p></a><a class="card" href="/tools/nanny-tax-calculator"><h3>Nanny tax calculator 2026</h3><p>Work out 2026 nanny tax: Social Security, Medicare and FUTA for you and your household employee.</p></a></div>
+<div class="cards"><a class="card" href="/tools/estimated-tax-safe-harbor-calculator"><h3>Estimated tax safe harbor calculator 2026</h3><p>See the smallest 2026 estimated tax payments that avoid the IRS underpayment penalty.</p></a><a class="card" href="/tools/1099-forms-january-2027"><h3>1099 forms in January 2027: what freelancers get</h3><p>When your 1099-NEC and 1099-K should arrive for 2026, the $20,000 / 200 rule, and what to do if a form is wrong or missing.</p></a><a class="card" href="/tools/missed-estimated-tax-payment"><h3>Missed an estimated tax payment?</h3><p>What to do if you missed or paid a quarterly estimated tax payment late, and how the penalty works.</p></a><a class="card" href="/tools/self-employment-tax-calculator-2026"><h3>Self-employment tax calculator 2026</h3><p>Work out 2026 self-employment tax from net profit, with the half you can deduct.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
 <textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/medical-expense-deduction-calculator?embed=1&quot; title=&quot;Medical expense deduction calculator&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/medical-expense-deduction-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
@@ -185,9 +184,6 @@
   ask();
 })();
 </script>
-<h2>Questions</h2>
-<details><summary>Can I deduct medical expenses in 2026?</summary><p>Yes, if you itemize: the part of your qualified medical expenses above 7.5% of your adjusted gross income. It only helps if your total itemized deductions exceed the standard deduction ($16,100 single, $32,200 joint for 2026).</p></details>
-<details><summary>Can I deduct medical bills paid with my HSA?</summary><p>No. Expenses paid with HSA or FSA money are already tax-free, so they can't also be deducted.</p></details>
 </article>
 </main>
 <footer class="foot">

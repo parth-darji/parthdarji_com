@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -108,7 +108,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <article class="article read">
@@ -128,6 +128,7 @@
   <div class="big-number" id="out" aria-live="polite">$0</div>
   <p class="fine" id="sub"></p>
 </div>
+<aside class="promo appcard"><img src="/images/apps/shoeboxhsa-192.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>ShoeboxHSA</strong> · Snap each FSA and HSA receipt in seconds with ShoeboxHSA, so claims are never lost.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-fsa-use-it-or-lose-it-calculator&amp;mt=8">Get ShoeboxHSA for iPhone</a> <a class="how" href="/shoeboxhsa/">See how it works</a></div></aside>
 <div class="tldr"><strong>In short</strong>Health FSA money you don't use by your plan's deadline is usually lost. Many plans soften this with either a carryover (up to $680 of 2026 money into 2027) or a grace period (up to 2½ extra months), never both. Check your plan, then spend the rest on things you'd buy anyway.</div>
 <h2>Things you can usually buy with FSA money</h2>
 <ul>
@@ -140,12 +141,7 @@
 </ul>
 <p>Not sure? Search the <a href="/hsa/eligible-expenses">eligibility lookup</a>. Many plans also give a few months after the deadline (a "run-out period") to submit claims for expenses you already had, so keep the receipts.</p>
 <p>An HSA works differently: it never expires. See <a href="/hsa/hsa-vs-fsa">HSA vs FSA</a>.</p>
-<aside class="promo">
-  <img src="/images/apps/shoeboxhsa-192.webp" alt="" width="64" height="64" loading="lazy">
-  <div><p><strong>ShoeboxHSA</strong> · Snap every FSA and HSA receipt so claims and reimbursements are easy.</p>
-  <a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-fsa-use-it-or-lose-it-calculator&amp;mt=8">Download for iPhone</a> <span class="fine" style="margin-left:8px">Free to try · No account</span></div>
-</aside><aside class="promo appcard"><img src="/images/apps/shoeboxhsa-192.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>ShoeboxHSA</strong> · Snap each FSA and HSA receipt in seconds with ShoeboxHSA, so claims are never lost.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-fsa-use-it-or-lose-it-calculator&amp;mt=8">Get ShoeboxHSA for iPhone</a> <a class="how" href="/shoeboxhsa/">See how it works</a></div></aside>
-<p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -166,6 +162,10 @@
   ids.forEach(function (i) { el[i].addEventListener('input', run); el[i].addEventListener('change', run); }); run();
 })();
 </script>
+<h2>Questions</h2>
+<details><summary>What happens to unused FSA money?</summary><p>It's usually forfeited after your plan's deadline, unless your plan allows a carryover (up to $680 of 2026 money into 2027) or a grace period of up to 2½ months.</p></details>
+<details><summary>Does my FSA roll over?</summary><p>Only if your employer's plan offers a carryover, and only up to the limit. Some plans offer a grace period instead, and some offer neither. Check your plan documents.</p></details>
+<details><summary>What can I buy with leftover FSA money?</summary><p>Common choices: glasses or contacts, dental work, over-the-counter medicine, first aid supplies, menstrual products and sunscreen.</p></details>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/cobra-cost-calculator"><h3>COBRA cost calculator</h3><p>How much COBRA costs per month and for 18 months, with 2026 averages.</p></a><a class="card" href="/tools/coinsurance-calculator"><h3>Coinsurance and out-of-pocket calculator</h3><p>What you'll pay on a medical bill after deductible and coinsurance.</p></a><a class="card" href="/tools/medicare-irmaa-calculator"><h3>Medicare IRMAA calculator 2026</h3><p>Your 2026 Part B and Part D premiums by income.</p></a><a class="card" href="/tools/dependent-care-fsa-calculator"><h3>Dependent care FSA calculator 2026</h3><p>Tax saved with the new $7,500 dependent care FSA.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
@@ -199,10 +199,6 @@
   ask();
 })();
 </script>
-<h2>Questions</h2>
-<details><summary>What happens to unused FSA money?</summary><p>It's usually forfeited after your plan's deadline, unless your plan allows a carryover (up to $680 of 2026 money into 2027) or a grace period of up to 2½ months.</p></details>
-<details><summary>Does my FSA roll over?</summary><p>Only if your employer's plan offers a carryover, and only up to the limit. Some plans offer a grace period instead, and some offer neither. Check your plan documents.</p></details>
-<details><summary>What can I buy with leftover FSA money?</summary><p>Common choices: glasses or contacts, dental work, over-the-counter medicine, first aid supplies, menstrual products and sunscreen.</p></details>
 </article>
 </main>
 <footer class="foot">

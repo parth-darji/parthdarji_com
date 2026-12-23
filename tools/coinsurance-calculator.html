@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -100,7 +100,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <article class="article read">
@@ -129,11 +129,7 @@
 <li><strong>Out-of-pocket max:</strong> the most you pay in a year for covered in-network care.</li>
 </ul>
 <p>Read your bill against the EOB: <a href="/hsa/eob-explained">how to read an EOB</a>. If you have an HSA, what you pay here can come from it tax-free.</p>
-<aside class="promo">
-  <img src="/images/apps/shoeboxhsa-192.webp" alt="" width="64" height="64" loading="lazy">
-  <div><p><strong>ShoeboxHSA</strong> · Save the bill and EOB together so you can reimburse yourself from your HSA.</p>
-  <a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-coinsurance-calculator&amp;mt=8">Download for iPhone</a> <span class="fine" style="margin-left:8px">Free to try · No account</span></div>
-</aside><p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
@@ -149,6 +145,9 @@
   ids.forEach(function (i) { el[i].addEventListener('input', run); }); run();
 })();
 </script>
+<h2>Questions</h2>
+<details><summary>How is coinsurance calculated?</summary><p>You pay the remaining deductible first, then your coinsurance percentage of the rest of the allowed amount, up to your out-of-pocket maximum. For a $3,000 bill with $1,000 deductible left and 20% coinsurance, you pay $1,000 + 20% of $2,000 = $1,400.</p></details>
+<details><summary>What happens after I reach my out-of-pocket maximum?</summary><p>Your plan pays 100% of covered in-network care for the rest of the plan year.</p></details>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/medicare-irmaa-calculator"><h3>Medicare IRMAA calculator 2026</h3><p>Your 2026 Part B and Part D premiums by income.</p></a><a class="card" href="/tools/dependent-care-fsa-calculator"><h3>Dependent care FSA calculator 2026</h3><p>Tax saved with the new $7,500 dependent care FSA.</p></a><a class="card" href="/tools/fsa-use-it-or-lose-it-calculator"><h3>FSA use it or lose it calculator</h3><p>How much FSA money you could lose, and what to buy before the deadline.</p></a><a class="card" href="/tools/cobra-cost-calculator"><h3>COBRA cost calculator</h3><p>How much COBRA costs per month and for 18 months, with 2026 averages.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
@@ -182,9 +181,6 @@
   ask();
 })();
 </script>
-<h2>Questions</h2>
-<details><summary>How is coinsurance calculated?</summary><p>You pay the remaining deductible first, then your coinsurance percentage of the rest of the allowed amount, up to your out-of-pocket maximum. For a $3,000 bill with $1,000 deductible left and 20% coinsurance, you pay $1,000 + 20% of $2,000 = $1,400.</p></details>
-<details><summary>What happens after I reach my out-of-pocket maximum?</summary><p>Your plan pays 100% of covered in-network care for the rest of the plan year.</p></details>
 </article>
 </main>
 <footer class="foot">

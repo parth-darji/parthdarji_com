@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -100,7 +100,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <article class="article read">
@@ -126,7 +126,7 @@
 <p class="note">Fuel only: insurance, maintenance, depreciation, incentives and charger installation also matter. EV efficiency is on the window sticker or fueleconomy.gov (lower is better; 25-35 kWh/100 mi is typical). Charging losses add roughly 10%, already a reason to round up.</p>
 <h2>How it's calculated</h2>
 <p>Gas cost = miles ÷ mpg × gas price. EV cost = miles ÷ 100 × kWh per 100 miles × your blended electricity rate (home and public). Break-even = extra EV price ÷ yearly savings.</p>
-<p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -143,6 +143,9 @@
   ids.forEach(function (i) { el[i].addEventListener('input', run); }); run();
 })();
 </script>
+<h2>Questions</h2>
+<details><summary>Is it cheaper to charge an EV than buy gas?</summary><p>Usually, when you charge mostly at home. At 17 cents per kWh and 30 kWh per 100 miles, an EV costs about $5 per 100 miles, versus about $10.67 for a 30 mpg car at $3.20 a gallon. Frequent fast charging can erase much of the gap.</p></details>
+<details><summary>How much does it cost to charge an EV per year?</summary><p>Miles ÷ 100 × kWh per 100 miles × your rate. 12,000 miles at 30 kWh/100 mi and 17 cents is about $612 a year at home.</p></details>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/pet-cost-calculator"><h3>Cost of owning a dog calculator</h3><p>Monthly, yearly and lifetime cost of a dog or cat.</p></a><a class="card" href="/tools/holiday-gift-budget-calculator"><h3>Christmas budget calculator</h3><p>Plan gifts per person and holiday extras, and see how much to save each week.</p></a><a class="card" href="/tools/warranty-expiry-calculator"><h3>Warranty expiration date calculator</h3><p>Find the end date of a warranty and add a reminder before it runs out.</p></a><a class="card" href="/tools/home-inventory-checklist"><h3>Home inventory checklist</h3><p>Room-by-room list of what to record for insurance, plus what to save for each item.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
@@ -176,9 +179,6 @@
   ask();
 })();
 </script>
-<h2>Questions</h2>
-<details><summary>Is it cheaper to charge an EV than buy gas?</summary><p>Usually, when you charge mostly at home. At 17 cents per kWh and 30 kWh per 100 miles, an EV costs about $5 per 100 miles, versus about $10.67 for a 30 mpg car at $3.20 a gallon. Frequent fast charging can erase much of the gap.</p></details>
-<details><summary>How much does it cost to charge an EV per year?</summary><p>Miles ÷ 100 × kWh per 100 miles × your rate. 12,000 miles at 30 kWh/100 mi and 17 cents is about $612 a year at home.</p></details>
 </article>
 </main>
 <footer class="foot">

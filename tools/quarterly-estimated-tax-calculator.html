@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 <style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
 <link rel="manifest" href="/tools/manifest.webmanifest">
 <script>
@@ -116,7 +116,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/hsa/">HSA guides</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <article class="article read">
@@ -143,7 +143,7 @@
 <aside class="promo appcard"><img src="/images/apps/aheadly-192.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Aheadly</strong> · Want a reminder before each due date? See what to set aside from every payment and what to send the IRS. Pro adds reminders before each quarterly deadline.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-quarterly-estimated-tax-calculator&amp;mt=8">Get Aheadly for iPhone</a> <a class="how" href="/aheadly/">See how it works</a></div></aside>
 <div class="tldr"><strong>In short</strong>If you'll owe $1,000 or more when you file, the IRS expects tax four times a year. You avoid the underpayment penalty if you pay at least the <strong>smaller</strong> of 90% of this year's tax or 100% of last year's (110% if last year's income was over $150,000).</div>
 <p>Pay online for free with IRS Direct Pay or your IRS Online Account at irs.gov/payments.</p>
-<p class="note">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -169,8 +169,13 @@
   ids.forEach(function (i) { el[i].addEventListener('input', run); el[i].addEventListener('change', run); }); run();
 })();
 </script>
+<h2>Questions</h2>
+<details><summary>When are quarterly estimated taxes due in 2026?</summary><p>For tax year 2026: April 15, June 15 and September 15, 2026, and January 15, 2027.</p></details>
+<details><summary>When are estimated taxes due in 2027?</summary><p>For tax year 2027 the usual dates are April 15, June 15 and September 15, 2027, and January 18, 2028 (January 15 falls on a Saturday and the 17th is Martin Luther King Jr. Day). Check Form 1040-ES for 2027 when it's published.</p></details>
+<details><summary>How do I avoid the estimated tax penalty?</summary><p>Pay at least the smaller of 90% of this year's tax or 100% of last year's tax (110% if last year's adjusted gross income was over $150,000), spread across the four due dates, or owe less than $1,000 after withholding.</p></details>
+<details><summary>Who has to pay quarterly estimated taxes?</summary><p>Generally anyone who expects to owe $1,000 or more when they file, such as freelancers, gig workers, landlords and investors whose income has no tax withheld.</p></details>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/self-employment-tax-explained"><h3>Self-employment tax explained</h3><p>What the 15.3% covers, who pays it, and how it's worked out in 2026.</p></a><a class="card" href="/tools/home-office-deduction-freelancers"><h3>Home office deduction for freelancers</h3><p>Who qualifies, the $5 per square foot method, and the regular method.</p></a><a class="card" href="/tools/how-to-pay-quarterly-taxes-online"><h3>How to pay quarterly taxes online</h3><p>IRS Direct Pay, EFTPS, your IRS account or card, step by step.</p></a><a class="card" href="/tools/1099-nec-vs-1099-k"><h3>1099-NEC vs 1099-K</h3><p>Which form you get, the 2026 thresholds, and what to do with each.</p></a></div>
+<div class="cards"><a class="card" href="/tools/no-tax-on-overtime-calculator"><h3>No tax on overtime calculator</h3><p>Estimate your 2025-2028 overtime deduction and tax saved.</p></a><a class="card" href="/tools/donation-deduction-calculator-2026"><h3>2026 donation deduction calculator</h3><p>How much of your 2026 cash gifts you can deduct with the standard deduction ($1,000 / $2,000), and what doesn't count.</p></a><a class="card" href="/tools/january-15-estimated-tax-payment"><h3>January 15, 2027 estimated tax payment</h3><p>The last 2026 quarterly payment: who pays, how much, how to pay, the Feb 1 exception, and a calendar reminder.</p></a><a class="card" href="/tools/freelancer-tax-deductions"><h3>Freelancer tax deductions</h3><p>A checklist of common self-employed deductions and the records to keep.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
 <textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/quarterly-estimated-tax-calculator?embed=1&quot; title=&quot;Quarterly estimated tax calculator&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/quarterly-estimated-tax-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
@@ -202,11 +207,6 @@
   ask();
 })();
 </script>
-<h2>Questions</h2>
-<details><summary>When are quarterly estimated taxes due in 2026?</summary><p>For tax year 2026: April 15, June 15 and September 15, 2026, and January 15, 2027.</p></details>
-<details><summary>When are estimated taxes due in 2027?</summary><p>For tax year 2027 the usual dates are April 15, June 15 and September 15, 2027, and January 18, 2028 (January 15 falls on a Saturday and the 17th is Martin Luther King Jr. Day). Check Form 1040-ES for 2027 when it's published.</p></details>
-<details><summary>How do I avoid the estimated tax penalty?</summary><p>Pay at least the smaller of 90% of this year's tax or 100% of last year's tax (110% if last year's adjusted gross income was over $150,000), spread across the four due dates, or owe less than $1,000 after withholding.</p></details>
-<details><summary>Who has to pay quarterly estimated taxes?</summary><p>Generally anyone who expects to owe $1,000 or more when they file, such as freelancers, gig workers, landlords and investors whose income has no tax withheld.</p></details>
 </article>
 </main>
 <footer class="foot">
