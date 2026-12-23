@@ -17,3 +17,19 @@
 # Apps page merged into the homepage 2026-12-23
 /apps  /#apps  301
 /apps/  /#apps  301
+# Deleted files Cloudflare Pages still held 2026-12-23 (safe to drop after 2027-01-05)
+/downloads/PresentShield.dmg  /  301
+/downloads/PurgeMate.dmg  /  301
+/images/art/illjar.webp  /  301
+/images/art/illreceipt.webp  /  301
+/images/art/illreport.webp  /  301
+/images/og/ai-receptionist.png  /  301
+/images/og/home.png  /  301
+/img/parth.webp  /  301
+/js/custom.js  /  301
+/package.json  /  301
+/privacy-policy-careerly  /  301
+/privacy-policy-careerly.html  /  301
+/src/main.js  /  301
+/turnbright/  /  301
+/turnbright  /  301
