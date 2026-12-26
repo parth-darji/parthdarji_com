@@ -322,12 +322,13 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 8px; }
 .shoebox { --a: #0b1f17; --c: #eafff4; --k: #35d765; --kt: #04210f; --btn: #35d765; --btn-ink: #04210f; --brand: #0f7a3c; --brand-ink: #0b6531; --brand-soft: rgba(15, 122, 60, 0.09); }
 .ahead { --a: #f0e2c8; --c: #1b2140; --k: #1b2140; --kt: #fff6e6; --brand: #1b2140; --brand-ink: #2b3466; --brand-soft: rgba(27, 33, 64, 0.08); --on-brand: #fff6e6; }
 .give { --a: #a93a22; --c: #ffffff; --k: #ffffff; --kt: #86290f; --brand: #a93a22; --brand-ink: #9a3219; --brand-soft: #fbe4dc; }
-.fuel { --a: #15181d; --c: #f4f5f7; --k: #ffb928; --kt: #231700; --btn: #ffb928; --btn-ink: #231700; --brand: #8a5a00; --brand-ink: #7a4f00; --brand-soft: #fdeec9; }
+.fuel { --a: #bfe0e2; --c: #1c2740; --k: #c5301f; --kt: #ffffff; --btn: #c5301f; --btn-ink: #ffffff; --brand: #b02a1b; --brand-ink: #9c2416; --brand-soft: #fbe3dc; }
+.fuel .app-name img { box-shadow: 0 0 0 2.5px #fff; }
 @media (prefers-color-scheme: dark) {
   .shoebox { --brand: #35d765; --brand-ink: #5fe387; --brand-soft: rgba(53, 215, 101, 0.11); --on-brand: #04210f; }
   .ahead { --brand: #f0e2c8; --brand-ink: #f0d9ae; --brand-soft: rgba(240, 226, 200, 0.12); --on-brand: #1b2140; }
   .give { --brand: #ff9a7d; --brand-ink: #ffab92; --brand-soft: #3d2018; --on-brand: #2b0e05; }
-  .fuel { --brand: #ffb928; --brand-ink: #ffc64f; --brand-soft: #352a10; --on-brand: #231700; }
+  .fuel { --brand: #ff9484; --brand-ink: #ffab9e; --brand-soft: #3a1d18; --on-brand: #2a0b06; }
 }
 @media (max-width: 420px) { .nav { gap: 14px; } .nav a { font-size: 15px; } .top .wrap { gap: 10px; } }
 [id] { scroll-margin-top: 84px; }
