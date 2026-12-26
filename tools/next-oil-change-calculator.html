@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Next Oil Change Calculator: When Is My Oil Change Due?</title>
+<meta name="description" content="Enter your last oil change and today&#x27;s mileage to see when the next one is due. Add a calendar reminder or print a tag for the car.">
+<link rel="canonical" href="https://parthdarji.com/tools/next-oil-change-calculator">
+<meta name="apple-itunes-app" content="app-id=6842913690">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="When is my next oil change due?">
+<meta property="og:description" content="Enter your last oil change and today&#x27;s mileage to see when the next one is due. Add a calendar reminder or print a tag for the car.">
+<meta property="og:url" content="https://parthdarji.com/tools/next-oil-change-calculator">
+<meta property="og:image" content="https://parthdarji.com/images/og/tools-next-oil-change-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=20">
+<style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
+<link rel="manifest" href="/tools/manifest.webmanifest">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "When is my next oil change due?",
+   "description": "Enter your last oil change and today's mileage to see when the next one is due. Add a calendar reminder or print a tag for the car.",
+   "url": "https://parthdarji.com/tools/next-oil-change-calculator",
+   "inLanguage": "en-US",
+   "author": {
+    "@type": "Person",
+    "name": "Parth Darji",
+    "url": "https://parthdarji.com/about"
+   },
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it 5,000 miles or 6 months?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Whichever comes first. If you drive 5,000 miles in four months, change it then. If you only drive 2,000 miles in six months, the six months decide."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "The date has passed but I have miles left. Is it due?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if your manual gives a time limit. Oil ages even when the car is parked. AAA says to change it at least once a year."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the sticker from the shop right?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Compare it with your manual. The Federal Trade Commission notes that some shops recommend service more often than the car maker does."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is the date worked out?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The page takes the miles you have driven since the last change, turns them into miles per day, and counts forward to the due mileage. If the time limit comes first, it shows that date instead."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to reset the oil life after a change?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if your car tracks oil life. Shops usually do it, but check, because the reading is wrong until it is reset. The steps are in your owner's manual."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tools",
+     "item": "https://parthdarji.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "When is my next oil change due?",
+     "item": "https://parthdarji.com/tools/next-oil-change-calculator"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<article class="article read">
+<div class="crumbs"><a href="/tools/">Free tools</a></div>
+<h1>When is my next oil change due?</h1>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 26, 2026</p>
+<style>
+#oc button.btn{font-family:inherit;line-height:inherit;letter-spacing:inherit}
+#oc .pre{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}#oc .chip{font-family:inherit}
+.ox td:last-child{text-align:right}.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:14px}.pill.ok{background:var(--brand-soft);color:var(--brand-ink)}.pill.soon{background:var(--amber-soft);color:var(--amber)}.pill.gone{background:var(--red-soft);color:var(--red)}
+#oc .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.octags{display:grid;grid-template-columns:minmax(0,290px);margin-top:20px}
+.octag{background:#fff;color:#16181d;border:2px solid #16181d;border-radius:14px;padding:16px 18px;aspect-ratio:1.45;display:flex;flex-direction:column;box-shadow:0 10px 24px -16px rgba(20,25,40,.6);font-family:var(--display,system-ui),system-ui,sans-serif;min-width:0}
+.octag b{display:flex;justify-content:space-between;align-items:center;font-size:15px;line-height:1.2;border-bottom:3px dashed #16181d;padding-bottom:9px}.octag .car{width:46px;height:22px}
+.octag strong{font-size:32px;letter-spacing:-.02em;line-height:1.1;margin-top:auto;white-space:nowrap;color:#16181d}.octag span{font-size:16px;line-height:1.35;color:#16181d;white-space:nowrap;overflow:hidden}.octag i{font-style:normal;font-size:11px;color:#4a4f5a;margin-top:auto;white-space:nowrap}
+.octag.blank{display:none}
+@media print{
+@page{margin:14mm}
+html,body,main.wrap,article.article{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;min-height:0!important}
+.article>*:not(#oc),#oc>*:not(.octags){display:none!important}
+#oc{border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;background:none!important}
+.octags{grid-template-columns:82mm 82mm;gap:9mm;margin:0}.octag,.octag.blank{display:flex;box-shadow:none;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.octag.blank strong,.octag.blank span{border-bottom:1.5px solid #a9aeb8;color:#4a4f5a;font-size:13px;font-weight:400;letter-spacing:0;padding-bottom:3px;margin-top:auto}.octag.blank i{margin-top:12px}
+}
+@media (max-width:560px){#oc .row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#oc .row>.field:has(#ld),#oc .row>.field:has(#oil){grid-column:1/-1}#oc .field{min-width:0}#oc .field label{white-space:nowrap;font-size:14px}}
+</style>
+<div class="tool" id="oc">
+  <div class="row">
+    <div class="field"><label for="ld">Last oil change</label><input id="ld" type="date"></div>
+    <div class="field"><label for="lm">Mileage then</label><input id="lm" type="text" inputmode="numeric" maxlength="9" value="42,000" placeholder="e.g. 42,000" autocomplete="off"></div>
+    <div class="field"><label for="nm">Mileage now</label><input id="nm" type="text" inputmode="numeric" maxlength="9" value="44,600" placeholder="e.g. 44,600" autocomplete="off"></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="im">Every (miles)</label><input id="im" type="text" inputmode="numeric" maxlength="9" value="5,000" placeholder="From your manual" autocomplete="off"></div>
+    <div class="field"><label for="mo">Or every (months)</label><input id="mo" type="text" inputmode="numeric" maxlength="9" value="6" placeholder="From your manual" autocomplete="off"></div>
+    <div class="field"><label for="oil">Oil grade (optional)</label><input id="oil" type="text" maxlength="22" placeholder="e.g. 0W-20 synthetic" autocomplete="off"></div>
+  </div>
+  <p class="fine" style="margin:0 0 8px">Use the interval in your owner&rsquo;s manual. Common ones:</p>
+  <div class="pre"><button class="chip" type="button" data-m="5000" data-t="6">5,000 mi or 6 months</button><button class="chip" type="button" data-m="7500" data-t="12">7,500 mi or 12 months</button><button class="chip" type="button" data-m="10000" data-t="12">10,000 mi or 12 months</button></div>
+  <div id="out" aria-live="polite"></div>
+  <div class="acts"><button class="btn" type="button" id="ics" disabled>Remind me a week before</button> <button class="btn ghost" type="button" id="prt" disabled>Print a tag for the car</button></div>
+  <div class="octags"><div class="octag" id="tag"><b>Next oil change <svg class="car" viewBox="0 0 124 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41h-6c-3 0-5-2-5-5v-5c0-4 3-7 7-7h15l9-13c2-3 4-4 8-4h20c4 0 7 1 9 4l9 13h12c8 0 13 4 13 11v3c0 2-1 3-3 3h-3M46 41h42"/><circle cx="35" cy="42" r="9"/><circle cx="99" cy="42" r="9"/><circle cx="35" cy="42" r="2.4"/><circle cx="99" cy="42" r="2.4"/><path d="M43 24l7-10h9v10zM66 24V14h8c2 0 3 0 4 2l5 8zM108 29h5"/><path d="M13 29H8"/><circle cx="5" cy="24.5" r="3.2"/><circle cx="5" cy="33.5" r="3.2"/></svg></b><strong id="tm"></strong><span id="td"></span><span id="to"></span><i>parthdarji.com/tools/next-oil-change-calculator</i></div><div class="octag blank" aria-hidden="true"><b>Next oil change <svg class="car" viewBox="0 0 124 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41h-6c-3 0-5-2-5-5v-5c0-4 3-7 7-7h15l9-13c2-3 4-4 8-4h20c4 0 7 1 9 4l9 13h12c8 0 13 4 13 11v3c0 2-1 3-3 3h-3M46 41h42"/><circle cx="35" cy="42" r="9"/><circle cx="99" cy="42" r="9"/><circle cx="35" cy="42" r="2.4"/><circle cx="99" cy="42" r="2.4"/><path d="M43 24l7-10h9v10zM66 24V14h8c2 0 3 0 4 2l5 8zM108 29h5"/><path d="M13 29H8"/><circle cx="5" cy="24.5" r="3.2"/><circle cx="5" cy="33.5" r="3.2"/></svg></b><strong>Miles</strong><span>or by date</span><span>Oil</span><i>parthdarji.com/tools/next-oil-change-calculator</i></div><div class="octag blank" aria-hidden="true"><b>Next oil change <svg class="car" viewBox="0 0 124 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41h-6c-3 0-5-2-5-5v-5c0-4 3-7 7-7h15l9-13c2-3 4-4 8-4h20c4 0 7 1 9 4l9 13h12c8 0 13 4 13 11v3c0 2-1 3-3 3h-3M46 41h42"/><circle cx="35" cy="42" r="9"/><circle cx="99" cy="42" r="9"/><circle cx="35" cy="42" r="2.4"/><circle cx="99" cy="42" r="2.4"/><path d="M43 24l7-10h9v10zM66 24V14h8c2 0 3 0 4 2l5 8zM108 29h5"/><path d="M13 29H8"/><circle cx="5" cy="24.5" r="3.2"/><circle cx="5" cy="33.5" r="3.2"/></svg></b><strong>Miles</strong><span>or by date</span><span>Oil</span><i>parthdarji.com/tools/next-oil-change-calculator</i></div><div class="octag blank" aria-hidden="true"><b>Next oil change <svg class="car" viewBox="0 0 124 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41h-6c-3 0-5-2-5-5v-5c0-4 3-7 7-7h15l9-13c2-3 4-4 8-4h20c4 0 7 1 9 4l9 13h12c8 0 13 4 13 11v3c0 2-1 3-3 3h-3M46 41h42"/><circle cx="35" cy="42" r="9"/><circle cx="99" cy="42" r="9"/><circle cx="35" cy="42" r="2.4"/><circle cx="99" cy="42" r="2.4"/><path d="M43 24l7-10h9v10zM66 24V14h8c2 0 3 0 4 2l5 8zM108 29h5"/><path d="M13 29H8"/><circle cx="5" cy="24.5" r="3.2"/><circle cx="5" cy="33.5" r="3.2"/></svg></b><strong>Miles</strong><span>or by date</span><span>Oil</span><i>parthdarji.com/tools/next-oil-change-calculator</i></div><div class="octag blank" aria-hidden="true"><b>Next oil change <svg class="car" viewBox="0 0 124 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41h-6c-3 0-5-2-5-5v-5c0-4 3-7 7-7h15l9-13c2-3 4-4 8-4h20c4 0 7 1 9 4l9 13h12c8 0 13 4 13 11v3c0 2-1 3-3 3h-3M46 41h42"/><circle cx="35" cy="42" r="9"/><circle cx="99" cy="42" r="9"/><circle cx="35" cy="42" r="2.4"/><circle cx="99" cy="42" r="2.4"/><path d="M43 24l7-10h9v10zM66 24V14h8c2 0 3 0 4 2l5 8zM108 29h5"/><path d="M13 29H8"/><circle cx="5" cy="24.5" r="3.2"/><circle cx="5" cy="33.5" r="3.2"/></svg></b><strong>Miles</strong><span>or by date</span><span>Oil</span><i>parthdarji.com/tools/next-oil-change-calculator</i></div><div class="octag blank" aria-hidden="true"><b>Next oil change <svg class="car" viewBox="0 0 124 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41h-6c-3 0-5-2-5-5v-5c0-4 3-7 7-7h15l9-13c2-3 4-4 8-4h20c4 0 7 1 9 4l9 13h12c8 0 13 4 13 11v3c0 2-1 3-3 3h-3M46 41h42"/><circle cx="35" cy="42" r="9"/><circle cx="99" cy="42" r="9"/><circle cx="35" cy="42" r="2.4"/><circle cx="99" cy="42" r="2.4"/><path d="M43 24l7-10h9v10zM66 24V14h8c2 0 3 0 4 2l5 8zM108 29h5"/><path d="M13 29H8"/><circle cx="5" cy="24.5" r="3.2"/><circle cx="5" cy="33.5" r="3.2"/></svg></b><strong>Miles</strong><span>or by date</span><span>Oil</span><i>parthdarji.com/tools/next-oil-change-calculator</i></div></div>
+</div>
+<aside class="promo appcard"><img src="/images/home/fuellog-icon.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Fuel Log</strong> · Don't want to work this out again? Fuel Log remembers your last oil change and reminds you before the next one, by miles or by date.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6842913690?pt=128719990&amp;ct=tools-next-oil-change-calculator&amp;mt=8">Get Fuel Log for iPhone</a> <a class="how" href="/fuellog/">See how it works</a></div></aside>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var MS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DAY = 86400000, cur = null;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function parse(s) { var a = s.split('-'); return a.length === 3 ? new Date(+a[0], +a[1] - 1, +a[2]) : null; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function fmt(d) { return MS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function addMonths(d, n) {
+    var t = new Date(d.getFullYear(), d.getMonth() + n, 1), last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+    return new Date(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), last));
+  }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function num(id) { var s = $(id).value.replace(/[,\s]/g, ''); return /^\d+(\.\d+)?$/.test(s) ? Math.round(+s) : null; }
+  function n(x) { return Math.round(x).toLocaleString('en-US'); }
+  function pl(x, w) { return n(x) + ' ' + w + (Math.round(x) === 1 ? '' : 's'); }
+  function stop(msg) {
+    cur = null; $('out').innerHTML = '<p class="fine">' + msg + '</p>'; $('ics').disabled = $('prt').disabled = true; $('tag').hidden = true;
+  }
+  function run() {
+    var last = parse($('ld').value), lm = num('lm'), nm = num('nm'), im = num('im'), mo = num('mo'), t = today();
+    if (!last || last.getFullYear() < 1950) return stop('Enter the date of your last oil change.');
+    if (last > t) return stop('The last oil change can\u2019t be in the future. Check the date.');
+    if (lm === null || nm === null) return stop('Enter the mileage at your last oil change and today\u2019s mileage, for example 42,000.');
+    if (nm < lm) return stop('Today\u2019s mileage is lower than at the last oil change. Check the two numbers.');
+    if (!im && !mo) return stop('Enter the miles, the months or both from your owner\u2019s manual.');
+    var days = Math.round((t - last) / DAY), rate = days >= 14 && nm > lm ? (nm - lm) / days : 0;
+    var dueM = im ? lm + im : null, left = im ? dueM - nm : null, byTime = mo ? addMonths(last, mo) : null, byMiles = null;
+    if (im && left > 0 && rate) { var d = Math.floor(left / rate); byMiles = d <= 1826 ? addDays(t, d) : null; }
+    var overM = im && left <= 0, overT = byTime && byTime < t, over = overM || overT;
+    var due = byMiles && (!byTime || byMiles < byTime) ? byMiles : byTime, daysLeft = due ? Math.round((due - t) / DAY) : null;
+    var soon = !over && ((left !== null && left <= 500) || (daysLeft !== null && daysLeft <= 14));
+    var past = []; if (overM && left < 0) past.push(pl(-left, 'mile')); if (overT) past.push(pl(Math.round((t - byTime) / DAY), 'day'));
+    var big = over ? 'Now' : due ? fmt(due) : n(dueM) + ' miles', pill, sub;
+    if (over) { pill = '<span class="pill gone">' + (past.length ? 'Overdue' : 'Due') + '</span>'; sub = past.length ? past.join(' and ') + ' past your interval' : 'You have reached your interval'; }
+    else {
+      pill = soon ? '<span class="pill soon">Due soon</span>' : '<span class="pill ok">Not due yet</span>';
+      sub = !due ? pl(left, 'mile') + ' to go' : dueM ? 'or at ' + n(dueM) + ' miles, whichever comes first' : pl(daysLeft, 'day') + ' to go';
+    }
+    var rows = '';
+    if (im) rows += '<tr><td>Due at</td><td>' + n(dueM) + ' miles</td></tr>' + (left > 0 ? '<tr><td>Miles left</td><td>' + n(left) + '</td></tr>' : '');
+    if (rate) rows += '<tr><td>You drive about</td><td>' + n(rate * 7) + ' miles a week</td></tr>';
+    if (byMiles) rows += '<tr><td>You reach the miles around</td><td>' + fmt(byMiles) + '</td></tr>';
+    if (byTime) rows += '<tr><td>Time limit</td><td>' + fmt(byTime) + '</td></tr>';
+    var note = !over && im && !rate ? '<p class="fine">There is not enough driving since the last change to guess a date from your miles, so ' + (byTime ? 'the date is the time limit.' : 'only the mileage is shown.') + ' Check again in a few weeks.</p>' : '';
+    if (over) note = '<p class="fine">Book the change now, and check the oil level on the dipstick today if your car has one.</p>';
+    $('out').innerHTML = '<p class="fine" style="margin:6px 0 2px">Next oil change</p><div class="big-number">' + big + '</div><p style="margin:6px 0 14px">' + pill + ' &nbsp;' + sub + '</p><table class="ox">' + rows + '</table>' + note;
+    var lim = byTime || byMiles;
+    $('tm').textContent = im ? n(dueM) + ' miles' : fmt(lim); $('td').textContent = im ? (byTime ? 'or by ' + fmt(byTime) : '') : ''; $('to').textContent = $('oil').value.trim() ? 'Oil: ' + $('oil').value.trim() : '';
+    $('tag').hidden = false; $('prt').disabled = false; $('ics').disabled = !(due || over);
+    cur = { over: over, due: due, dueM: dueM };
+  }
+  function esc(s) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function stamp(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  $('ics').addEventListener('click', function () {
+    if (!cur) return;
+    var t = today(), day = cur.over ? addDays(t, 1) : addDays(cur.due, -7); if (day <= t) day = addDays(t, 1);
+    var what = cur.over ? 'Book an oil change' : 'Oil change due ' + fmt(cur.due);
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//parthdarji.com//Oil change//EN', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@parthdarji.com', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'),
+      'DTSTART;VALUE=DATE:' + stamp(day), 'DTEND;VALUE=DATE:' + stamp(addDays(day, 1)), 'SUMMARY:' + esc(what),
+      'DESCRIPTION:' + esc((cur.dueM ? 'Due at ' + n(cur.dueM) + ' miles. ' : '') + 'Check the odometer: the miles may come sooner than the date.'),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(what), 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'oil-change-reminder.ics'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('prt').addEventListener('click', function () { window.print(); });
+  [].forEach.call(document.querySelectorAll('#oc .chip'), function (b) { b.addEventListener('click', function () { $('im').value = n(+b.getAttribute('data-m')); $('mo').value = b.getAttribute('data-t'); run(); }); });
+  if (!$('ld').value) $('ld').value = iso(addMonths(today(), -3));
+  $('oc').addEventListener('input', run); $('oc').addEventListener('change', run); run();
+})();
+</script>
+<div class="tldr"><strong>In short</strong>Add your manual&rsquo;s interval to the mileage and the date of your last oil change. The next one is due at whichever comes first. Changed at 42,000 miles on September 26 with a 5,000 mile or 6 month interval? It is due at 47,000 miles or on March 26.</div>
+<h2>How often should you change your oil?</h2>
+<p>As often as your owner&rsquo;s manual says. The old 3,000 mile rule is out of date for most cars, according to CalRecycle, the State of California&rsquo;s recycling agency. AAA puts most engines at every 5,000 to 7,500 miles, and gives these general figures by type of oil:</p>
+<table><thead><tr><th>Oil</th><th>AAA&rsquo;s general figure</th></tr></thead><tbody>
+<tr><td>Conventional</td><td>About every 5,000 miles</td></tr>
+<tr><td>Synthetic blend</td><td>About every 6,000 miles</td></tr>
+<tr><td>Full synthetic</td><td>About every 10,000 to 15,000 miles</td></tr></tbody></table>
+<p>Your manual can ask for less than these even with synthetic oil, and the manual wins. AAA also says to change the oil once a year if you don&rsquo;t reach the miles.</p>
+<h2>Do you need the shorter interval?</h2>
+<p>Many manuals have a second, shorter schedule for hard use. AAA lists these as hard use:</p>
+<ul>
+<li>mostly short trips of 5 miles or less</li>
+<li>very hot, very cold or dusty places</li>
+<li>a lot of stop-and-go driving</li>
+<li>heavy loads or towing a trailer</li>
+</ul>
+<h2 id="over">Is it bad to go 1,000 miles over an oil change?</h2>
+<p>I found no official number for how far over is safe, so be careful with any page that gives you one. AAA says a few miles or a few weeks past the interval is fine, but that going much longer can harm the engine. If you are 1,000 miles over:</p>
+<ol>
+<li>Check the oil level on the dipstick today, if your car has one, and top it up if it is low.</li>
+<li>Book the change now instead of waiting for the next service.</li>
+<li>Keep the receipt and write down the mileage.</li>
+</ol>
+<p>A red oil can light is different. It usually means low oil pressure. Stop somewhere safe, switch the engine off and look in your manual before you drive on.</p>
+<h2>What if my car shows oil life as a percentage?</h2>
+<p>Follow the car. It works out the interval from how you drive. The calendar still counts: Honda&rsquo;s 2023 Accord manual, for example, says to change the oil every year if no message appears within 12 months of the last reset. To use this page with such a car, clear the miles box and enter 12 months.</p>
+<h2>Using the tag</h2>
+<p>The print button gives you one filled-in tag and five blank ones on a single sheet. Cut one out and tape it inside the driver&rsquo;s door frame, where it doesn&rsquo;t block your view. For a full record, print the <a href="/tools/car-maintenance-log-printable">free car maintenance log</a>.</p>
+<h2>Questions</h2>
+<details><summary>Is it 5,000 miles or 6 months?</summary><p>Whichever comes first. If you drive 5,000 miles in four months, change it then. If you only drive 2,000 miles in six months, the six months decide.</p></details>
+<details><summary>The date has passed but I have miles left. Is it due?</summary><p>Yes, if your manual gives a time limit. Oil ages even when the car is parked. AAA says to change it at least once a year.</p></details>
+<details><summary>Is the sticker from the shop right?</summary><p>Compare it with your manual. The Federal Trade Commission notes that some shops recommend service more often than the car maker does.</p></details>
+<details><summary>How is the date worked out?</summary><p>The page takes the miles you have driven since the last change, turns them into miles per day, and counts forward to the due mileage. If the time limit comes first, it shows that date instead.</p></details>
+<details><summary>Do I need to reset the oil life after a change?</summary><p>Yes, if your car tracks oil life. Shops usually do it, but check, because the reading is wrong until it is reset. The steps are in your owner's manual.</p></details>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.aaa.com/autorepair/articles/how-often-should-you-change-your-oil" rel="noopener">AAA: How often should you change your oil?</a></li>
+<li><a href="https://calrecycle.ca.gov/usedoil/oilchange/" rel="noopener">CalRecycle: 3,000 miles may be too early to change your oil</a></li>
+<li><a href="https://techinfo.honda.com/rjanisis/pubs/OM/AH/A30A2323IOM/enu/details/131236047-12935.html" rel="noopener">Honda: 2023 Accord owner&rsquo;s manual, Maintenance Minder</a></li>
+<li><a href="https://consumer.ftc.gov/articles/0211-auto-repair-basics" rel="noopener">FTC: Auto repair basics</a></li>
+</ul>
+<p class="fine">Checked December 26, 2026. General information. Your owner&rsquo;s manual comes first.</p><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
+<h2>Related free tools</h2>
+<div class="cards"><a class="card" href="/tools/car-maintenance-log-printable"><h3>Car Maintenance Log: Free Printable PDF and Excel</h3><p>Free printable car maintenance log: service, oil change, gas and MPG sheets, plus a schedule page. PDF, Excel and Google Sheets. No sign-up.</p></a><a class="card" href="/tools/holiday-gift-budget-calculator"><h3>Christmas budget calculator</h3><p>Plan gifts per person and holiday extras, and see how much to save each week.</p></a><a class="card" href="/tools/warranty-expiry-calculator"><h3>Warranty expiration date calculator</h3><p>Find the end date of a warranty and add a reminder before it runs out.</p></a><a class="card" href="/tools/home-inventory-checklist"><h3>Home inventory checklist</h3><p>Room-by-room list of what to record for insurance, plus what to save for each item.</p></a></div><script>
+(function () {
+  if (/[?&]embed=1/.test(location.search)) return;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
+  var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
+  bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
+  function draw() {
+    queued = false; cur = null;
+    var h = vv ? vv.height : innerHeight, off = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    tools.forEach(function (t) {
+      var n = t.querySelector('.big-number'); if (cur || !n || !n.textContent.trim()) return;
+      var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
+      if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
+    });
+    bar.hidden = !cur || !used; if (bar.hidden) return;
+    var p = cur.previousElementSibling;
+    lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
+    bar.style.marginBottom = off + 'px';
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, function (v) { if (v.target.closest && v.target.closest(e === 'click' ? '.tool button' : '.tool')) used = true; ask(); }); });
+  if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
+  ask();
+})();
+</script>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav>
+      <a href="/tools/">All free tools</a>
+      <a href="/#apps">Apps</a>
+      <a href="/hsa/">HSA guides</a>
+      <a href="/tools/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/about">About</a>
+      <a href="mailto:support@parthdarji.com">Contact</a>
+    </nav>
+    <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
+  </div>
+</footer>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/tools/sw.js', { scope: '/tools/' }).catch(function () {}); }); }
+(function () { var s = location.pathname.split('/').filter(Boolean); if (s[0] !== 'tools' || !s[1]) return;
+  try { var k = 'pd-recent-tools', r = JSON.parse(localStorage.getItem(k) || '[]').filter(function (x) { return x !== s[1]; }); r.unshift(s[1]); localStorage.setItem(k, JSON.stringify(r.slice(0, 6))); } catch (e) {} })();
+</script>
+</body>
+</html>
