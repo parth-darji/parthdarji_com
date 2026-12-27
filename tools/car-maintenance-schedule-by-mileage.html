@@ -127,14 +127,14 @@
 #ms button{font-family:inherit}#ms .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 #ms .chip{font-family:inherit}#ms .pre{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}.pill.ok{background:var(--brand-soft);color:var(--brand-ink)}.pill.soon{background:var(--amber-soft);color:var(--amber)}.pill.gone{background:var(--red-soft);color:var(--red)}
-#ms h3{margin:22px 0 4px;font-size:18px}#ms .it{list-style:none;margin:0;padding:0}#ms .it li{border-top:1px solid var(--line);margin:0;padding:0}#ms .it label{display:grid;grid-template-columns:22px 1fr;gap:2px 10px;padding:11px 0;margin:0;font-weight:400;cursor:pointer}
+#ms h2{margin:22px 0 4px;font-size:18px;line-height:1.35;letter-spacing:-.01em}#ms .it{list-style:none;margin:0;padding:0}#ms .it li{border-top:1px solid var(--line);margin:0;padding:0}#ms .it label{display:grid;grid-template-columns:22px 1fr;gap:2px 10px;padding:11px 0;margin:0;font-weight:400;cursor:pointer}
 #ms .it .bx{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand)}#ms .it b{display:block;line-height:1.35}#ms .it span.d{display:block;font-size:15px;line-height:1.45;opacity:.85}#ms .it .w{display:none}
 @media print{
 @page{margin:14mm}
 html,body,main.wrap,article.article{margin:0!important;padding:0!important;max-width:none!important;background:#fff!important;color:#000!important}
 .article>*:not(#ms),#ms>*:not(#out){display:none!important}
 #ms{border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;background:none!important;color:#000!important}
-#ms #out *{color:#000!important}#ms .it li{display:grid;grid-template-columns:1fr 150px;break-inside:avoid;border-color:#999}#ms .it label{padding:6px 0}#ms .it .w{display:block;font-size:12px;border-bottom:1px solid #777;align-self:end;margin-bottom:6px}#ms h3{break-after:avoid;margin:12px 0 2px}
+#ms #out *{color:#000!important}#ms .it li{display:grid;grid-template-columns:1fr 150px;break-inside:avoid;border-color:#999}#ms .it label{padding:6px 0}#ms .it .w{display:block;font-size:12px;border-bottom:1px solid #777;align-self:end;margin-bottom:6px}#ms h2{break-after:avoid;margin:12px 0 2px}
 }
 </style>
 <div class="tool" id="ms">
@@ -172,7 +172,7 @@ html,body,main.wrap,article.article{margin:0!important;padding:0!important;max-w
   function num(id) { var s = $(id).value.replace(/[,\s]/g, ''); return /^\d+(\.\d+)?$/.test(s) ? Math.round(+s) : null; }
   function n(x) { return Math.round(x).toLocaleString('en-US'); }
   function li(t, d) { return '<li><label><input class="bx" type="checkbox" data-k="' + t + '"' + (ok[t] ? ' checked' : '') + '><span><b>' + t + '</b><span class="d">' + d + '</span></span></label><span class="w" aria-hidden="true">Done at</span></li>'; }
-  function group(t, pill, items) { return items.length ? '<h3>' + t + ' ' + pill + '</h3><ul class="it">' + items.join('') + '</ul>' : ''; }
+  function group(t, pill, items) { return items.length ? '<h2>' + t + ' ' + pill + '</h2><ul class="it">' + items.join('') + '</ul>' : ''; }
   function run() {
     var m = num('mi'), y = num('yr');
     if (m === null) { $('out').innerHTML = '<p class="fine">Enter the mileage on your odometer, for example 58,000.</p>'; $('prt').disabled = true; return; }
