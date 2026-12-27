@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>January 15, 2027 Estimated Tax Payment: What to Know</title>
-<meta name="description" content="The 4th 2026 estimated tax payment is due January 15, 2027. Who needs to pay, how much, how to pay online, the February 1 filing exception, and a calendar…">
+<meta name="description" content="Work out how much to send the IRS by January 15, 2027, the last 2026 estimated tax payment. Who pays, how to pay, and when you can skip it.">
 <link rel="canonical" href="https://parthdarji.com/tools/january-15-estimated-tax-payment">
 <meta name="apple-itunes-app" content="app-id=6838603879">
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="January 15, 2027 estimated tax payment">
-<meta property="og:description" content="The 4th 2026 estimated tax payment is due January 15, 2027. Who needs to pay, how much, how to pay online, the February 1 filing exception, and a calendar…">
+<meta property="og:description" content="Work out how much to send the IRS by January 15, 2027, the last 2026 estimated tax payment. Who pays, how to pay, and when you can skip it.">
 <meta property="og:url" content="https://parthdarji.com/tools/january-15-estimated-tax-payment">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-january-15-estimated-tax-payment.png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   {
    "@type": "Article",
    "name": "January 15, 2027 estimated tax payment",
-   "description": "The 4th 2026 estimated tax payment is due January 15, 2027. Who needs to pay, how much, how to pay online, the February 1 filing exception, and a calendar\u2026",
+   "description": "Work out how much to send the IRS by January 15, 2027, the last 2026 estimated tax payment. Who pays, how to pay, and when you can skip it.",
    "url": "https://parthdarji.com/tools/january-15-estimated-tax-payment",
    "inLanguage": "en-US",
    "author": {
@@ -63,7 +63,7 @@
      "name": "Does a mailed payment count if it arrives after January 15?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, if it is postmarked by January 15, 2027. The postmark date counts as the payment date."
+      "text": "Yes, if it is postmarked by January 15, 2027. The postmark date counts as the payment date, and it can be later than the day you mailed it. Ask for a hand postmark at the counter."
      }
     }
    ]
@@ -99,28 +99,61 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>January 15, 2027 estimated tax payment</h1>
-<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 26, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 27, 2026</p>
+
+<div class="tool" id="j15">
+  <div class="row">
+    <div class="field"><label for="jc">Expected 2026 total tax ($)</label><input id="jc" type="text" inputmode="decimal" maxlength="12" value="12,000" autocomplete="off"></div>
+    <div class="field"><label for="jp">2025 total tax ($)</label><input id="jp" type="text" inputmode="decimal" maxlength="12" value="9,000" autocomplete="off"></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="jd">Already paid for 2026 ($)</label><input id="jd" type="text" inputmode="decimal" maxlength="12" value="6,000" autocomplete="off"></div>
+    <div class="field"><label for="jw">Withheld from paychecks ($)</label><input id="jw" type="text" inputmode="decimal" maxlength="12" value="0" autocomplete="off"></div>
+  </div>
+  <div class="field"><label class="check"><input type="checkbox" id="jh"> 2025 AGI was over $150,000 ($75,000 if married filing separately)</label></div>
+  <div id="jout" aria-live="polite"></div>
+  <p style="margin:14px 0 0"><button class="btn ghost" type="button" id="ics" style="font-family:inherit">Add January 15 to my calendar</button></p>
+</div>
+<p class="fine">Total tax is line 24 of Form 1040. Don't know your 2026 tax yet? Use the <a href="/tools/1099-tax-calculator">1099 tax calculator</a>. If you leave one tax box empty, the other one is used.</p>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var s = $(id).value.replace(/[$,\s]/g, ''); return /^(\d+\.?\d*|\.\d+)$/.test(s) ? +s : null; }
+  function usd(n) { return '$' + (Math.ceil(n - 1e-6) || 0).toLocaleString('en-US'); }
+  function run() {
+    var c = num('jc'), p = num('jp'), paid = num('jd') || 0, w = num('jw') || 0, k = $('jh').checked ? 1.1 : 1, now = new Date(), days = Math.round((new Date(2027, 0, 15) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    if (c === null && p === null) { $('jout').innerHTML = '<p class="fine">Enter your expected 2026 tax, your 2025 tax or both.</p>'; return; }
+    var need = Math.min(c === null ? Infinity : c * .9, p === null ? Infinity : p * k), due = Math.max(0, need - w - paid), why;
+    if (c !== null && c - w < 1000) { due = 0; why = 'You would owe less than $1,000 after withholding, so there is generally no penalty.'; }
+    else if (p === 0) { due = 0; why = 'If you had no tax for all of 2025 as a US citizen or resident, there is generally no penalty for 2026.'; }
+    else if (!due) why = 'You have already paid enough to reach the safe harbor.';
+    else why = 'This brings you up to ' + usd(need) + ', which is ' + (c !== null && c * .9 <= (p === null ? Infinity : p * k) ? '90% of your 2026 tax.' : (k > 1 ? '110%' : '100%') + ' of your 2025 tax.');
+    var left = c === null ? null : c - w - paid - due, when = days > 1 ? days + ' days left' : days === 1 ? '1 day left' : days === 0 ? 'Due today' : 'The date has passed. Pay as soon as you can.';
+    $('jout').innerHTML = '<p class="fine" style="margin:10px 0 2px">Send by January 15, 2027</p><div class="big-number">' + usd(due) + '</div><p style="margin:4px 0">' + why + '</p>' +
+      (left !== null && left > .5 ? '<p style="margin:4px 0">Then about <strong>' + usd(left) + '</strong> is left to pay with your return by April 15, 2027.</p>' : '') + '<p class="fine" style="margin:4px 0">' + when + '</p>';
+  }
+  $('j15').addEventListener('input', run); $('j15').addEventListener('change', run); run();
+})();
+</script><aside class="promo appcard"><img src="/images/apps/aheadly-192.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Aheadly</strong> · Want this worked out from your real payments? Aheadly shows what to send the IRS by January 15, and before every quarter after that.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-january-15-estimated-tax-payment&amp;mt=8">Get Aheadly for iPhone</a> <a class="how" href="/aheadly/">See how it works</a></div></aside>
 <div class="tldr"><strong>In short</strong>The last estimated tax payment for 2026 is due <strong>January 15, 2027</strong>. You can skip it if you <strong>file your 2026 return by February 1, 2027 and pay everything you owe</strong> with it.</div>
-<p><button class="btn" type="button" id="ics">Add Jan 15 to my calendar (.ics)</button></p>
 <h2>Who pays it</h2>
 <p>Freelancers, 1099 contractors, and anyone else who expects to owe <strong>$1,000 or more</strong> for 2026 after withholding and credits. See <a href="/tools/do-i-need-to-pay-estimated-taxes">do I need to pay estimated taxes?</a></p>
 <h2>How much</h2>
-<p>Usually a quarter of your expected 2026 tax, adjusted for what you already paid in April, June and September. If your income in the fall was higher than planned, this is your chance to catch up. Work it out with the <a href="/tools/quarterly-estimated-tax-calculator">quarterly estimated tax calculator</a>.</p>
+<p>Usually a quarter of your expected 2026 tax, adjusted for what you already paid in April, June and September. If your income in the fall was higher than planned, this is your chance to catch up. The calculator above uses the safe harbor: the smaller of 90% of your 2026 tax or 100% of your 2025 tax (110% above $150,000 AGI). If you also missed April, June or September, a small penalty for those dates can still apply. For 2027, use the <a href="/tools/quarterly-estimated-tax-calculator">quarterly estimated tax calculator</a>.</p>
 <h2>How to pay</h2>
 <ul>
-<li>Online at the IRS payments page (Direct Pay, your IRS online account, or EFTPS). Choose <strong>estimated tax, 1040-ES, tax year 2026</strong>. See <a href="/tools/how-to-pay-quarterly-taxes-online">how to pay online</a>.</li>
-<li>By mail with a Form 1040-ES voucher: a payment postmarked by January 15 counts as on time.</li>
+<li>Online at the IRS payments page, with Direct Pay or your IRS Online Account. Individuals can no longer pay through EFTPS. Choose <strong>estimated tax, 1040-ES, tax year 2026</strong>. See <a href="/tools/how-to-pay-quarterly-taxes-online">how to pay online</a>.</li>
+<li>By mail with a Form 1040-ES voucher, postmarked by January 15. The postmark can be later than the day you drop it off, so ask for a free hand postmark at the post office counter.</li>
 </ul>
 <h2>The February 1 exception</h2>
 <p>You don't have to make the January payment if you file your 2026 Form 1040 by <strong>February 1, 2027</strong> and pay the full balance with it. Most people don't have their forms that early, so the January payment is usually easier.</p>
 <h2>Missed it?</h2>
 <p>Pay as soon as you can. The penalty is figured per quarter and grows with time. See the <a href="/tools/underpayment-penalty-estimated-taxes">underpayment penalty</a> guide.</p>
-<aside class="promo appcard"><img src="/images/apps/aheadly-192.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Aheadly</strong> · See what to set aside from each 1099 payment and what to send the IRS before every due date.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-january-15-estimated-tax-payment&amp;mt=8">Get Aheadly for iPhone</a> <a class="how" href="/aheadly/">See how it works</a></div></aside>
 <h2>Questions</h2>
 <details><summary>When is the 4th quarter 2026 estimated tax payment due?</summary><p>January 15, 2027.</p></details>
 <details><summary>Can I skip the January 15 estimated tax payment?</summary><p>Yes, if you file your 2026 return by February 1, 2027 and pay the entire balance due with it.</p></details>
-<details><summary>Does a mailed payment count if it arrives after January 15?</summary><p>Yes, if it is postmarked by January 15, 2027. The postmark date counts as the payment date.</p></details>
-<h2>Sources</h2><ul><li><a href="https://www.irs.gov/forms-pubs/about-form-1040-es" rel="noopener">IRS: About Form 1040-ES (2026)</a></li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" rel="noopener">IRS: Estimated taxes</a></li><li><a href="https://www.irs.gov/payments" rel="noopener">IRS: Payments</a></li></ul><p class="fine">Checked against these official pages on November 26, 2026.</p><p class="note">General information, not tax advice. Your situation may differ; check with a tax professional.</p><script>
+<details><summary>Does a mailed payment count if it arrives after January 15?</summary><p>Yes, if it is postmarked by January 15, 2027. The postmark date counts as the payment date, and it can be later than the day you mailed it. Ask for a hand postmark at the counter.</p></details>
+<h2>Sources</h2><ul><li><a href="https://www.irs.gov/forms-pubs/about-form-1040-es" rel="noopener">IRS: About Form 1040-ES (2026)</a></li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" rel="noopener">IRS: Estimated taxes</a></li><li><a href="https://www.irs.gov/payments" rel="noopener">IRS: Payments</a></li><li><a href="https://www.irs.gov/payments/eftps-the-electronic-federal-tax-payment-system" rel="noopener">IRS: EFTPS changes for individuals</a></li><li><a href="https://about.usps.com/newsroom/statements/010226-postmarking-myths-and-facts.htm" rel="noopener">USPS: Postmark facts</a></li></ul><p class="fine">Checked against these official pages on December 27, 2026.</p><p class="note">General information, not tax advice. Your situation may differ; check with a tax professional.</p><script>
 document.getElementById('ics').addEventListener('click', function () {
   var now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
   var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//parthdarji.com//Estimated tax//EN',
@@ -134,7 +167,33 @@ document.getElementById('ics').addEventListener('click', function () {
 });
 </script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/freelancer-tax-deductions"><h3>Freelancer tax deductions</h3><p>A checklist of common self-employed deductions and the records to keep.</p></a><a class="card" href="/tools/no-tax-on-tips-calculator"><h3>No tax on tips calculator</h3><p>Estimate your 2025-2028 tips deduction and tax saved.</p></a><a class="card" href="/tools/senior-deduction-calculator"><h3>$6,000 senior deduction calculator</h3><p>The new extra deduction for people 65 and older.</p></a><a class="card" href="/tools/car-loan-interest-deduction-calculator"><h3>Car loan interest deduction calculator</h3><p>Deduct up to $10,000 of interest on a new US-assembled car.</p></a></div>
+<div class="cards"><a class="card" href="/tools/freelancer-tax-deductions"><h3>Freelancer tax deductions</h3><p>A checklist of common self-employed deductions and the records to keep.</p></a><a class="card" href="/tools/no-tax-on-tips-calculator"><h3>No tax on tips calculator</h3><p>Estimate your 2025-2028 tips deduction and tax saved.</p></a><a class="card" href="/tools/senior-deduction-calculator"><h3>$6,000 senior deduction calculator</h3><p>The new extra deduction for people 65 and older.</p></a><a class="card" href="/tools/car-loan-interest-deduction-calculator"><h3>Car loan interest deduction calculator</h3><p>Deduct up to $10,000 of interest on a new US-assembled car.</p></a></div><script>
+(function () {
+  if (/[?&]embed=1/.test(location.search)) return;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
+  var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
+  bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
+  function draw() {
+    queued = false; cur = null;
+    var h = vv ? vv.height : innerHeight, off = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    tools.forEach(function (t) {
+      var n = t.querySelector('.big-number'); if (cur || !n || !n.textContent.trim()) return;
+      var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
+      if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
+    });
+    bar.hidden = !cur || !used; if (bar.hidden) return;
+    var p = cur.previousElementSibling;
+    lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
+    bar.style.marginBottom = off + 'px';
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, function (v) { if (v.target.closest && v.target.closest(e === 'click' ? '.tool button' : '.tool')) used = true; ask(); }); });
+  if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
+  ask();
+})();
+</script>
 </article>
 </main>
 <footer class="foot">
