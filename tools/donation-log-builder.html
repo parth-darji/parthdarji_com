@@ -106,7 +106,7 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Donation log builder</h1>
-<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 25, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 29, 2026</p>
 
 <style>#dc td{overflow-wrap:normal}@media print { #dc > *:not(#dcdoc) { display: none !important; } }</style>
 <div class="tool" id="dc">
@@ -149,27 +149,8 @@
 </ul>
 <h2>New for 2026: gifts if you don't itemize</h2>
 <p>If you take the standard deduction, you may be able to deduct up to <strong>$1,000</strong> (<strong>$2,000</strong> if married filing jointly) of <strong>cash</strong> gifts to eligible charities. Goods, donor-advised funds and supporting organizations don't count for this. If you do itemize, only the part of your gifts above 0.5% of your adjusted gross income counts. Read the IRS notice below for the details.</p>
-<form class="tool" id="wl" style="margin-top:22px" novalidate>
-  <p style="margin:0 0 6px"><strong>Want this on your iPhone, with photos of receipts?</strong> I'm considering a small iPhone app for donation records: snap the receipt, log the items, keep it all private, export a PDF for your tax preparer. Leave your email and I'll send <strong>one email if I build it</strong>. No spam, no sharing.</p>
-  <div class="row"><div class="field"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" required placeholder="you@example.com"></div></div>
-  <input type="text" name="website" id="wl-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-  <button class="btn" type="submit">Tell me if it's built</button>
-  <p class="fine" id="wl-msg" aria-live="polite" style="margin-top:10px">Used only for that one email. To be removed, write to support@parthdarji.com. <a href="/tools/privacy">Privacy</a></p>
-</form>
-<script>
-(function () {
-  var f = document.getElementById('wl'), m = document.getElementById('wl-msg'), e = document.getElementById('wl-email');
-  f.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    if (!e.checkValidity() || !e.value) { m.textContent = 'Please enter a valid email address.'; e.focus(); return; }
-    var b = f.querySelector('button'); b.disabled = true; m.textContent = 'Saving\u2026';
-    fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: e.value, list: 'donation-app', website: document.getElementById('wl-web').value }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function (j) { if (j.ok) { f.innerHTML = '<p style="margin:0"><strong>Thanks, you\u2019re on the list.</strong> I\u2019ll email you once if the app goes ahead.</p>'; } else { m.textContent = j.error || 'Something went wrong. Please try again.'; b.disabled = false; } })
-      .catch(function () { m.textContent = 'Couldn\u2019t connect. Please try again.'; b.disabled = false; });
-  });
-})();
-</script>
+<h2>Prefer a file you keep?</h2>
+<p>This page forgets your list when you close it. If you give through the year, use the <a href="/downloads/donation-tracker.xlsx" download>free donation spreadsheet (Excel, Numbers or Google Sheets)</a>, or read what to use <a href="/tools/itsdeductible-replacement">now that ItsDeductible is gone</a>.</p>
 
 <h2>Questions</h2>
 <details><summary>What records do I need for donations to charity?</summary><p>For cash gifts, a bank or card record or a written record from the charity. For $250 or more, a written acknowledgment from the charity. For goods, a receipt or your own written record, and Form 8283 if your goods total more than $500 in the year.</p></details>
