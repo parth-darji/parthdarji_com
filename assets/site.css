@@ -118,7 +118,7 @@ h3 { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 65
 .app-name img { width: 44px; height: 44px; border-radius: 11px; }
 .hero-shot { align-self: end; height: clamp(420px, 42vw, 560px); padding-top: 48px; overflow: hidden; }
 .hero-shot .phone { width: min(100%, 310px); margin: 0 auto; box-shadow: none; }
-.app-dark .hero-shot .phone { border-color: #2b3340; }
+.app-dark .hero-shot .phone { border-color: #0c1512; }
 @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 0; } .hero-copy { padding: 36px 0 0; } .hero-shot { height: 400px; padding-top: 36px; } .hero-shot .phone { width: min(78%, 280px); } }
 .eyebrow { display: inline-block; font-size: 12.5px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-ink); background: var(--brand-soft); padding: 6px 12px; border-radius: 999px; line-height: 1.4; }
 .lede { font-size: clamp(18px, 2vw, 20px); color: var(--muted); margin: 0 0 28px; max-width: 34em; line-height: 1.55; }
@@ -319,13 +319,14 @@ input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 8px; }
 
 /* App colours: --a band, --c text on it, --k button, --kt button text. Same values as the homepage. */
-.shoebox { --a: #0b1f17; --c: #eafff4; --k: #35d765; --kt: #04210f; --btn: #35d765; --btn-ink: #04210f; --brand: #0f7a3c; --brand-ink: #0b6531; --brand-soft: rgba(15, 122, 60, 0.09); }
+.shoebox { --a: #1f4a3a; --c: #fdf5e2; --k: #edc97f; --kt: #1c2d22; --btn: #edc97f; --btn-ink: #1c2d22; --brand: #1f5c46; --brand-ink: #1a4f3c; --brand-soft: rgba(31, 92, 70, 0.1); }
 .ahead { --a: #f0e2c8; --c: #1b2140; --k: #1b2140; --kt: #fff6e6; --brand: #1b2140; --brand-ink: #2b3466; --brand-soft: rgba(27, 33, 64, 0.08); --on-brand: #fff6e6; }
 .give { --a: #a93a22; --c: #ffffff; --k: #ffffff; --kt: #86290f; --brand: #a93a22; --brand-ink: #9a3219; --brand-soft: #fbe4dc; }
 .fuel { --a: #bfe0e2; --c: #1c2740; --k: #c5301f; --kt: #ffffff; --btn: #c5301f; --btn-ink: #ffffff; --brand: #b02a1b; --brand-ink: #9c2416; --brand-soft: #fbe3dc; }
 .fuel .app-name img { box-shadow: 0 0 0 2.5px #fff; }
+.shoebox .app-name img { box-shadow: 0 0 0 2px #fdf5e2; }
 @media (prefers-color-scheme: dark) {
-  .shoebox { --brand: #35d765; --brand-ink: #5fe387; --brand-soft: rgba(53, 215, 101, 0.11); --on-brand: #04210f; }
+  .shoebox { --brand: #edc97f; --brand-ink: #f0d499; --brand-soft: rgba(237, 201, 127, 0.12); --on-brand: #1c2d22; }
   .ahead { --brand: #f0e2c8; --brand-ink: #f0d9ae; --brand-soft: rgba(240, 226, 200, 0.12); --on-brand: #1b2140; }
   .give { --brand: #ff9a7d; --brand-ink: #ffab92; --brand-soft: #3d2018; --on-brand: #2b0e05; }
   .fuel { --brand: #ff9484; --brand-ink: #ffab9e; --brand-soft: #3a1d18; --on-brand: #2a0b06; }

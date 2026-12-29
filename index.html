@@ -62,7 +62,7 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:600;font-size:1
 .b{background:var(--k);color:var(--kt);font-weight:700;text-decoration:none;padding:15px 26px;border-radius:999px;transition:transform .15s}.b:hover{transform:scale(1.03)}
 .t{font-weight:700;text-underline-offset:5px;padding:10px 0}
 .ph{align-self:end;height:clamp(460px,52vw,680px);padding-top:clamp(32px,4vw,64px);overflow:hidden}.ph img{width:min(100%,370px);margin:0 auto}
-.shoebox{--a:#0b1f17;--c:#eafff4;--k:#35d765;--kt:#04210f}
+.shoebox{--a:#1f4a3a;--c:#fdf5e2;--k:#edc97f;--kt:#1c2d22}.shoebox .name img{box-shadow:0 0 0 2px #fdf5e2}
 .ahead{--a:#f0e2c8;--c:#1b2140;--k:#1b2140;--kt:#fff6e6}
 .give{--a:#a93a22;--c:#fff;--k:#fff;--kt:#86290f}
 .fuel{--a:#bfe0e2;--c:#1c2740;--k:#c5301f;--kt:#fff}.fuel .name img{box-shadow:0 0 0 2.5px #fff}
@@ -78,7 +78,7 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:600;font-size:1
 .why{border-top:1px solid var(--line);padding:clamp(64px,8vw,120px) 0}.why .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px)}
 .why p{color:var(--mut)}.why p+p{margin-top:16px}.why a{color:var(--link)}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mut);font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:10px 26px}footer a{text-underline-offset:4px;padding:6px 0}footer p{flex-basis:100%}
-@media (prefers-color-scheme:dark){.fan img,.app.shoebox .ph img{border-color:#2b3340}}
+@media (prefers-color-scheme:dark){.fan img{border-color:#2b3340}}
 @media (max-width:800px){
 .in{grid-template-columns:1fr;gap:0}.app:nth-of-type(even) .copy{order:0}.copy{padding-bottom:8px}.ph{height:430px}.ph img{width:min(78%,300px)}
 .next .g,.free .g,.why .g{grid-template-columns:1fr}.free .g{gap:30px}
@@ -97,43 +97,43 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mut);fon
 <div class="hero w" id="apps">
   <h1>Small apps for the things you keep putting off.</h1>
   <p>The receipts, the quarterly taxes, the oil change. Each app does one of those jobs, does it on your iPhone, and never asks you to make an account.</p>
-  <div class="fan"><a href="#shoeboxhsa"><span>ShoeboxHSA</span><img src="/images/home/shoeboxhsa-2.webp" width="560" height="1217" alt="" fetchpriority=high></a><a href="#aheadly"><span>Aheadly</span><img src="/images/home/aheadly.webp" width="560" height="1218" alt=""></a><a href="#giveledger"><span>GiveLedger</span><img src="/images/home/giveledger.webp" width="560" height="1218" alt=""></a><a href="#fuellog"><span>Fuel Log</span><img src="/images/home/fuellog-tin.webp" width="560" height="1217" alt="" fetchpriority="low" loading="lazy"></a></div>
+  <div class="fan"><a href="#shoeboxhsa"><span>ShoeboxHSA</span><img src="/images/home/shoeboxhsa-3.webp" width="560" height="1217" alt="" fetchpriority=high></a><a href="#aheadly"><span>Aheadly</span><img src="/images/home/aheadly-2.webp" width="560" height="1217" alt=""></a><a href="#giveledger"><span>GiveLedger</span><img src="/images/home/giveledger-2.webp" width="560" height="1217" alt=""></a><a href="#fuellog"><span>Fuel Log</span><img src="/images/home/fuellog-tin.webp" width="560" height="1217" alt="" fetchpriority="low" loading="lazy"></a></div>
 </div>
 
 <section class="app shoebox" id="shoeboxhsa" aria-labelledby="shoeboxhsa-h">
   <div class="in">
     <div class="copy">
-      <p class="name"><img src="/images/home/shoeboxhsa-icon-2.webp" width="44" height="44" alt="" loading="lazy">ShoeboxHSA</p>
+      <p class="name"><img src="/images/home/shoeboxhsa-icon-3.webp" width="44" height="44" alt="" loading="lazy">ShoeboxHSA</p>
       <h2 id="shoeboxhsa-h">Old medical bills can still pay you back.</h2>
       <p class="d">Have an HSA? Save the receipt when you pay a bill yourself, then reimburse yourself later, even years later. The app keeps the running total and the proof.</p>
       <ul><li>Scan or import any receipt</li><li>See exactly what is left to claim</li><li>Share one PDF if you are ever asked</li></ul>
       <p class="act"><a class="b" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=home-shoeboxhsa&amp;mt=8">Get ShoeboxHSA free</a><a class="t" href="/shoeboxhsa/">See how it works</a></p>
     </div>
-    <div class="ph"><img src="/images/shoeboxhsa/receipts-2.webp" width="600" height="1303" alt="ShoeboxHSA receipt list with the total and a proof label on each receipt" loading="lazy"></div>
+    <div class="ph"><img src="/images/shoeboxhsa/box-list.webp" width="600" height="1304" alt="ShoeboxHSA receipt list with the total and a Has proof stamp on each receipt" loading="lazy"></div>
   </div>
 </section>
 <section class="app ahead" id="aheadly" aria-labelledby="aheadly-h">
   <div class="in">
     <div class="copy">
-      <p class="name"><img src="/images/home/aheadly-icon.webp" width="44" height="44" alt="" loading="lazy">Aheadly</p>
+      <p class="name"><img src="/images/home/aheadly-icon-2.webp" width="44" height="44" alt="" loading="lazy">Aheadly</p>
       <h2 id="aheadly-h">Know what to set aside before the IRS asks.</h2>
       <p class="d">For freelancers and 1099 workers. Add a payment and see how much of it belongs to taxes, how much to send this quarter, and how many days are left.</p>
       <ul><li>Countdown to the next due date</li><li>The safe harbor amount, worked out</li><li>A log of every payment you made</li></ul>
       <p class="act"><a class="b" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=home-aheadly&amp;mt=8">Get Aheadly free</a><a class="t" href="/aheadly/">See how it works</a></p>
     </div>
-    <div class="ph"><img src="/images/aheadly/2_add.webp" width="600" height="1304" alt="Aheadly showing how much of a new $2,400 payment to set aside for taxes" loading="lazy"></div>
+    <div class="ph"><img src="/images/aheadly/jars-add.webp" width="600" height="1304" alt="Aheadly showing how much of a new $2,400 payment to set aside for taxes" loading="lazy"></div>
   </div>
 </section>
 <section class="app give" id="giveledger" aria-labelledby="giveledger-h">
   <div class="in">
     <div class="copy">
-      <p class="name"><img src="/images/home/giveledger-icon.webp" width="44" height="44" alt="" loading="lazy">GiveLedger</p>
+      <p class="name"><img src="/images/home/giveledger-icon-2.webp" width="44" height="44" alt="" loading="lazy">GiveLedger</p>
       <h2 id="giveledger-h">Give now. Skip the January receipt hunt.</h2>
       <p class="d">Log cash and donated goods as you give. GiveLedger tells you which records the IRS asks for while you can still get them.</p>
       <ul><li>Flags gifts with a missing record</li><li>Keeps the receipt with each gift</li><li>One report for your tax preparer (Pro)</li></ul>
       <p class="act"><a class="b" href="https://apps.apple.com/app/apple-store/id6839231839?pt=128719990&amp;ct=home-giveledger&amp;mt=8">Get GiveLedger free</a><a class="t" href="/giveledger/">See how it works</a></p>
     </div>
-    <div class="ph"><img src="/images/giveledger/receipt.webp" width="600" height="1304" alt="GiveLedger gift with its receipt attached and the records it needs" loading="lazy"></div>
+    <div class="ph"><img src="/images/giveledger/quilt-receipt.webp" width="600" height="1304" alt="GiveLedger gift with its receipt attached and the records it needs" loading="lazy"></div>
   </div>
 </section>
 <section class="app fuel" id="fuellog" aria-labelledby="fuellog-h">
