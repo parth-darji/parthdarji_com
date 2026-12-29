@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Medicare IRMAA Calculator 2026: Part B and D Premiums</title>
-<meta name="description" content="Free 2026 Medicare IRMAA calculator using the official CMS brackets: enter your 2024 income and filing status to see your monthly Part B premium, Part D…">
+<title>Medicare IRMAA Calculator 2027 and 2026: Part B and D</title>
+<meta name="description" content="Free Medicare IRMAA calculator for 2027 and 2026 with the official CMS brackets. Enter your income and filing status to see your Part B premium and Part D…">
 <link rel="canonical" href="https://parthdarji.com/tools/medicare-irmaa-calculator">
 <meta name="apple-itunes-app" content="app-id=6813872704">
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Medicare IRMAA calculator 2026">
-<meta property="og:description" content="Free 2026 Medicare IRMAA calculator using the official CMS brackets: enter your 2024 income and filing status to see your monthly Part B premium, Part D…">
+<meta property="og:title" content="Medicare IRMAA calculator 2027 and 2026">
+<meta property="og:description" content="Free Medicare IRMAA calculator for 2027 and 2026 with the official CMS brackets. Enter your income and filing status to see your Part B premium and Part D…">
 <meta property="og:url" content="https://parthdarji.com/tools/medicare-irmaa-calculator">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-medicare-irmaa-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -37,8 +37,8 @@
  "@graph": [
   {
    "@type": "WebApplication",
-   "name": "Medicare IRMAA calculator 2026",
-   "description": "Free 2026 Medicare IRMAA calculator using the official CMS brackets: enter your 2024 income and filing status to see your monthly Part B premium, Part D\u2026",
+   "name": "Medicare IRMAA calculator 2027 and 2026",
+   "description": "Free Medicare IRMAA calculator for 2027 and 2026 with the official CMS brackets. Enter your income and filing status to see your Part B premium and Part D\u2026",
    "url": "https://parthdarji.com/tools/medicare-irmaa-calculator",
    "inLanguage": "en-US",
    "author": {
@@ -59,18 +59,26 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "What are the 2026 IRMAA brackets?",
+     "name": "What are the 2027 IRMAA brackets?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "For individuals, IRMAA starts above $109,000 of 2024 modified AGI ($218,000 joint), with Part B totals of $284.10, $405.80, $527.50, $649.20 and $689.90 per month across the brackets, per CMS."
+      "text": "For individuals, IRMAA starts above $112,000 of 2025 modified AGI ($224,000 on a joint return). Part B then costs $293.10, $418.80, $544.40, $670.00 or $711.80 a month, depending on income, per CMS."
      }
     },
     {
      "@type": "Question",
-     "name": "What income is used for 2026 IRMAA?",
+     "name": "What income is used for 2027 IRMAA?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Generally your 2024 tax return: adjusted gross income plus tax-exempt interest."
+      "text": "Generally your 2025 tax return: adjusted gross income plus tax-exempt interest. For 2026 premiums it was your 2024 return."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much is Medicare Part B in 2027?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The standard premium is $209.40 a month, up from $202.90 in 2026. The yearly deductible is $292."
      }
     },
     {
@@ -95,7 +103,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Medicare IRMAA calculator 2026",
+     "name": "Medicare IRMAA calculator 2027 and 2026",
      "item": "https://parthdarji.com/tools/medicare-irmaa-calculator"
     }
    ]
@@ -113,13 +121,16 @@
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
-<h1>Medicare IRMAA calculator 2026</h1>
-<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 23, 2026</p>
+<h1>Medicare IRMAA calculator 2027 and 2026</h1>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 29, 2026</p>
 
 <div class="tool" id="ir">
   <div class="row">
-    <div class="field"><label for="magi">2024 modified AGI ($)</label><input id="magi" type="number" min="0" step="1000" value="150000" inputmode="decimal"></div>
-    <div class="field"><label for="fs">2024 filing status</label><select id="fs"><option value="i">Single, head of household, or married filing separately and lived apart all year</option><option value="j">Married filing jointly</option><option value="m">Married filing separately and lived with spouse</option></select></div>
+    <div class="field"><label for="yr">Premium year</label><select id="yr"><option value="2027">2027</option><option value="2026">2026</option></select></div>
+    <div class="field"><label for="magi"><span class="iy">2025</span> modified AGI ($)</label><input id="magi" type="number" min="0" step="1000" value="150000" inputmode="decimal"></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="fs"><span class="iy">2025</span> filing status</label><select id="fs"><option value="i">Single, head of household, or married filing separately and lived apart all year</option><option value="j">Married filing jointly</option><option value="m">Married filing separately and lived with spouse</option></select></div>
     <div class="field"><label for="ppl">People on Medicare (joint filers)</label><select id="ppl"><option value="1">1</option><option value="2">2</option></select></div>
   </div>
   <p class="fine" style="margin:6px 0 2px">Part B premium per person per month</p>
@@ -127,10 +138,23 @@
   <p class="fine" id="sub"></p>
 </div>
 <aside class="promo appcard"><img src="/images/apps/shoeboxhsa-192-3.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>ShoeboxHSA</strong> · Your HSA can pay Medicare premiums. ShoeboxHSA keeps the statements you need.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-medicare-irmaa-calculator&amp;mt=8">Get ShoeboxHSA for iPhone</a> <a class="how" href="/shoeboxhsa/">See how it works</a></div></aside>
-<div class="tldr"><strong>In short</strong>Higher-income Medicare enrollees pay an extra amount (IRMAA) on top of the standard Part B premium of $202.90 and their Part D plan premium. For 2026, Social Security uses your income from your 2024 tax return.</div>
-<p class="note">2026 brackets from the CMS fact sheet "2026 Medicare Parts A & B Premiums and Deductibles". Modified AGI here = adjusted gross income plus tax-exempt interest. Part D IRMAA is added to your Part D plan's own premium. If your income dropped because of a life-changing event (retirement, marriage, divorce, death of a spouse), you can ask Social Security to use newer income with form SSA-44.</p>
-<h2>2026 Part B and Part D IRMAA brackets</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<div class="tldr"><strong>In short</strong>People with higher incomes pay an extra amount (IRMAA) on top of the standard Medicare Part B premium and their Part D plan premium. In 2027 it starts above <strong>$112,000</strong> of income ($224,000 for a joint return), and the standard Part B premium is <strong>$209.40</strong> a month. Your 2027 premium is based on your 2025 tax return.</div>
+<p class="note">Modified AGI here means adjusted gross income plus tax-exempt interest. The Part D amount is added to your Part D plan's own premium. If your income dropped because of a life-changing event (retirement, marriage, divorce, death of a spouse), you can ask Social Security to use newer income with form SSA-44.</p>
+<h2>2027 IRMAA brackets</h2>
+<p>Based on your 2025 tax return.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="2027 brackets, scrolls sideways"><table>
+<tr><th>Individual MAGI</th><th>Joint MAGI</th><th>Part B total</th><th>Part D add-on</th></tr>
+<tr><td>$112,000 or less</td><td>$224,000 or less</td><td>$209.40</td><td>$0.00</td></tr>
+<tr><td>$112,001 – $141,000</td><td>$224,001 – $282,000</td><td>$293.10</td><td>$15.40</td></tr>
+<tr><td>$141,001 – $177,000</td><td>$282,001 – $354,000</td><td>$418.80</td><td>$39.70</td></tr>
+<tr><td>$177,001 – $212,000</td><td>$354,001 – $424,000</td><td>$544.40</td><td>$64.00</td></tr>
+<tr><td>$212,001 – $499,999</td><td>$424,001 – $749,999</td><td>$670.00</td><td>$88.30</td></tr>
+<tr><td>$500,000 or more</td><td>$750,000 or more</td><td>$711.80</td><td>$96.40</td></tr>
+</table></div>
+<p>Married filing separately and living with your spouse: $209.40 up to $112,000, $670.00 (Part D +$88.30) above $112,000 and below $388,000, and $711.80 (Part D +$96.40) at $388,000 or more. The 2027 Part B deductible is $292.</p>
+<h2>2026 IRMAA brackets</h2>
+<p>Based on your 2024 tax return.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="2026 brackets, scrolls sideways"><table>
 <tr><th>Individual MAGI</th><th>Joint MAGI</th><th>Part B total</th><th>Part D add-on</th></tr>
 <tr><td>$109,000 or less</td><td>$218,000 or less</td><td>$202.90</td><td>$0.00</td></tr>
 <tr><td>$109,001 – $137,000</td><td>$218,001 – $274,000</td><td>$284.10</td><td>$14.50</td></tr>
@@ -141,34 +165,45 @@
 </table></div>
 <p>Married filing separately and living with your spouse: $202.90 up to $109,000, $649.20 (Part D +$83.30) above $109,000 and below $391,000, and $689.90 (Part D +$91.00) at $391,000 or more. The 2026 Part B deductible is $283.</p>
 <p>Your HSA can pay Medicare premiums once you're 65: see <a href="/hsa/hsa-insurance-premiums">HSA and insurance premiums</a> and <a href="/hsa/hsa-after-65">your HSA after 65</a>.</p>
+<h2>Questions</h2>
+<details><summary>What are the 2027 IRMAA brackets?</summary><p>For individuals, IRMAA starts above $112,000 of 2025 modified AGI ($224,000 on a joint return). Part B then costs $293.10, $418.80, $544.40, $670.00 or $711.80 a month, depending on income, per CMS.</p></details>
+<details><summary>What income is used for 2027 IRMAA?</summary><p>Generally your 2025 tax return: adjusted gross income plus tax-exempt interest. For 2026 premiums it was your 2024 return.</p></details>
+<details><summary>How much is Medicare Part B in 2027?</summary><p>The standard premium is $209.40 a month, up from $202.90 in 2026. The yearly deductible is $292.</p></details>
+<details><summary>Can I appeal IRMAA?</summary><p>Yes, if your income went down because of a life-changing event such as retirement or the death of a spouse. Ask Social Security to use newer income with form SSA-44.</p></details>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles">CMS: 2027 Medicare Parts A &amp; B Premiums and Deductibles</a></li>
+<li><a href="https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles">CMS: 2026 Medicare Parts A &amp; B Premiums and Deductibles</a></li>
+</ul>
+<p class="fine">Checked December 29, 2026.</p>
 <p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  var B = [202.90, 284.10, 405.80, 527.50, 649.20, 689.90], D = [0, 14.50, 37.50, 60.40, 83.30, 91.00];
-  var IND = [109000, 137000, 171000, 205000, 500000], JNT = [218000, 274000, 342000, 410000, 750000];
+  var Y = {
+    2027: { B: [209.40, 293.10, 418.80, 544.40, 670.00, 711.80], D: [0, 15.40, 39.70, 64.00, 88.30, 96.40], i: [112000, 141000, 177000, 212000, 500000], j: [224000, 282000, 354000, 424000, 750000], m: 388000 },
+    2026: { B: [202.90, 284.10, 405.80, 527.50, 649.20, 689.90], D: [0, 14.50, 37.50, 60.40, 83.30, 91.00], i: [109000, 137000, 171000, 205000, 500000], j: [218000, 274000, 342000, 410000, 750000], m: 391000 }
+  };
+  function $(id) { return document.getElementById(id); }
   function tier(m, cuts) { for (var i = 0; i < 4; i++) if (m <= cuts[i]) return i; return m < cuts[4] ? 4 : 5; }
   function run() {
-    var m = parseFloat(document.getElementById('magi').value); m = isFinite(m) && m > 0 ? m : 0;
-    var fs = document.getElementById('fs').value, ppl = fs === 'j' ? +document.getElementById('ppl').value : 1, t;
-    document.getElementById('ppl').disabled = fs !== 'j';
-    if (fs === 'm') t = m <= 109000 ? 0 : m < 391000 ? 4 : 5; else t = tier(m, fs === 'j' ? JNT : IND);
-    var b = B[t], d = D[t], extra = (b - B[0] + d) * 12 * ppl;
-    document.getElementById('out').textContent = usd.format(b);
-    document.getElementById('sub').textContent = (t ? 'IRMAA: +' + usd.format(b - B[0]) + ' Part B and +' + usd.format(d) + ' Part D per person per month · ' + usd.format(extra) + ' a year extra' + (ppl > 1 ? ' for both of you' : '') : 'No IRMAA: you pay the standard Part B premium') + ' · Part B for the year: ' + usd.format(b * 12 * ppl);
+    var y = $('yr').value, T = Y[y], m = parseFloat($('magi').value); m = isFinite(m) && m > 0 ? m : 0;
+    document.querySelectorAll('.iy').forEach(function (e) { e.textContent = y - 2; });
+    var fs = $('fs').value, ppl = fs === 'j' ? +$('ppl').value : 1, t;
+    $('ppl').disabled = fs !== 'j';
+    if (fs === 'm') t = m <= T.i[0] ? 0 : m < T.m ? 4 : 5; else t = tier(m, fs === 'j' ? T.j : T.i);
+    var b = T.B[t], d = T.D[t], extra = (b - T.B[0] + d) * 12 * ppl;
+    $('out').textContent = usd.format(b);
+    $('sub').textContent = (t ? 'IRMAA: +' + usd.format(b - T.B[0]) + ' Part B and +' + usd.format(d) + ' Part D per person per month · ' + usd.format(extra) + ' a year extra' + (ppl > 1 ? ' for both of you' : '') : 'No IRMAA: you pay the standard Part B premium') + ' · Part B for ' + y + ': ' + usd.format(b * 12 * ppl);
   }
-  ['magi', 'fs', 'ppl'].forEach(function (i) { document.getElementById(i).addEventListener('input', run); document.getElementById(i).addEventListener('change', run); }); run();
+  ['yr', 'magi', 'fs', 'ppl'].forEach(function (i) { $(i).addEventListener('input', run); $(i).addEventListener('change', run); }); run();
 })();
-</script>
-<h2>Questions</h2>
-<details><summary>What are the 2026 IRMAA brackets?</summary><p>For individuals, IRMAA starts above $109,000 of 2024 modified AGI ($218,000 joint), with Part B totals of $284.10, $405.80, $527.50, $649.20 and $689.90 per month across the brackets, per CMS.</p></details>
-<details><summary>What income is used for 2026 IRMAA?</summary><p>Generally your 2024 tax return: adjusted gross income plus tax-exempt interest.</p></details>
-<details><summary>Can I appeal IRMAA?</summary><p>Yes, if your income went down because of a life-changing event such as retirement or the death of a spouse. Ask Social Security to use newer income with form SSA-44.</p></details>
+</script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/dependent-care-fsa-calculator"><h3>Dependent care FSA calculator 2026</h3><p>Tax saved with the new $7,500 dependent care FSA.</p></a><a class="card" href="/tools/fsa-use-it-or-lose-it-calculator"><h3>FSA use it or lose it calculator</h3><p>How much FSA money you could lose, and what to buy before the deadline.</p></a><a class="card" href="/tools/cobra-cost-calculator"><h3>COBRA cost calculator</h3><p>How much COBRA costs per month and for 18 months, with 2026 averages.</p></a><a class="card" href="/tools/coinsurance-calculator"><h3>Coinsurance and out-of-pocket calculator</h3><p>What you'll pay on a medical bill after deductible and coinsurance.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
-<textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/medicare-irmaa-calculator?embed=1&quot; title=&quot;Medicare IRMAA calculator 2026&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/medicare-irmaa-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
+<textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/medicare-irmaa-calculator?embed=1&quot; title=&quot;Medicare IRMAA calculator 2027 and 2026&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/medicare-irmaa-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
 <button class="btn ghost" type="button" onclick="var t=this.previousElementSibling;t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy embed code</button>
 </details><script>
 (function () {
