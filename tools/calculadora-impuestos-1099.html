@@ -86,6 +86,14 @@
     },
     {
      "@type": "Question",
+     "name": "\u00bfPuedo recibir un reembolso si trabajo con 1099?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Solo si pagaste m\u00e1s de lo que debes, por retenciones de un trabajo W-2, pagos estimados o cr\u00e9ditos reembolsables. Con 1099 casi nunca te retienen impuestos, as\u00ed que mucha gente tiene que pagar al declarar."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "\u00bfQu\u00e9 pasa si no declaro una 1099?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -154,6 +162,7 @@
 <style>.breakdown td:last-child{text-align:right;white-space:nowrap}.breakdown tr.total td{font-weight:700}.breakdown tr.past td{color:var(--muted)}label.check{display:flex;gap:10px;align-items:center;font-weight:500;cursor:pointer;min-height:44px}label.check input{width:20px;height:20px;flex:none}</style>
 <div class="tool" id="nt">
   <div class="row">
+    <div class="field"><label for="yr">Año tributario</label><select id="yr"><option value="2026">2026 (se declara en 2027)</option><option value="2027">2027</option></select></div>
     <div class="field"><label for="gross">Ingreso 1099 del año ($)</label><input id="gross" type="number" min="0" step="1000" value="45000" inputmode="decimal"></div>
     <div class="field"><label for="exp">Gastos de negocio ($)</label><input id="exp" type="number" min="0" step="500" value="5000" inputmode="decimal"></div>
     <div class="field"><label for="fs">Estado civil para la declaración</label><select id="fs"><option value="s">Soltero</option><option value="j">Casado, declaración conjunta</option><option value="h">Cabeza de familia</option></select></div>
@@ -168,10 +177,17 @@
   <div class="big-number" id="pct" aria-live="polite">0%</div>
   <p class="fine" id="sum"></p>
   <table class="breakdown" aria-label="Desglose de impuestos"><tbody id="rows"></tbody></table>
+  <h2 id="reembolso" style="font-size:19px;margin:24px 0 4px">¿Reembolso o falta pagar?</h2>
+  <p class="fine">Pon el impuesto federal que ya pagaste este año. ¿También tienes un trabajo W-2? Pon ese sueldo en Más opciones.</p>
+  <div class="row">
+    <div class="field"><label for="wh">Impuesto federal retenido (casilla 2 de la W-2, casilla 4 de la 1099) ($)</label><input id="wh" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
+    <div class="field"><label for="est">Pagos estimados que ya hiciste ($)</label><input id="est" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
+  </div>
+  <table class="breakdown" aria-label="Reembolso o saldo por pagar" aria-live="polite"><tbody id="rf"></tbody></table>
 </div>
 <aside class="promo appcard"><img src="/images/apps/aheadly-192-2.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Aheadly</strong> · Te dice cuánto guardar de cada pago y cuánto mandar al IRS antes de cada fecha. Sin cuenta y sin conectar tu banco. Por ahora la app está en inglés; estamos preparando la versión en español.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-calculadora-impuestos-1099&amp;mt=8">Obtener Aheadly para iPhone</a> <a class="how" href="/aheadly/">Cómo funciona (en inglés)</a></div></aside>
 <div class="tldr"><strong>En resumen</strong>Cuando te pagan con 1099, nadie te descuenta impuestos. Debes el <strong>impuesto sobre el trabajo por cuenta propia</strong> (15.3% del 92.35% de tu ganancia, para el Seguro Social y Medicare) más el <strong>impuesto sobre los ingresos</strong>. Escribe tu ingreso y tus gastos para ver cuánto pagas de taxes, cuánto te queda y qué parte de cada pago guardar.</div>
-<p class="note">Es un cálculo aproximado para el año tributario 2026, con los tramos y la deducción estándar del IRS para 2026 y el tope del Seguro Social de $184,500. No incluye créditos, deducciones detalladas ni impuestos locales. La deducción QBI supone un negocio sin empleados: baja cuando el ingreso tributable pasa de $201,750 ($403,500 en declaración conjunta) y termina en $276,750 ($553,500). No es asesoría de impuestos.</p>
+<p class="note">Es un cálculo aproximado con los tramos y la deducción estándar del IRS del año que elijas y el tope del Seguro Social ($184,500 en 2026, $192,300 en 2027). No incluye créditos (como el crédito por hijos), deducciones detalladas, multas ni impuestos locales, así que tu reembolso real puede ser distinto. La deducción QBI supone un negocio sin empleados: en 2026 baja cuando el ingreso tributable pasa de $201,750 ($403,500 en declaración conjunta) y termina en $276,750 ($553,500). No es asesoría de impuestos.</p>
 <h2>¿Cuánto se paga de taxes con 1099? Ejemplos</h2>
 <p>Persona soltera, año 2026, sin otros ingresos y sin impuesto estatal. Incluye la deducción estándar y la deducción QBI. La ganancia es lo que queda después de tus gastos.</p>
 <style>.ex th,.ex td{padding-left:8px;padding-right:8px}</style><div style="overflow-x:auto"><table class="breakdown ex"><thead><tr><th>Ganancia</th><th>Impuestos</th><th>Guarda</th><th>Te queda</th></tr></thead><tbody><tr><td>$15,000</td><td>$2,119</td><td>14%</td><td>$12,881</td></tr><tr><td>$25,000</td><td>$4,103</td><td>16%</td><td>$20,897</td></tr><tr><td>$40,000</td><td>$7,427</td><td>19%</td><td>$32,573</td></tr><tr><td>$60,000</td><td>$12,037</td><td>20%</td><td>$47,963</td></tr><tr><td>$80,000</td><td>$16,647</td><td>21%</td><td>$63,353</td></tr><tr><td>$100,000</td><td>$22,365</td><td>22%</td><td>$77,635</td></tr></tbody></table></div>
@@ -185,9 +201,10 @@
 <h2>Cómo se calcula</h2>
 <ol>
 <li>Ingreso menos gastos de negocio es tu ganancia.</li>
-<li>El impuesto sobre el trabajo por cuenta propia es el 15.3% del 92.35% de esa ganancia. La parte del Seguro Social para en $184,500.</li>
-<li>El impuesto sobre los ingresos usa los tramos de 2026 después de restar la mitad del impuesto anterior, tus otras deducciones, la QBI y la deducción estándar ($16,100 soltero, $32,200 declaración conjunta, $24,150 cabeza de familia).</li>
+<li>El impuesto sobre el trabajo por cuenta propia es el 15.3% del 92.35% de esa ganancia. La parte del Seguro Social para en $184,500 en 2026 y en $192,300 en 2027.</li>
+<li>El impuesto sobre los ingresos usa los tramos de ese año después de restar la mitad del impuesto anterior, tus otras deducciones, la QBI y la deducción estándar (para 2026: $16,100 soltero, $32,200 declaración conjunta, $24,150 cabeza de familia).</li>
 <li>Lo que te queda es tu ganancia menos todos esos impuestos.</li>
+<li>El reembolso o el saldo es tu impuesto federal del año menos lo que ya te retuvieron o pagaste.</li>
 </ol>
 <h2>Cuándo se paga: cada trimestre</h2>
 <p>Si vas a deber $1,000 o más al declarar, el IRS espera pagos de impuesto estimado durante el año. El último pago de 2026 vence el <strong>15 de enero de 2027</strong>. Los de 2027 vencen el 15 de abril, el 15 de junio y el 15 de septiembre de 2027, y el 18 de enero de 2028. Puedes pagar gratis en <a href="https://www.irs.gov/es/payments" rel="noopener">irs.gov/es/payments</a>.</p>
@@ -197,42 +214,44 @@
 <details><summary>¿Cuánto debo guardar de cada pago 1099?</summary><p>Mucha gente empieza guardando entre el 25% y el 30%, pero depende de tu ganancia, tu estado civil, tus gastos y tu estado. Pon tus números en la calculadora para ver tu porcentaje.</p></details>
 <details><summary>¿Qué es la forma 1099?</summary><p>Es el formulario que un cliente o una app manda al IRS, con copia para ti, para informar cuánto te pagó sin ser tu empleador. La más común para trabajo por cuenta propia es la 1099-NEC. No te descuentan impuestos de ese dinero, así que tú los pagas.</p></details>
 <details><summary>¿Cuándo llega la 1099 de DoorDash, Spark Driver u otros clientes?</summary><p>Quien te pagó $2,000 o más en 2026 por tu trabajo debe entregarte la 1099-NEC a más tardar el 1 de febrero de 2027. Muchas empresas la ponen antes en tu cuenta en línea. Si te pagaron menos, tal vez no recibas ninguna.</p></details>
+<details><summary>¿Puedo recibir un reembolso si trabajo con 1099?</summary><p>Solo si pagaste más de lo que debes, por retenciones de un trabajo W-2, pagos estimados o créditos reembolsables. Con 1099 casi nunca te retienen impuestos, así que mucha gente tiene que pagar al declarar.</p></details>
 <details><summary>¿Qué pasa si no declaro una 1099?</summary><p>El IRS también recibe una copia, y puede mandarte un aviso con el impuesto que falta, intereses y posibles multas. Tienes que declarar el ingreso aunque no te llegue el formulario.</p></details>
 <details><summary>¿Puedo declarar mi 1099 con ITIN?</summary><p>Sí. El ITIN existe para cumplir con los impuestos federales si no puedes tener un número de Seguro Social, y el IRS lo da sin importar tu estatus migratorio. No autoriza a trabajar, no cambia tu estatus y no da derecho a beneficios del Seguro Social ni al crédito por ingreso del trabajo (EITC).</p></details>
 <details><summary>¿Cuál es la diferencia entre 1099 y W-2?</summary><p>Con W-2 eres empleado: tu empleador te retiene impuestos y paga la mitad del Seguro Social y Medicare. Con 1099 trabajas por tu cuenta: nadie te retiene y pagas las dos partes, pero puedes restar tus gastos de negocio.</p></details>
 <details><summary>¿Tengo que pagar si gané menos de $400?</summary><p>Si tu ganancia neta por cuenta propia fue menor de $400, no debes el impuesto sobre el trabajo por cuenta propia. Ese ingreso todavía puede contar para el impuesto sobre los ingresos.</p></details>
-<h2>Fuentes</h2><ul><li><a href="https://www.irs.gov/es/taxtopics/tc554" rel="noopener">IRS, Tema 554: Impuesto sobre el trabajo por cuenta propia</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS, Rev. Proc. 2025-32: tramos, deducción estándar y límites de la QBI para 2026 (en inglés)</a></li><li><a href="https://www.irs.gov/es/newsroom/qualified-business-income-deduction" rel="noopener">IRS: Deducción de ingresos de negocios calificados</a></li><li><a href="https://www.irs.gov/es/businesses/small-businesses-self-employed/estimated-taxes" rel="noopener">IRS: Impuestos estimados</a></li><li><a href="https://www.irs.gov/es/forms-pubs/about-form-1099-nec" rel="noopener">IRS: Formulario 1099-NEC</a></li><li><a href="https://www.irs.gov/es/tin/itin/individual-taxpayer-identification-number-itin" rel="noopener">IRS: ITIN</a></li></ul><p class="fine">Revisado el 29 de diciembre de 2026.</p>
+<h2>Fuentes</h2><ul><li><a href="https://www.irs.gov/es/taxtopics/tc554" rel="noopener">IRS, Tema 554: Impuesto sobre el trabajo por cuenta propia</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS, Rev. Proc. 2025-32: tramos, deducción estándar y límites de la QBI para 2026 (en inglés)</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener">IRS, Rev. Proc. 2026-35: las cifras de 2027 (en inglés)</a></li><li><a href="https://www.irs.gov/es/newsroom/qualified-business-income-deduction" rel="noopener">IRS: Deducción de ingresos de negocios calificados</a></li><li><a href="https://www.irs.gov/es/businesses/small-businesses-self-employed/estimated-taxes" rel="noopener">IRS: Impuestos estimados</a></li><li><a href="https://www.irs.gov/es/forms-pubs/about-form-1099-nec" rel="noopener">IRS: Formulario 1099-NEC</a></li><li><a href="https://www.irs.gov/es/tin/itin/individual-taxpayer-identification-number-itin" rel="noopener">IRS: ITIN</a></li></ul><p class="fine">Revisado el 29 de diciembre de 2026.</p>
 <script>
 (function () {
-  var BR = { s: [[12400, .10], [50400, .12], [105700, .22], [201775, .24], [256225, .32], [640600, .35], [Infinity, .37]],
-             j: [[24800, .10], [100800, .12], [211400, .22], [403550, .24], [512450, .32], [768700, .35], [Infinity, .37]],
-             h: [[17700, .10], [67450, .12], [105700, .22], [201750, .24], [256200, .32], [640600, .35], [Infinity, .37]] };
-  var STD = { s: 16100, j: 32200, h: 24150 };
-  function incomeTax(t, fs) { var tax = 0, lo = 0; BR[fs].forEach(function (b) { if (t > lo) tax += (Math.min(t, b[0]) - lo) * b[1]; lo = b[0]; }); return tax; }
-
+  var YEARS = {"2026":{"s":[12400,50400,105700,201775,256225,640600],"j":[24800,100800,211400,403550,512450,768700],"h":[17700,67450,105700,201750,256200,640600],"std":{"s":16100,"j":32200,"h":24150},"cap":184500,"q":201750,"qj":403500,"qmin":400,"qinc":1000},"2027":{"s":[12800,52025,109125,208325,264550,661375],"j":[25600,104050,218250,416650,529100,793650],"h":[18250,69650,109100,208300,264550,661350],"std":{"s":16600,"j":33200,"h":24925},"cap":192300,"q":208300,"qj":416600,"qmin":415,"qinc":1030}}, RATES = [0.1, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
+  function incomeTax(t, y, fs) { var tax = 0, lo = 0; RATES.forEach(function (r, i) { var hi = i < 6 ? y[fs][i] : Infinity; if (t > lo) tax += (Math.min(t, hi) - lo) * r; lo = hi; }); return tax; }
+  // net = 1099 profit, w = W-2 wages, adj = health and retirement deductions. inc = extra income tax the profit causes; year = all federal tax on wages and profit.
+  function fed(yr, fs, net, w, adj, useQbi) {
+    var y = YEARS[yr], base = net * 0.9235, thr = fs === 'j' ? 250000 : 200000; if (base < 400) base = 0;
+    var ss = Math.max(0, Math.min(base, y.cap - w)) * 0.124, med = base * 0.029, se = ss + med;
+    var addl = Math.max(0, base - Math.max(0, thr - w)) * 0.009;
+    adj = Math.min(adj, Math.max(0, net - se / 2)); // these deductions can't exceed what the business earned
+    var q = Math.max(0, net - se / 2 - adj), ti = Math.max(0, w + net - se / 2 - adj - y.std[fs]), qbi = 0;
+    if (useQbi) {
+      qbi = Math.min(0.2 * q * (1 - Math.min(1, Math.max(0, (ti - (fs === 'j' ? y.qj : y.q)) / (fs === 'j' ? 150000 : 75000)))), 0.2 * ti);
+      if (q >= y.qinc) qbi = Math.min(Math.max(qbi, y.qmin), ti);
+    }
+    var all = incomeTax(Math.max(0, ti - qbi), y, fs);
+    return { ss: ss, med: med, se: se, addl: addl, qbi: qbi, inc: all - incomeTax(Math.max(0, w - y.std[fs]), y, fs), year: all + se + addl + Math.max(0, w - thr) * 0.009 };
+  }
+  var W = {"sum": "Unos {total} al año, o {quarter} por trimestre. Te quedan {take} después de gastos e impuestos.", "cap": "La tasa estatal se limita al 15%.", "se": "Impuesto sobre el trabajo por cuenta propia (Seguro Social y Medicare)", "addl": "Impuesto adicional del Medicare (0.9%)", "inc": "Impuesto federal sobre este ingreso", "qbi": "Deducción QBI usada (baja el impuesto federal)", "state": "Impuesto estatal (tu tasa)", "total": "Total para guardar", "take": "Te queda", "year": "Impuesto federal del año", "yearw": "Impuesto federal del año, con tu sueldo W-2", "paid": "Ya retenido o pagado", "refund": "Reembolso federal aproximado", "due": "Falta pagar al IRS"};
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-  var ids = ['gross', 'exp', 'fs', 'adj', 'wages', 'st', 'qbi'], el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
+  var ids = ['yr', 'gross', 'exp', 'fs', 'adj', 'wages', 'st', 'qbi', 'wh', 'est'], el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
   function n(i) { var v = parseFloat(el[i].value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(v) { v = Math.round(v) || 0; return v < 0 ? '−' + usd.format(-v) : usd.format(v); }
+  function row(l, v, total) { return '<tr' + (total ? ' class="total"' : '') + '><td>' + l + '</td><td>' + money(v) + '</td></tr>'; }
   function run() {
-    var fs = el.fs.value, net = Math.max(0, n('gross') - n('exp')), w = n('wages'), adj = n('adj'), base = net * 0.9235;
-    if (base < 400) base = 0;
-    var ss = Math.max(0, Math.min(base, 184500 - w)) * 0.124, med = base * 0.029, thr = fs === 'j' ? 250000 : 200000;
-    var addl = Math.max(0, base - Math.max(0, thr - w)) * 0.009, se = ss + med;
-    adj = Math.min(adj, Math.max(0, net - se / 2));
-    var full = 0.2 * Math.max(0, net - se / 2 - adj), qbi = el.qbi.checked ? full : 0;
-    var tiWith = Math.max(0, w + net - se / 2 - adj - STD[fs]), tiWithout = Math.max(0, w - STD[fs]);
-    var lim = fs === 'j' ? [403500, 150000] : [201750, 75000];
-    qbi = Math.min(qbi * (1 - Math.min(1, Math.max(0, (tiWith - lim[0]) / lim[1]))), 0.2 * tiWith);
-    if (el.qbi.checked && full >= 200) qbi = Math.min(Math.max(qbi, 400), tiWith);
-    var inc = incomeTax(Math.max(0, tiWith - qbi), fs) - incomeTax(tiWithout, fs);
-    var state = net * Math.min(n('st'), 15) / 100, total = se + addl + inc + state;
-    var pct = n('gross') > 0 ? total / n('gross') * 100 : 0;
+    var net = Math.max(0, n('gross') - n('exp')), f = fed(el.yr.value, el.fs.value, net, n('wages'), n('adj'), el.qbi.checked);
+    var state = net * Math.min(n('st'), 15) / 100, total = f.se + f.addl + f.inc + state, pct = n('gross') > 0 ? total / n('gross') * 100 : 0;
     document.getElementById('pct').textContent = (Math.ceil(pct * 10) / 10).toFixed(1) + '%';
-    document.getElementById('sum').textContent = 'Unos ' + usd.format(total) + ' al año, o ' + usd.format(total / 4) + ' por trimestre. Te quedan ' + usd.format(net - total) + ' después de gastos e impuestos.' + (n('st') > 15 ? ' La tasa estatal se limita al 15%.' : '');
-    var r = [['Impuesto sobre el trabajo por cuenta propia (Seguro Social y Medicare)', se], ['Impuesto adicional del Medicare (0.9%)', addl], ['Impuesto federal sobre este ingreso', inc], ['Impuesto estatal (tu tasa)', state], ['Total para guardar', total]], take = '<tr class="total"><td>Te queda</td><td>' + (net - total < 0 ? '−' : '') + usd.format(Math.abs(net - total)) + '</td></tr>';
-    if (qbi) r.splice(3, 0, ['Deducción QBI usada (baja el impuesto federal)', -qbi]);
-    document.getElementById('rows').innerHTML = r.filter(function (x, i) { return x[1] !== 0 || i === r.length - 1 || i === 0; })
-      .map(function (x, i, a) { return '<tr' + (i === a.length - 1 ? ' class="total"' : '') + '><td>' + x[0] + '</td><td>' + (x[1] < 0 ? '−' + usd.format(-x[1]) : usd.format(x[1])) + '</td></tr>'; }).join('') + take;
+    document.getElementById('sum').textContent = W.sum.replace('{total}', money(total)).replace('{quarter}', money(total / 4)).replace('{take}', money(net - total)) + (n('st') > 15 ? ' ' + W.cap : '');
+    document.getElementById('rows').innerHTML = row(W.se, f.se) + (f.addl ? row(W.addl, f.addl) : '') + (f.inc ? row(W.inc, f.inc) : '') + (f.qbi ? row(W.qbi, -f.qbi) : '') + (state ? row(W.state, state) : '') + row(W.total, total, 1) + row(W.take, net - total, 1);
+    var paid = n('wh') + n('est'), left = Math.round(f.year) - Math.round(paid);
+    document.getElementById('rf').innerHTML = row(n('wages') ? W.yearw : W.year, f.year) + row(W.paid, -paid) + row(left < 0 ? W.refund : W.due, Math.abs(left), 1);
   }
   ids.forEach(function (i) { el[i].addEventListener('input', run); el[i].addEventListener('change', run); }); run();
 })();

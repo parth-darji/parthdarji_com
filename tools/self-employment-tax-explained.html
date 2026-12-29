@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Self-Employment Tax Explained (2026): Rate, Math and Examples</title>
-<meta name="description" content="Self-employment tax is 15.3% for Social Security and Medicare. How it&#x27;s calculated on 92.35% of your profit, the 2026 wage base, the 0.9% extra, and the…">
+<title>How Much Is Self-Employment Tax? 2026 Calculator and Examples</title>
+<meta name="description" content="Self-employment tax is about 14.1% of your profit: 15.3% on 92.35% of it. See your amount for 2026 or 2027, the $400 rule and the half you can deduct.">
 <link rel="canonical" href="https://parthdarji.com/tools/self-employment-tax-explained">
 <meta name="apple-itunes-app" content="app-id=6838603879">
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Self-employment tax explained">
-<meta property="og:description" content="Self-employment tax is 15.3% for Social Security and Medicare. How it&#x27;s calculated on 92.35% of your profit, the 2026 wage base, the 0.9% extra, and the…">
+<meta property="og:title" content="How much is self-employment tax in 2026?">
+<meta property="og:description" content="Self-employment tax is about 14.1% of your profit: 15.3% on 92.35% of it. See your amount for 2026 or 2027, the $400 rule and the half you can deduct.">
 <meta property="og:url" content="https://parthdarji.com/tools/self-employment-tax-explained">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-self-employment-tax-explained.png">
 <meta property="og:image:width" content="1200">
@@ -29,8 +29,8 @@
  "@graph": [
   {
    "@type": "Article",
-   "name": "Self-employment tax explained",
-   "description": "Self-employment tax is 15.3% for Social Security and Medicare. How it's calculated on 92.35% of your profit, the 2026 wage base, the 0.9% extra, and the\u2026",
+   "name": "How much is self-employment tax in 2026?",
+   "description": "Self-employment tax is about 14.1% of your profit: 15.3% on 92.35% of it. See your amount for 2026 or 2027, the $400 rule and the half you can deduct.",
    "url": "https://parthdarji.com/tools/self-employment-tax-explained",
    "inLanguage": "en-US",
    "author": {
@@ -44,10 +44,18 @@
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "How much is self-employment tax on $10,000?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About $1,413 for 2026: $10,000 times 92.35% is $9,235, and 15.3% of that is the tax. Income tax is separate."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "What is the self-employment tax rate for 2026?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "15.3%: 12.4% for Social Security up to the $184,500 wage base and 2.9% for Medicare, applied to 92.35% of net profit. An extra 0.9% Medicare applies above $200,000 ($250,000 joint)."
+      "text": "15.3%: 12.4% for Social Security up to the $184,500 wage base and 2.9% for Medicare, applied to 92.35% of net profit. An extra 0.9% Medicare applies above $200,000 ($250,000 joint). The rate is the same for 2027; only the wage base rises, to $192,300."
      }
     },
     {
@@ -80,7 +88,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Self-employment tax explained",
+     "name": "How much is self-employment tax in 2026?",
      "item": "https://parthdarji.com/tools/self-employment-tax-explained"
     }
    ]
@@ -98,16 +106,34 @@
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
-<h1>Self-employment tax explained</h1>
-<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 25, 2026</p>
-<div class="tldr"><strong>In short</strong>When you work for yourself, you pay both halves of Social Security and Medicare: 15.3% on 92.35% of your net profit. It's on top of income tax, and half of it is deductible.</div>
+<h1>How much is self-employment tax in 2026?</h1>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 29, 2026</p>
+
+<style>.breakdown td:last-child{text-align:right;white-space:nowrap}.breakdown tr.total td{font-weight:700}.breakdown tr.past td{color:var(--muted)}label.check{display:flex;gap:10px;align-items:center;font-weight:500;cursor:pointer;min-height:44px}label.check input{width:20px;height:20px;flex:none}</style>
+<div class="tool" id="st">
+  <div class="row">
+    <div class="field"><label for="yr">Tax year</label><select id="yr"><option value="2026">2026</option><option value="2027">2027</option></select></div>
+    <div class="field"><label for="net">Profit after business expenses ($)</label><input id="net" type="number" min="0" step="1000" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="wages">W-2 wages, if any ($)</label><input id="wages" type="number" min="0" step="1000" value="0" inputmode="decimal"></div>
+    <div class="field"><label for="fs">Filing status</label><select id="fs"><option value="s">Single</option><option value="j">Married filing jointly</option><option value="h">Head of household</option></select></div>
+  </div>
+  <p class="fine" style="margin:6px 0 2px">Self-employment tax for the year</p>
+  <div class="big-number" id="set" aria-live="polite">$0</div>
+  <p class="fine" id="sum"></p>
+  <table class="breakdown" aria-label="Self-employment tax breakdown"><tbody id="rows"></tbody></table>
+</div>
+<div class="tldr"><strong>In short</strong>Self-employment tax is <strong>15.3% of 92.35% of your net profit</strong>, which works out to about <strong>14.1% of profit</strong>. On $50,000 of profit, that is $7,065. It pays for Social Security and Medicare, it comes on top of income tax, and half of it is deductible.</div>
+<h2>How much you pay at each profit level</h2>
+<p>Profit is your business income minus business expenses. No W-2 wages. Income tax is not included.</p>
+<style>.ex th,.ex td{padding-left:8px;padding-right:8px}</style><div style="overflow-x:auto"><table class="breakdown ex"><thead><tr><th>Profit</th><th>2026 tax</th><th>A month</th><th>2027 tax</th></tr></thead><tbody><tr><td>$1,000</td><td>$141</td><td>$12</td><td>$141</td></tr><tr><td>$5,000</td><td>$706</td><td>$59</td><td>$706</td></tr><tr><td>$10,000</td><td>$1,413</td><td>$118</td><td>$1,413</td></tr><tr><td>$25,000</td><td>$3,532</td><td>$294</td><td>$3,532</td></tr><tr><td>$50,000</td><td>$7,065</td><td>$589</td><td>$7,065</td></tr><tr><td>$75,000</td><td>$10,597</td><td>$883</td><td>$10,597</td></tr><tr><td>$100,000</td><td>$14,130</td><td>$1,177</td><td>$14,130</td></tr><tr><td>$150,000</td><td>$21,194</td><td>$1,766</td><td>$21,194</td></tr><tr><td>$200,000</td><td>$28,234</td><td>$2,353</td><td>$28,259</td></tr><tr><td>$250,000</td><td>$29,573</td><td>$2,464</td><td>$30,541</td></tr></tbody></table></div>
+<p class="fine">Above about $200,000 of profit in 2026 (about $208,000 in 2027), the Social Security part has reached its yearly limit, so the tax grows more slowly. At $250,000 a single filer also pays the extra 0.9% Medicare tax on earnings above $200,000, which is not in this table.</p>
 <h2>What it is</h2>
 <p>Employees pay 7.65% for Social Security and Medicare, and their employer pays another 7.65%. When you're self-employed (freelancer, contractor, gig worker, anyone paid on a 1099-NEC or 1099-K for business), you're both, so you pay the full 15.3%. It's reported on Schedule SE with your Form 1040.</p>
 <h2>How it's calculated</h2>
 <ol>
 <li>Start with your <strong>net profit</strong>: business income minus business expenses (Schedule C).</li>
 <li>Multiply by <strong>92.35%</strong>. This mirrors the employer half an employee never sees.</li>
-<li>Apply <strong>12.4% Social Security</strong> up to the 2026 wage base of <strong>$184,500</strong> (reduced by any W-2 wages you also had).</li>
+<li>Apply <strong>12.4% Social Security</strong> up to the wage base: <strong>$184,500</strong> in 2026 and <strong>$192,300</strong> in 2027 (reduced by any W-2 wages you also had).</li>
 <li>Apply <strong>2.9% Medicare</strong> on all of it, plus an extra <strong>0.9%</strong> above $200,000 ($250,000 married filing jointly), counting wages too.</li>
 </ol>
 <p>If your net earnings from self-employment are under $400, you don't owe it.</p>
@@ -120,15 +146,73 @@
 <li>Track every business expense. Self-employment tax is on profit, so expenses reduce it directly.</li>
 <li>A <a href="/tools/home-office-deduction-freelancers">home office</a>, business mileage, software and equipment all count when they're for the business.</li>
 </ul>
-<p>Run your own numbers with the <a href="/tools/1099-tax-calculator">1099 tax calculator</a>, which shows self-employment tax and income tax together.</p>
+<p>To see income tax too, and whether you get a refund or still owe, use the <a href="/tools/1099-tax-calculator">1099 tax calculator</a>.</p>
 <aside class="promo appcard"><img src="/images/apps/aheadly-192-2.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Aheadly</strong> · See what to set aside from each 1099 payment and what to send the IRS before every due date.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-self-employment-tax-explained&amp;mt=8">Get Aheadly for iPhone</a> <a class="how" href="/aheadly/">See how it works</a></div></aside>
 <h2>Questions</h2>
-<details><summary>What is the self-employment tax rate for 2026?</summary><p>15.3%: 12.4% for Social Security up to the $184,500 wage base and 2.9% for Medicare, applied to 92.35% of net profit. An extra 0.9% Medicare applies above $200,000 ($250,000 joint).</p></details>
+<details><summary>How much is self-employment tax on $10,000?</summary><p>About $1,413 for 2026: $10,000 times 92.35% is $9,235, and 15.3% of that is the tax. Income tax is separate.</p></details>
+<details><summary>What is the self-employment tax rate for 2026?</summary><p>15.3%: 12.4% for Social Security up to the $184,500 wage base and 2.9% for Medicare, applied to 92.35% of net profit. An extra 0.9% Medicare applies above $200,000 ($250,000 joint). The rate is the same for 2027; only the wage base rises, to $192,300.</p></details>
 <details><summary>Do I pay self-employment tax and income tax?</summary><p>Yes. Self-employment tax is separate from income tax. Half of the self-employment tax is deductible when working out income tax.</p></details>
 <details><summary>Is there a minimum before self-employment tax applies?</summary><p>Yes. If your net earnings from self-employment are under $400 for the year, you don't owe self-employment tax.</p></details>
-<h2>Sources</h2><ul><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="noopener">IRS: Self-employment tax (Social Security and Medicare)</a></li><li><a href="https://www.irs.gov/forms-pubs/about-schedule-se-form-1040" rel="noopener">IRS: About Schedule SE (Form 1040)</a></li><li><a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">Social Security Administration: Contribution and benefit base</a></li></ul><p class="fine">Checked against these official pages on November 25, 2026. Rules and amounts change; confirm on the source before you file.</p><p class="note">General information for the 2026 tax year, not tax advice. Your situation may differ; check with a tax professional.</p><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
+<h2>Sources</h2><ul><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="noopener">IRS: Self-employment tax (Social Security and Medicare)</a></li><li><a href="https://www.irs.gov/forms-pubs/about-schedule-se-form-1040" rel="noopener">IRS: About Schedule SE (Form 1040)</a></li><li><a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">Social Security Administration: Contribution and benefit base</a></li></ul><p class="fine">Checked against these official pages on December 29, 2026. Rules and amounts change; confirm on the source before you file.</p><p class="note">General information for the 2026 tax year, not tax advice. Your situation may differ; check with a tax professional.</p><script>
+(function () {
+  var YEARS = {"2026":{"s":[12400,50400,105700,201775,256225,640600],"j":[24800,100800,211400,403550,512450,768700],"h":[17700,67450,105700,201750,256200,640600],"std":{"s":16100,"j":32200,"h":24150},"cap":184500,"q":201750,"qj":403500,"qmin":400,"qinc":1000},"2027":{"s":[12800,52025,109125,208325,264550,661375],"j":[25600,104050,218250,416650,529100,793650],"h":[18250,69650,109100,208300,264550,661350],"std":{"s":16600,"j":33200,"h":24925},"cap":192300,"q":208300,"qj":416600,"qmin":415,"qinc":1030}}, RATES = [0.1, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
+  function incomeTax(t, y, fs) { var tax = 0, lo = 0; RATES.forEach(function (r, i) { var hi = i < 6 ? y[fs][i] : Infinity; if (t > lo) tax += (Math.min(t, hi) - lo) * r; lo = hi; }); return tax; }
+  // net = 1099 profit, w = W-2 wages, adj = health and retirement deductions. inc = extra income tax the profit causes; year = all federal tax on wages and profit.
+  function fed(yr, fs, net, w, adj, useQbi) {
+    var y = YEARS[yr], base = net * 0.9235, thr = fs === 'j' ? 250000 : 200000; if (base < 400) base = 0;
+    var ss = Math.max(0, Math.min(base, y.cap - w)) * 0.124, med = base * 0.029, se = ss + med;
+    var addl = Math.max(0, base - Math.max(0, thr - w)) * 0.009;
+    adj = Math.min(adj, Math.max(0, net - se / 2)); // these deductions can't exceed what the business earned
+    var q = Math.max(0, net - se / 2 - adj), ti = Math.max(0, w + net - se / 2 - adj - y.std[fs]), qbi = 0;
+    if (useQbi) {
+      qbi = Math.min(0.2 * q * (1 - Math.min(1, Math.max(0, (ti - (fs === 'j' ? y.qj : y.q)) / (fs === 'j' ? 150000 : 75000)))), 0.2 * ti);
+      if (q >= y.qinc) qbi = Math.min(Math.max(qbi, y.qmin), ti);
+    }
+    var all = incomeTax(Math.max(0, ti - qbi), y, fs);
+    return { ss: ss, med: med, se: se, addl: addl, qbi: qbi, inc: all - incomeTax(Math.max(0, w - y.std[fs]), y, fs), year: all + se + addl + Math.max(0, w - thr) * 0.009 };
+  }
+
+  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  var ids = ['yr', 'net', 'fs', 'wages'], el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
+  function n(i) { var v = parseFloat(el[i].value); return isFinite(v) && v > 0 ? v : 0; }
+  function run() {
+    var net = n('net'), f = fed(el.yr.value, el.fs.value, net, n('wages'), 0, false), total = f.se + f.addl;
+    document.getElementById('set').textContent = usd.format(total);
+    document.getElementById('sum').textContent = total ? 'That is ' + (total / net * 100).toFixed(1) + '% of your profit, or about ' + usd.format(total / 12) + ' a month. Income tax is separate.' : net ? 'Your net earnings (92.35% of profit) are under $400, so you owe no self-employment tax. Income tax may still apply.' : 'Enter your profit to see the tax.';
+    document.getElementById('rows').innerHTML = [['Social Security (12.4%)', f.ss], ['Medicare (2.9%)', f.med]].concat(f.addl ? [['Additional Medicare tax (0.9%)', f.addl]] : [], [['Half you can deduct before income tax', f.se / 2]])
+      .map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + usd.format(x[1]) + '</td></tr>'; }).join('');
+  }
+  ids.forEach(function (i) { el[i].addEventListener('input', run); el[i].addEventListener('change', run); }); run();
+})();
+</script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/home-office-deduction-freelancers"><h3>Home office deduction for freelancers</h3><p>Who qualifies, the $5 per square foot method, and the regular method.</p></a><a class="card" href="/tools/how-to-pay-quarterly-taxes-online"><h3>How to pay quarterly taxes online</h3><p>IRS Direct Pay, your IRS account or a card, step by step.</p></a><a class="card" href="/tools/1099-nec-vs-1099-k"><h3>1099-NEC vs 1099-K</h3><p>Which form you get, the 2026 thresholds, and what to do with each.</p></a><a class="card" href="/tools/sole-proprietor-vs-llc-taxes"><h3>Sole proprietor vs LLC taxes</h3><p>How a single-member LLC is taxed, and when an S corp election matters.</p></a></div>
+<div class="cards"><a class="card" href="/tools/home-office-deduction-freelancers"><h3>Home office deduction for freelancers</h3><p>Who qualifies, the $5 per square foot method, and the regular method.</p></a><a class="card" href="/tools/how-to-pay-quarterly-taxes-online"><h3>How to pay quarterly taxes online</h3><p>IRS Direct Pay, your IRS account or a card, step by step.</p></a><a class="card" href="/tools/1099-nec-vs-1099-k"><h3>1099-NEC vs 1099-K</h3><p>Which form you get, the 2026 thresholds, and what to do with each.</p></a><a class="card" href="/tools/sole-proprietor-vs-llc-taxes"><h3>Sole proprietor vs LLC taxes</h3><p>How a single-member LLC is taxed, and when an S corp election matters.</p></a></div><script>
+(function () {
+  if (/[?&]embed=1/.test(location.search)) return;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
+  var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
+  bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
+  function draw() {
+    queued = false; cur = null;
+    var h = vv ? vv.height : innerHeight, off = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    tools.forEach(function (t) {
+      var n = t.querySelector('.big-number'); if (cur || !n || !n.textContent.trim()) return;
+      var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
+      if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
+    });
+    bar.hidden = !cur || !used; if (bar.hidden) return;
+    var p = cur.previousElementSibling;
+    lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
+    bar.style.marginBottom = off + 'px';
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, function (v) { if (v.target.closest && v.target.closest(e === 'click' ? '.tool button' : '.tool')) used = true; ask(); }); });
+  if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
+  ask();
+})();
+</script>
 </article>
 </main>
 <footer class="foot">
