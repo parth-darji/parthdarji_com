@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quarterly Estimated Tax Calculator 2026 + Due Dates</title>
-<meta name="description" content="Free quarterly estimated tax calculator: what to pay each quarter to avoid an IRS penalty (safe harbor), with the 2026 and 2027 due dates.">
+<title>Quarterly Estimated Tax Calculator 2026-2027 With Due Dates</title>
+<meta name="description" content="Enter your 1099 income to see what to pay the IRS each quarter and avoid a penalty (safe harbor), with every 2026 and 2027 due date. Free, no sign-up.">
 <link rel="canonical" href="https://parthdarji.com/tools/quarterly-estimated-tax-calculator">
 <meta name="apple-itunes-app" content="app-id=6838603879">
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Quarterly estimated tax calculator">
-<meta property="og:description" content="Free quarterly estimated tax calculator: what to pay each quarter to avoid an IRS penalty (safe harbor), with the 2026 and 2027 due dates.">
+<meta property="og:description" content="Enter your 1099 income to see what to pay the IRS each quarter and avoid a penalty (safe harbor), with every 2026 and 2027 due date. Free, no sign-up.">
 <meta property="og:url" content="https://parthdarji.com/tools/quarterly-estimated-tax-calculator">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-quarterly-estimated-tax-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
   {
    "@type": "WebApplication",
    "name": "Quarterly estimated tax calculator",
-   "description": "Free quarterly estimated tax calculator: what to pay each quarter to avoid an IRS penalty (safe harbor), with the 2026 and 2027 due dates.",
+   "description": "Enter your 1099 income to see what to pay the IRS each quarter and avoid a penalty (safe harbor), with every 2026 and 2027 due date. Free, no sign-up.",
    "url": "https://parthdarji.com/tools/quarterly-estimated-tax-calculator",
    "inLanguage": "en-US",
    "author": {
@@ -83,6 +83,14 @@
     },
     {
      "@type": "Question",
+     "name": "Do I have to pay the same amount every quarter?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, but equal payments are the simplest way to stay penalty-free. If your income comes unevenly, the IRS lets you match payments to when you earned it, using the annualized income installment method (Form 2210)."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Who has to pay quarterly estimated taxes?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -122,58 +130,96 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Quarterly estimated tax calculator</h1>
-<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 27, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 29, 2026</p>
 
 <style>.breakdown td:last-child{text-align:right;white-space:nowrap}.breakdown tr.total td{font-weight:700}.breakdown tr.past td{color:var(--muted)}label.check{display:flex;gap:10px;align-items:center;font-weight:500;cursor:pointer;min-height:44px}label.check input{width:20px;height:20px;flex:none}</style>
 <div class="tool" id="qt">
   <div class="row">
     <div class="field"><label for="yr">Tax year</label><select id="yr"><option value="2026">2026</option><option value="2027">2027</option></select></div>
-    <div class="field"><label for="cur">Expected total tax this year ($)</label><input id="cur" type="number" min="0" step="500" value="18000" inputmode="decimal"></div>
-    <div class="field"><label for="prev">Last year's total tax ($)</label><input id="prev" type="number" min="0" step="500" value="14000" inputmode="decimal"></div>
+    <div class="field"><label for="mode">Work it out from</label><select id="mode"><option value="i">My income</option><option value="t">A total tax I already know</option></select></div>
+    <div class="field byinc"><label for="gross">1099 income for the year ($)</label><input id="gross" type="number" min="0" step="1000" value="80000" inputmode="decimal"></div>
+    <div class="field byinc"><label for="exp">Business expenses ($)</label><input id="exp" type="number" min="0" step="500" value="8000" inputmode="decimal"></div>
+    <div class="field byinc"><label for="fs">Filing status</label><select id="fs"><option value="s">Single</option><option value="j">Married filing jointly</option><option value="h">Head of household</option></select></div>
+    <div class="field byinc"><label for="wages">W-2 wages, if any ($)</label><input id="wages" type="number" min="0" step="1000" value="0" inputmode="decimal"></div>
+    <div class="field bytax" hidden><label for="cur">Expected total tax this year ($)</label><input id="cur" type="number" min="0" step="500" value="18000" inputmode="decimal"></div>
+    <div class="field"><label for="prev">Last year's total tax, Form 1040 line 24 ($)</label><input id="prev" type="number" min="0" step="500" value="14000" inputmode="decimal"></div>
     <div class="field"><label for="wh">Tax withheld from paychecks this year ($)</label><input id="wh" type="number" min="0" step="500" value="0" inputmode="decimal"></div>
     <div class="field"><label for="paid">Estimated payments already made ($)</label><input id="paid" type="number" min="0" step="500" value="0" inputmode="decimal"></div>
     <div class="field"><label class="check"><input id="hi" type="checkbox"> Last year's AGI was over $150,000 ($75,000 married filing separately)</label></div>
   </div>
-  <p class="fine" style="margin:6px 0 2px">Pay each quarter</p>
+  <p class="fine" style="margin:6px 0 2px" id="qlabel">Pay each quarter</p>
   <div class="big-number" id="q" aria-live="polite">$0</div>
   <p class="fine" id="why"></p>
   <table class="breakdown" aria-label="Due dates"><thead><tr><th scope="col">Due date</th><th scope="col">Covers income from</th><th scope="col">Amount</th></tr></thead><tbody id="dates"></tbody></table>
 </div>
-<p class="note">Your expected tax is the total federal tax for the year (income tax plus self-employment tax), after deductions such as the 20% business income (QBI) deduction. Get it from the <a href="/tools/1099-tax-calculator">1099 tax calculator</a>. Last year's tax is the "total tax" line on your last return. If you owed no tax at all last year (and were a US citizen or resident all year), you generally owe no penalty this year. 2027 dates follow the usual rule; check Form 1040-ES for 2027. You can also skip the January 15, 2027 payment if you file and pay in full by February 1, 2027. Many states have their own estimated tax. Not tax advice.</p>
+<p class="note">From your income, the calculator adds up self-employment tax and federal income tax with the standard deduction and the 20% business income (QBI) deduction. It leaves out credits, itemized deductions and other income. For more options, use the <a href="/tools/1099-tax-calculator">1099 tax calculator</a>. Don't know last year's tax? Leave it at 0 and the calculator uses 90% of this year's. If you owed no tax at all last year (and were a US citizen or resident all year), you generally owe no penalty this year. 2027 dates follow the usual rule; check Form 1040-ES for 2027. You can also skip the January 15, 2027 payment if you file and pay in full by February 1, 2027. Many states have their own estimated tax. Not tax advice.</p>
 <aside class="promo appcard"><img src="/images/apps/aheadly-192-2.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Aheadly</strong> · Want a reminder before each due date? See what to set aside from every payment and what to send the IRS. Pro adds reminders before each quarterly deadline.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-quarterly-estimated-tax-calculator&amp;mt=8">Get Aheadly for iPhone</a> <a class="how" href="/aheadly/">See how it works</a></div></aside>
 <div class="tldr"><strong>In short</strong>If you'll owe $1,000 or more when you file, the IRS expects tax four times a year. You avoid the underpayment penalty if you pay at least the <strong>smaller</strong> of 90% of this year's tax or 100% of last year's (110% if last year's income was over $150,000).</div>
-<p>Pay online for free with IRS Direct Pay or your IRS Online Account at irs.gov/payments.</p>
-<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<p>Pay online for free with IRS Direct Pay or your IRS Online Account at <a href="https://www.irs.gov/payments" rel="noopener">irs.gov/payments</a>. Step by step: <a href="/tools/how-to-pay-quarterly-taxes-online">how to pay quarterly taxes online</a>.</p>
+<h2>How much is a quarterly payment? Examples for 2027</h2>
+<p>Single filer, no other income, standard and QBI deductions, no state tax. Paying the full tax in four equal parts leaves nothing to pay when you file.</p>
+<style>.ex th,.ex td{padding-left:8px;padding-right:8px}</style><div style="overflow-x:auto"><table class="breakdown ex"><thead><tr><th>Profit</th><th>Tax for 2027</th><th>Each quarter</th></tr></thead><tbody><tr><td>$25,000</td><td>$4,063</td><td>$1,016</td></tr><tr><td>$50,000</td><td>$9,676</td><td>$2,419</td></tr><tr><td>$75,000</td><td>$15,439</td><td>$3,860</td></tr><tr><td>$100,000</td><td>$22,106</td><td>$5,527</td></tr><tr><td>$150,000</td><td>$37,349</td><td>$9,337</td></tr></tbody></table></div>
+<h2>How the safe harbor works</h2>
+<ol>
+<li>Take 90% of the tax you expect for this year.</li>
+<li>Take 100% of last year's total tax, or 110% if last year's adjusted gross income was over $150,000.</li>
+<li>Pay at least the smaller of the two over the four due dates, counting tax withheld from paychecks.</li>
+</ol>
+<p>That protects you from the penalty, not from the bill: anything still owed is due when you file. Still have a January payment to make for 2026? See the <a href="/tools/january-15-estimated-tax-payment">January 15, 2027 payment</a>.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p><h2>Questions</h2>
+<details><summary>When are quarterly estimated taxes due in 2026?</summary><p>For tax year 2026: April 15, June 15 and September 15, 2026, and January 15, 2027.</p></details>
+<details><summary>When are estimated taxes due in 2027?</summary><p>For tax year 2027 the usual dates are April 15, June 15 and September 15, 2027, and January 18, 2028 (January 15 falls on a Saturday and the 17th is Martin Luther King Jr. Day). Check Form 1040-ES for 2027 when it's published.</p></details>
+<details><summary>How do I avoid the estimated tax penalty?</summary><p>Pay at least the smaller of 90% of this year's tax or 100% of last year's tax (110% if last year's adjusted gross income was over $150,000), spread across the four due dates, or owe less than $1,000 after withholding.</p></details>
+<details><summary>Do I have to pay the same amount every quarter?</summary><p>No, but equal payments are the simplest way to stay penalty-free. If your income comes unevenly, the IRS lets you match payments to when you earned it, using the annualized income installment method (Form 2210).</p></details>
+<details><summary>Who has to pay quarterly estimated taxes?</summary><p>Generally anyone who expects to owe $1,000 or more when they file, such as freelancers, gig workers, landlords and investors whose income has no tax withheld.</p></details>
+<h2>Sources</h2><ul><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" rel="noopener">IRS: Estimated taxes</a></li><li><a href="https://www.irs.gov/faqs/estimated-tax/individuals/individuals-2" rel="noopener">IRS: Estimated tax due dates</a></li><li><a href="https://www.irs.gov/taxtopics/tc306" rel="noopener">IRS Topic 306: Penalty for underpayment of estimated tax</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener">IRS Rev. Proc. 2026-35: 2027 tax brackets and deductions</a></li></ul><p class="fine">Checked December 29, 2026.</p>
 <script>
 (function () {
+  var YEARS = {"2026":{"s":[12400,50400,105700,201775,256225,640600],"j":[24800,100800,211400,403550,512450,768700],"h":[17700,67450,105700,201750,256200,640600],"std":{"s":16100,"j":32200,"h":24150},"cap":184500,"q":201750,"qj":403500,"qmin":400,"qinc":1000},"2027":{"s":[12800,52025,109125,208325,264550,661375],"j":[25600,104050,218250,416650,529100,793650],"h":[18250,69650,109100,208300,264550,661350],"std":{"s":16600,"j":33200,"h":24925},"cap":192300,"q":208300,"qj":416600,"qmin":415,"qinc":1030}}, RATES = [0.1, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
+  function incomeTax(t, y, fs) { var tax = 0, lo = 0; RATES.forEach(function (r, i) { var hi = i < 6 ? y[fs][i] : Infinity; if (t > lo) tax += (Math.min(t, hi) - lo) * r; lo = hi; }); return tax; }
+  // net = 1099 profit, w = W-2 wages, adj = health and retirement deductions. inc = extra income tax the profit causes; year = all federal tax on wages and profit.
+  function fed(yr, fs, net, w, adj, useQbi) {
+    var y = YEARS[yr], base = net * 0.9235, thr = fs === 'j' ? 250000 : 200000; if (base < 400) base = 0;
+    var ss = Math.max(0, Math.min(base, y.cap - w)) * 0.124, med = base * 0.029, se = ss + med;
+    var addl = Math.max(0, base - Math.max(0, thr - w)) * 0.009;
+    adj = Math.min(adj, Math.max(0, net - se / 2)); // these deductions can't exceed what the business earned
+    var q = Math.max(0, net - se / 2 - adj), ti = Math.max(0, w + net - se / 2 - adj - y.std[fs]), qbi = 0;
+    if (useQbi) {
+      qbi = Math.min(0.2 * q * (1 - Math.min(1, Math.max(0, (ti - (fs === 'j' ? y.qj : y.q)) / (fs === 'j' ? 150000 : 75000)))), 0.2 * ti);
+      if (q >= y.qinc) qbi = Math.min(Math.max(qbi, y.qmin), ti);
+    }
+    var all = incomeTax(Math.max(0, ti - qbi), y, fs);
+    return { ss: ss, med: med, se: se, addl: addl, qbi: qbi, inc: all - incomeTax(Math.max(0, w - y.std[fs]), y, fs), year: all + se + addl + Math.max(0, w - thr) * 0.009 };
+  }
+
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   var DUE = { '2026': ['2026-04-15', '2026-06-15', '2026-09-15', '2027-01-15'], '2027': ['2027-04-15', '2027-06-15', '2027-09-15', '2028-01-18'] };
   var COVERS = ['Jan 1 - Mar 31', 'Apr 1 - May 31', 'Jun 1 - Aug 31', 'Sep 1 - Dec 31'];
-  var ids = ['yr', 'cur', 'prev', 'wh', 'paid', 'hi'], el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
+  var ids = ['yr', 'mode', 'gross', 'exp', 'fs', 'wages', 'cur', 'prev', 'wh', 'paid', 'hi'], el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
   function n(i) { var v = parseFloat(el[i].value); return isFinite(v) && v > 0 ? v : 0; }
   function fmt(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); }
   function run() {
-    var cur = n('cur'), prev = n('prev'), wh = n('wh');
+    var byInc = el.mode.value === 'i', prev = n('prev'), wh = n('wh');
+    document.querySelectorAll('.byinc').forEach(function (x) { x.hidden = !byInc; }); document.querySelectorAll('.bytax').forEach(function (x) { x.hidden = byInc; });
+    var cur = byInc ? fed(el.yr.value, el.fs.value, Math.max(0, n('gross') - n('exp')), n('wages'), 0, true).year : n('cur');
     var a = 0.9 * cur, b = (el.hi.checked ? 1.1 : 1) * prev;
     var need = prev > 0 ? Math.min(a, b) : a, owe = cur - wh, why;
-    if (owe < 1000) { need = 0; why = 'You expect to owe less than $1,000 after withholding, so you generally don’t need to make estimated payments.'; }
-    else why = 'Safe harbor: ' + usd.format(need) + ' for the year (' + (prev > 0 && b <= a ? (el.hi.checked ? '110' : '100') + '% of last year’s tax' : '90% of this year’s tax') + '), minus ' + usd.format(wh) + ' withheld.';
+    if (owe < 1000) { need = 0; why = 'Expected tax: ' + usd.format(cur) + '. You expect to owe less than $1,000 after withholding, so you generally don’t need to make estimated payments.'; }
+    else why = 'Expected tax: ' + usd.format(cur) + '. Safe harbor: ' + usd.format(need) + ' for the year (' + (prev > 0 && b <= a ? (el.hi.checked ? '110' : '100') + '% of last year’s tax' : '90% of this year’s tax') + ')' + (wh + n('paid') > 0 ? ', minus ' + usd.format(wh + n('paid')) + ' withheld or already paid.' : '.');
     var left = Math.max(0, need - wh - n('paid')), today = new Date().toISOString().slice(0, 10);
     var due = DUE[el.yr.value], future = due.filter(function (d) { return d >= today; }), per = future.length ? left / future.length : 0;
-    document.getElementById('q').textContent = usd.format(Math.max(0, need - wh) / 4);
-    document.getElementById('why').textContent = why + (future.length < 4 && future.length ? ' ' + future.length + ' payment' + (future.length > 1 ? 's' : '') + ' left: ' + usd.format(per) + ' each to catch up (a small penalty may still apply to the missed quarters).' : '');
+    var late = future.length > 0 && future.length < 4;
+    document.getElementById('qlabel').textContent = late ? 'Send by ' + fmt(future[0]).replace(/^\w+, /, '') + (future.length > 1 ? ', and again on each date left' : '') : 'Pay each quarter';
+    document.getElementById('q').textContent = usd.format(late ? per : Math.max(0, need - wh) / 4);
+    document.getElementById('why').textContent = why + (late && per > 0 ? ' If you missed earlier dates, a small penalty may still apply to them.' : '');
     document.getElementById('dates').innerHTML = due.map(function (d, i) {
       var past = d < today; return '<tr' + (past ? ' class="past"' : '') + '><td>' + fmt(d) + (past ? ' (passed)' : '') + '</td><td>' + COVERS[i] + '</td><td>' + (past ? '—' : usd.format(per)) + '</td></tr>';
     }).join('');
   }
+  if (new Date().toISOString().slice(0, 10) > '2027-01-15') el.yr.value = '2027';
   ids.forEach(function (i) { el[i].addEventListener('input', run); el[i].addEventListener('change', run); }); run();
 })();
-</script>
-<h2>Questions</h2>
-<details><summary>When are quarterly estimated taxes due in 2026?</summary><p>For tax year 2026: April 15, June 15 and September 15, 2026, and January 15, 2027.</p></details>
-<details><summary>When are estimated taxes due in 2027?</summary><p>For tax year 2027 the usual dates are April 15, June 15 and September 15, 2027, and January 18, 2028 (January 15 falls on a Saturday and the 17th is Martin Luther King Jr. Day). Check Form 1040-ES for 2027 when it's published.</p></details>
-<details><summary>How do I avoid the estimated tax penalty?</summary><p>Pay at least the smaller of 90% of this year's tax or 100% of last year's tax (110% if last year's adjusted gross income was over $150,000), spread across the four due dates, or owe less than $1,000 after withholding.</p></details>
-<details><summary>Who has to pay quarterly estimated taxes?</summary><p>Generally anyone who expects to owe $1,000 or more when they file, such as freelancers, gig workers, landlords and investors whose income has no tax withheld.</p></details>
+</script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/no-tax-on-overtime-calculator"><h3>No tax on overtime calculator</h3><p>Estimate your 2025-2028 overtime deduction and tax saved.</p></a><a class="card" href="/tools/donation-deduction-calculator-2026"><h3>2026 donation deduction calculator</h3><p>How much of your 2026 cash gifts you can deduct with the standard deduction ($1,000 / $2,000), and what doesn't count.</p></a><a class="card" href="/tools/january-15-estimated-tax-payment"><h3>January 15, 2027 estimated tax payment</h3><p>The last 2026 quarterly payment: who pays, how much, how to pay, the Feb 1 exception, and a calendar reminder.</p></a><a class="card" href="/tools/freelancer-tax-deductions"><h3>Freelancer tax deductions</h3><p>A checklist of common self-employed deductions and the records to keep.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
