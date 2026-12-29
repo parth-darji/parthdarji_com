@@ -1,48 +1,57 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nannybook: Nanny Hours, Pay and Nanny Tax for iPhone</title>
-<meta name="description" content="Nannybook logs your nanny's hours, works out each paycheck's tax withholding, and gives you the W-2 and Schedule H numbers at year end. Private, no account.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nannybook: Nanny Tax and Payroll App for iPhone</title>
+<meta name="description" content="Nannybook logs your nanny&#x27;s hours, shows what to hold back every payday, and gives you the W-2 and Schedule H numbers at year end. Private, no account.">
+<meta name="apple-itunes-app" content="app-id=6842802757">
 <link rel="canonical" href="https://parthdarji.com/nannybook/">
-<meta property="og:title" content="Nannybook: Nanny Hours, Pay and Nanny Tax for iPhone">
-<meta property="og:image" content="https://parthdarji.com/images/og/home-products-2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nannybook: your nanny's W-2 numbers, ready">
+<meta property="og:description" content="Nannybook logs your nanny&#x27;s hours, shows what to hold back every payday, and gives you the W-2 and Schedule H numbers at year end. Private, no account.">
+<meta property="og:url" content="https://parthdarji.com/nannybook/">
+<meta property="og:image" content="https://parthdarji.com/images/nannybook/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="stylesheet" href="/assets/site.css?v=22">
+<style>.nanny{--a:#2b1e3f;--c:#f6eee1;--k:#e0b45f;--kt:#2b1e3f;--btn:#2b1e3f;--btn-ink:#fff;--brand:#7d5716;--brand-ink:#6b4a10;--brand-soft:#f3e8d3}
+.nanny .hero{position:relative}.nanny .hero-shot .phone{border-color:#17141c}
+.nanny .hero .wrap::before{content:"";position:absolute;inset:12px 12px 0;border:2px dashed #8b76a8;border-bottom:0;border-radius:4px 4px 0 0;pointer-events:none}
+@media (max-width:860px){.nanny .hero .wrap::before{inset:8px 5px 0}}
+@media (prefers-color-scheme:dark){.nanny{--btn:#e0b45f;--btn-ink:#2b1e3f;--brand:#e0b45f;--brand-ink:#ecc983;--brand-soft:#33280f;--on-brand:#2b1e3f}}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "MobileApplication", "name": "Nannybook", "operatingSystem": "iOS", "installUrl": "https://apps.apple.com/app/apple-store/id6842802757?pt=128719990&ct=nannybook&mt=8", "applicationCategory": "FinanceApplication", "description": "Nannybook logs your nanny's hours, shows what to hold back every payday, and gives you the W-2 and Schedule H numbers at year end. Private, no account.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Parth Darji", "url": "https://parthdarji.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I owe nanny tax?", "acceptedAnswer": {"@type": "Answer", "text": "For 2026, you generally owe Social Security and Medicare tax if you paid one household employee $3,000 or more in cash wages. For 2027 the line is $3,100. Federal unemployment tax (FUTA) generally applies if you paid $1,000 or more in any calendar quarter of this year or last, counting all your household workers. Some family members are excluded."}}, {"@type": "Question", "name": "When is the W-2 due?", "acceptedAnswer": {"@type": "Answer", "text": "For wages paid in 2026, give your employee Form W-2 and file it with the Social Security Administration by February 1, 2027. Schedule H goes with your Form 1040, due April 15, 2027."}}, {"@type": "Question", "name": "Does Nannybook file the forms or pay my nanny?", "acceptedAnswer": {"@type": "Answer", "text": "No. It keeps the records and does the math. You file the W-2 and Schedule H yourself, or hand the report to your tax preparer."}}, {"@type": "Question", "name": "Does it cover state taxes?", "acceptedAnswer": {"@type": "Answer", "text": "No. It covers federal Social Security, Medicare and FUTA. State unemployment, disability and income tax rules differ, so check with your state's tax or labor agency."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no sign-up. Your worker, hours and pay stay on your iPhone."}}]}]}
+</script>
 </head>
-<body>
+<body class="nanny">
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
-  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a><a class="btn" href="https://apps.apple.com/app/apple-store/id6842802757?pt=128719990&amp;ct=nannybook&amp;mt=8">Get Nannybook</a></nav>
 </div></header>
-<main class="wrap read" style="padding-top:28px;padding-bottom:48px">
-<h1>Nannybook</h1>
-<p>A private iPhone app for families who pay a nanny, sitter, housekeeper or caregiver. Log hours each week, see what to withhold every payday, and get your year-end W-2 and Schedule H numbers without a payroll service.</p>
-<div class="tldr"><strong>In short</strong>Add your worker and their hourly rate, tap in the hours each day, and Nannybook works out gross pay, Social Security and Medicare withholding, and net pay. At year end it totals the numbers you need for the W-2 and Schedule H. No account. Your records stay on your iPhone.</div>
-<ul>
-<li>Week view to log hours day by day</li>
-<li>Payday stub: gross pay, Social Security (6.2%) and Medicare (1.45%) withholding, net pay</li>
-<li>Tracks the 2026 $3,000 Social Security and Medicare threshold and the $1,000-a-quarter federal unemployment (FUTA) threshold</li>
-<li>Year view with what to set aside for Schedule H</li>
-<li>Reminders for payday, the W-2 deadline and tax season</li>
-<li>Home screen and Lock Screen widgets</li>
-</ul>
-<p>Free for one worker. Nannybook Pro adds shareable pay stubs, the year-end W-2 and Schedule H report as PDF and CSV, and more than one worker.</p>
-<p class="fine">Coming soon to the App Store. Nannybook doesn't file taxes or pay your worker for you, and it isn't tax advice. State taxes are not included. Check IRS Publication 926 or a tax professional.</p>
-<h2>Questions</h2>
-<h3>Do I owe nanny tax?</h3>
-<p>For 2026, if you pay one household employee $3,000 or more in cash wages in the year, you generally owe Social Security and Medicare tax. If you pay $1,000 or more in total cash wages to household employees in any calendar quarter, you generally owe federal unemployment (FUTA) tax. Some family members are excluded. Our free <a href="/tools/do-i-owe-nanny-tax">checker</a> walks through it.</p>
-<h3>When is the W-2 due?</h3>
-<p>For wages paid in 2026, give your employee Form W-2 and file it with the Social Security Administration by February 1, 2027. Schedule H goes with your Form 1040, due April 15, 2027.</p>
-<h3>Does Nannybook file for me?</h3>
-<p>No. It keeps the records and does the math. You file the W-2 and Schedule H yourself, or hand the report to your tax preparer.</p>
-<h2>Sources</h2>
-<p class="fine">Checked December 4, 2026: <a href="https://www.irs.gov/publications/p926">IRS Publication 926, Household Employer's Tax Guide</a> · <a href="https://www.irs.gov/forms-pubs/about-schedule-h-form-1040">IRS Schedule H (Form 1040)</a></p>
-<h2>Support</h2>
-<p>Questions or problems: <a href="mailto:support@parthdarji.com">support@parthdarji.com</a>. Please include your iPhone model and what you were doing.</p>
-<p><a href="/nannybook/privacy">Privacy policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple standard EULA)</a></p>
+<main id="main">
+  <section class="hero"><div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="app-name"><img src="/images/home/nannybook-icon.webp" alt="" width="44" height="44">Nannybook</p>
+      <h1>Your nanny's <span style="white-space:nowrap">W-2</span> numbers, ready.</h1>
+      <p class="lede">Log hours each week, see what to hold back every payday, and get your W-2 and Schedule H numbers at year end.</p>
+      <div class="cta-row"><a class="btn big" href="https://apps.apple.com/app/apple-store/id6842802757?pt=128719990&amp;ct=nannybook&amp;mt=8">Download on the App Store</a><a class="btn ghost big" href="#see">See the app</a></div>
+      <p class="fine">Free to start · Pro from $29.99 a year · iPhone · No account</p>
+    </div>
+    <div class="hero-shot"><img class="phone" src="/images/nannybook/pay.webp" width="600" height="1304" fetchpriority="high" alt="Nannybook pay stub with Social Security and Medicare held back and net pay"></div>
+  </div></section>
+  <section><div class="wrap"><h2>How it works</h2><ol class="steps"><li><strong>Add your worker.</strong> A name and an hourly rate.</li><li><strong>Log the hours.</strong> Tap a day, once a day or once a week.</li><li><strong>Pay them.</strong> See gross pay, what to hold back and net pay.</li><li><strong>Finish in January.</strong> Copy the numbers into the W-2 and Schedule H, or send the report to your tax preparer.</li></ol></div></section>
+  <section id="see"><div class="wrap"><h2>See it</h2><div class="shots" tabindex="0" role="region" aria-label="App screenshots, scroll sideways"><figure><img class="phone" loading="lazy" src="/images/nannybook/year.webp" width="600" height="1304" alt="Year view showing what to set aside for Schedule H, with wages, FICA and FUTA"><figcaption>See what to set aside</figcaption></figure><figure><img class="phone" loading="lazy" src="/images/nannybook/week.webp" width="600" height="1304" alt="A week of logged hours as bars, with gross pay, tax held back and net pay below"><figcaption>Log hours in a few taps</figcaption></figure><figure><img class="phone" loading="lazy" src="/images/nannybook/pay.webp" width="600" height="1304" alt="A pay stub showing hours times rate, Social Security and Medicare held back, and net pay"><figcaption>Know what to hold back</figcaption></figure></div></div></section>
+  <section><div class="wrap"><h2>What the app does</h2><div class="cards"><div class="card"><h3>Pay stubs that add up</h3><p>Social Security 6.2% and Medicare 1.45% come off, and net pay is what's left.</p></div><div class="card"><h3>Your share, set aside</h3><p>See what you owe on top of their pay, so Schedule H is not a surprise.</p></div><div class="card"><h3>2026 figures</h3><p>The $3,000 line for Social Security and Medicare and the $1,000 a quarter line for FUTA, from IRS Publication 926.</p></div><div class="card"><h3>Reminders and widgets</h3><p>Payday, W-2 time and tax season, plus Home Screen and Lock Screen widgets.</p></div><div class="card"><h3>Private</h3><p>No account. Your records stay on your iPhone.</p></div></div></div></section>
+  <section><div class="wrap"><div class="section-head"><h2>Simple pricing</h2><p>Free to start. Upgrade only if it helps. US prices; the App Store shows the price in your country.</p></div>
+    <div class="cards"><div class="card"><span class="tag">Free</span><h3>One worker</h3><p>Hours, what to hold back each payday, your year totals, reminders and widgets.</p></div><div class="card"><span class="tag">Pro</span><h3>The W-2 report and pay stubs</h3><p>W-2 and Schedule H numbers as PDF and CSV, pay stubs to share, and more than one worker.</p><p><strong>$29.99 a year</strong> with a 7-day free trial, or <strong>$59.99 once</strong>.</p></div></div></div></section>
+  <section><div class="wrap read"><h2>Questions</h2><details><summary>Do I owe nanny tax?</summary><p>For 2026, you generally owe Social Security and Medicare tax if you paid one household employee $3,000 or more in cash wages. For 2027 the line is $3,100. Federal unemployment tax (FUTA) generally applies if you paid $1,000 or more in any calendar quarter of this year or last, counting all your household workers. Some family members are excluded.</p></details><details><summary>When is the W-2 due?</summary><p>For wages paid in 2026, give your employee Form W-2 and file it with the Social Security Administration by February 1, 2027. Schedule H goes with your Form 1040, due April 15, 2027.</p></details><details><summary>Does Nannybook file the forms or pay my nanny?</summary><p>No. It keeps the records and does the math. You file the W-2 and Schedule H yourself, or hand the report to your tax preparer.</p></details><details><summary>Does it cover state taxes?</summary><p>No. It covers federal Social Security, Medicare and FUTA. State unemployment, disability and income tax rules differ, so check with your state&#x27;s tax or labor agency.</p></details><details><summary>Do I need an account?</summary><p>No. There is no sign-up. Your worker, hours and pay stay on your iPhone.</p></details>
+    <p style="margin-top:22px">Not sure where you stand? Try the <a href="/tools/do-i-owe-nanny-tax">nanny tax checker</a>, the <a href="/tools/nanny-tax-calculator">nanny tax calculator</a> or the <a href="/tools/nanny-w2-schedule-h-guide">W-2 and Schedule H guide</a>.</p>
+    <h2 style="margin-top:40px">Sources</h2><p class="fine">Checked December 26, 2026: <a href="https://www.irs.gov/publications/p926">IRS Publication 926, Household Employer's Tax Guide</a> · <a href="https://www.irs.gov/forms-pubs/about-schedule-h-form-1040">IRS Schedule H (Form 1040)</a>. General information, not tax advice.</p>
+    <h2 style="margin-top:40px">Support</h2><p>Questions or problems: <a href="mailto:support@parthdarji.com">support@parthdarji.com</a>. Please include your iPhone model and what you were doing.</p></div></section>
 </main>
-<footer class="foot"><div class="wrap"><nav><a href="/#apps">Apps</a><a href="/tools/">Free tools</a><a href="/hsa/">HSA guides</a><a href="/about">About</a><a href="mailto:support@parthdarji.com">Contact</a></nav><p>© 2026 Parth Darji</p></div></footer>
+<footer class="foot"><div class="wrap"><nav><a href="/#apps">Apps</a><a href="/tools/">Free tools</a><a href="/tools/nanny-tax-calculator">Nanny tax calculator</a><a href="/about">About</a><a href="/nannybook/privacy">Privacy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple standard EULA)</a><a href="mailto:support@parthdarji.com">Contact</a></nav><p>Made by <a href="/">Parth Darji</a>, an independent developer. Nannybook doesn't file taxes or pay your worker for you, and it isn't tax advice.</p></div></footer>
 </body>
 </html>

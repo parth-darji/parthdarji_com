@@ -6,7 +6,7 @@
 <title>Do I Owe Nanny Tax? 2026 and 2027 Checker</title>
 <meta name="description" content="Answer four questions to see if you owe 2026 or 2027 nanny tax (Social Security, Medicare, FUTA) for a nanny, babysitter, housekeeper or caregiver, based on…">
 <link rel="canonical" href="https://parthdarji.com/tools/do-i-owe-nanny-tax">
-
+<meta name="apple-itunes-app" content="app-id=6842802757">
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
@@ -116,32 +116,12 @@
 <fieldset class="q"><legend>4. Anything else true?</legend><label><input type="radio" name="q4" value="none"> None of these</label><label><input type="radio" name="q4" value="q1000"> I pay household workers $1,000+ in some quarter</label><label><input type="radio" name="q4" value="minor"> They are under 18 and it isn’t their main job</label></fieldset>
 <div id="res" aria-live="polite"></div>
 </form>
+<aside class="promo appcard"><img src="/images/home/nannybook-icon.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Nannybook</strong> · Close to the line? Nannybook adds up each payday and shows how near you are to owing nanny tax.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6842802757?pt=128719990&amp;ct=tools-do-i-owe-nanny-tax&amp;mt=8">Get Nannybook for iPhone</a> <a class="how" href="/nannybook/">See how it works</a></div></aside>
 <div class="tldr"><strong>In short</strong>You likely owe nanny tax if a household worker is your employee (you control what they do and how) and you pay them $3,000 or more in cash in 2026 ($3,100 or more in 2027), or $1,000 or more in any quarter for FUTA. Family members and most under-18s are exceptions.</div>
 <h2>Who counts as a household employee</h2>
 <p>Nannies, babysitters, housekeepers, caregivers, private nurses, cooks and drivers who work in or around your home can be household employees. What matters is control: if you decide what and how, they're usually your employee, even if part-time.</p>
 <h2>If you owe it</h2>
 <p>Estimate the amounts with the <a href="/tools/nanny-tax-calculator">nanny tax calculator</a>, then follow the <a href="/tools/nanny-w2-schedule-h-guide">W-2 and Schedule H guide</a>.</p>
-<form class="tool" id="wl" style="margin-top:22px" novalidate>
-  <p style="margin:0 0 6px"><strong>Paying a nanny or caregiver?</strong> I'm building a small, private iPhone app that logs hours and pay, shows the nanny tax as you go, makes pay stubs, and has your W-2 and Schedule H numbers ready in January. Leave your email and I'll send you <strong>one email when it's ready</strong>. No spam, no sharing.</p>
-  <div class="row"><div class="field"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" required placeholder="you@example.com"></div></div>
-  <input type="text" name="website" id="wl-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-  <button class="btn" type="submit">Tell me when it's ready</button>
-  <p class="fine" id="wl-msg" aria-live="polite" style="margin-top:10px">Used only for that launch email. To be removed, write to support@parthdarji.com. <a href="/tools/privacy">Privacy</a></p>
-</form>
-<script>
-(function () {
-  var f = document.getElementById('wl'), m = document.getElementById('wl-msg'), e = document.getElementById('wl-email');
-  f.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    if (!e.checkValidity() || !e.value) { m.textContent = 'Please enter a valid email address.'; e.focus(); return; }
-    var b = f.querySelector('button'); b.disabled = true; m.textContent = 'Saving\u2026';
-    fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: e.value, list: 'nanny-app', website: document.getElementById('wl-web').value }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function (j) { if (j.ok) { f.innerHTML = '<p style="margin:0"><strong>Thanks, you\u2019re on the list.</strong> I\u2019ll email you once, when the app is ready.</p>'; } else { m.textContent = j.error || 'Something went wrong. Please try again.'; b.disabled = false; } })
-      .catch(function () { m.textContent = 'Couldn\u2019t connect. Please try again.'; b.disabled = false; });
-  });
-})();
-</script>
 
 <h2>Questions</h2>
 <details><summary>Is a babysitter a household employee?</summary><p>Often yes, if you control the work. But wages paid to someone under 18 at any time in the year don't count for Social Security and Medicare unless household work is their main job.</p></details>
