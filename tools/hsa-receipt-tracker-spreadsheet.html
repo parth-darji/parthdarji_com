@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HSA Receipt Tracker Spreadsheet: Free for Excel and Sheets</title>
+<meta name="description" content="Free HSA receipt tracker for Excel and Google Sheets. See what you can still take from your HSA, which receipts are missing, and your Form 8889 total.">
+<link rel="canonical" href="https://parthdarji.com/tools/hsa-receipt-tracker-spreadsheet">
+
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free HSA receipt tracker spreadsheet">
+<meta property="og:description" content="Free HSA receipt tracker for Excel and Google Sheets. See what you can still take from your HSA, which receipts are missing, and your Form 8889 total.">
+<meta property="og:url" content="https://parthdarji.com/tools/hsa-receipt-tracker-spreadsheet">
+<meta property="og:image" content="https://parthdarji.com/images/og/tools-hsa-receipt-tracker-spreadsheet.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=22">
+<style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
+<link rel="manifest" href="/tools/manifest.webmanifest">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "name": "Free HSA receipt tracker spreadsheet",
+   "description": "Free HSA receipt tracker for Excel and Google Sheets. See what you can still take from your HSA, which receipts are missing, and your Form 8889 total.",
+   "url": "https://parthdarji.com/tools/hsa-receipt-tracker-spreadsheet",
+   "inLanguage": "en-US",
+   "author": {
+    "@type": "Person",
+    "name": "Parth Darji",
+    "url": "https://parthdarji.com/about"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is the HSA spreadsheet really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It is an Excel file with no email form and no locked cells. You can change anything in it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work in Google Sheets?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Upload the file to Google Drive and open it with Google Sheets. The formulas are standard ones that both programs have."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long should I keep HSA receipts?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Keep each receipt until you have taken the money from your HSA, and then as long as you keep the tax return for that year. For most people that is at least three years after filing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I pay myself back for an old medical bill?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if the care came after your HSA was opened, nobody else paid it back, and you didn't deduct it. The IRS sets no time limit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which year does an HSA withdrawal count for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The year the money left the HSA. Care from December 2026 that you pay from your HSA in January 2027 goes on the 2027 Form 8889."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tools",
+     "item": "https://parthdarji.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Free HSA receipt tracker spreadsheet",
+     "item": "https://parthdarji.com/tools/hsa-receipt-tracker-spreadsheet"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<article class="article read">
+<div class="crumbs"><a href="/tools/">Free tools</a></div>
+<h1>Free HSA receipt tracker spreadsheet</h1>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 30, 2026</p>
+<div class="tldr"><strong>In short</strong>Log each medical bill once. The file shows <strong>how much you can still take from your HSA</strong>, which lines miss a receipt or a date, and the yearly total for Form 8889. It works in Excel and Google Sheets, and you can keep one file for all your years.</div>
+<p><a class="btn" href="/downloads/hsa-receipt-tracker.xlsx" download>Download the spreadsheet</a></p>
+<p class="fine">Excel file, free, no email needed. For Google Sheets, upload it to Google Drive and open it there.</p>
+<h2>What it looks like filled in</h2>
+<p>An example with made-up names, for an HSA opened on June 1, 2025. The file works out the amount you can still take and the Check text by itself.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th>Bill</th><th>You can still take</th><th>Check</th><th>What you paid</th></tr></thead>
+<tbody>
+<tr><td>Maple Street Clinic, 3/10/2025</td><td>$0.00</td><td>Before your HSA: does not count</td><td>$120.00</td></tr>
+<tr><td>Harbor Pharmacy, 5/4/2026</td><td>$0.00</td><td>OK</td><td>$45.50, HSA card</td></tr>
+<tr><td>Lakeside Dental, 6/1/2026</td><td>$550.00</td><td>OK</td><td>$900.00, insurance paid back $350.00</td></tr>
+<tr><td>City Lab, 12/20/2026</td><td>$0.00</td><td>Save the receipt</td><td>$80.00, HSA card in January</td></tr>
+</tbody></table></div>
+<p>The real file also has columns for the date, who it was for, what it was for, where you saved the receipt, and how much left your HSA and when.</p>
+<aside class="promo appcard"><img src="/images/apps/shoeboxhsa-192-3.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>ShoeboxHSA</strong> · Snap the receipt instead of typing it. The app keeps the picture with the amount and tracks what you can still take. Free for your first 15 receipts.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6813872704?pt=128719990&amp;ct=tools-hsa-receipt-tracker-spreadsheet&amp;mt=8">Get ShoeboxHSA for iPhone</a> <a class="how" href="/shoeboxhsa/">See how it works</a></div></aside>
+<h2>How to use it</h2>
+<ol>
+<li><strong>Type the date your HSA was opened</strong> on the first sheet. Care from before that date doesn&rsquo;t count. If you moved your HSA from another provider, use the date of the first one.</li>
+<li><strong>Add one line for each bill</strong> on the Receipts sheet. Use the date of the care, not the date of the bill. If insurance or anyone else paid some of it back, type that too.</li>
+<li><strong>Paid with your HSA card?</strong> Type the amount under &ldquo;Money from your HSA&rdquo; with the date. <strong>Paid with your own money?</strong> Leave it empty. The amount stays under &ldquo;You can still take&rdquo; until you pay yourself back.</li>
+<li><strong>Save a picture of the receipt</strong> and write the file name on the line. A name like <em>2026-06-01 Lakeside Dental 900.pdf</em> is easy to find years later.</li>
+</ol>
+<p>There&rsquo;s room for 1,000 bills. That is the point of the <a href="/hsa/shoebox-strategy">shoebox strategy</a>: pay now, let the HSA grow, and take the money years later. There is no deadline, as long as the care came after you opened the HSA and you still have the receipt.</p>
+<h2>The number for your tax return</h2>
+<p>If money left your HSA, you file Form 8889. Two lines matter here:</p>
+<ul>
+<li><strong>Line 14a:</strong> everything that came out in the year. It is in box 1 of <a href="/hsa/1099-sa-and-5498-sa">Form 1099-SA</a>.</li>
+<li><strong>Line 15:</strong> the part that paid for medical bills. The &ldquo;By tax year&rdquo; sheet adds this up.</li>
+</ul>
+<p>The year is the one when the money <strong>left the HSA</strong>, not the year of the care. In the example, the December 2026 lab test was paid in January 2027, so it counts for 2027. Type box 1 next to the sheet&rsquo;s total and it shows how many dollars have no receipt line yet. Fix the lines marked in the Check column first. A rollover, or extra money you put in and took back, is also in box 1 but needs no receipt. See the <a href="/hsa/form-8889">Form 8889 guide</a>.</p>
+<h2>What the IRS wants you to keep</h2>
+<p>Your records should show three things:</p>
+<ul>
+<li>the HSA money paid only for qualified medical expenses,</li>
+<li>nobody else had already paid or paid back those bills,</li>
+<li>you didn&rsquo;t also take them as an itemized deduction in any year.</li>
+</ul>
+<p>You don&rsquo;t send the records with your return. A spreadsheet line alone isn&rsquo;t proof, so keep the receipt too: <a href="/hsa/what-receipts-to-keep">what a receipt must show</a>. Not sure if a cost counts? <a href="/hsa/eligible-expenses">Look it up here</a>.</p>
+<h2>Spreadsheet or app?</h2>
+<p>If you have a few bills a year, the spreadsheet is enough. Its weak point is that the receipts live somewhere else, so files and lines can drift apart. ShoeboxHSA (I make it) keeps the picture and the amount together on your iPhone and can put it all in one PDF. It doesn&rsquo;t import this file. Here is a <a href="/hsa/how-to-track-hsa-receipts">comparison of five ways</a>, including the free ones.</p>
+<h2>Questions</h2>
+<details><summary>Is the HSA spreadsheet really free?</summary><p>Yes. It is an Excel file with no email form and no locked cells. You can change anything in it.</p></details>
+<details><summary>Does it work in Google Sheets?</summary><p>Yes. Upload the file to Google Drive and open it with Google Sheets. The formulas are standard ones that both programs have.</p></details>
+<details><summary>How long should I keep HSA receipts?</summary><p>Keep each receipt until you have taken the money from your HSA, and then as long as you keep the tax return for that year. For most people that is at least three years after filing.</p></details>
+<details><summary>Can I pay myself back for an old medical bill?</summary><p>Yes, if the care came after your HSA was opened, nobody else paid it back, and you didn't deduct it. The IRS sets no time limit.</p></details>
+<details><summary>Which year does an HSA withdrawal count for?</summary><p>The year the money left the HSA. Care from December 2026 that you pay from your HSA in January 2027 goes on the 2027 Form 8889.</p></details>
+<h2>Sources</h2><ul><li><a href="https://www.irs.gov/publications/p969" rel="noopener">IRS Publication 969: Health savings accounts</a> (records to keep, care before the HSA was opened)</li><li><a href="https://www.irs.gov/instructions/i8889" rel="noopener">IRS: Instructions for Form 8889</a> (lines 14a and 15)</li><li><a href="https://www.irs.gov/irb/2004-33_IRB" rel="noopener">IRS Notice 2004-50</a> (question 39: no time limit)</li><li><a href="https://www.irs.gov/publications/p502" rel="noopener">IRS Publication 502: Medical expenses</a></li></ul><p class="fine">Checked December 30, 2026.</p>
+<p class="note">General information, not tax advice. Your situation may differ; check with a tax professional.</p><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
+<h2>Related free tools</h2>
+<div class="cards"><a class="card" href="/tools/fsa-use-it-or-lose-it-calculator"><h3>FSA use it or lose it calculator</h3><p>How much FSA money you could lose, and what to buy before the deadline.</p></a><a class="card" href="/tools/cobra-cost-calculator"><h3>COBRA cost calculator</h3><p>What COBRA costs a month: from your W-2, pay stub or state average, with the deadlines.</p></a><a class="card" href="/tools/coinsurance-calculator"><h3>Coinsurance and out-of-pocket calculator</h3><p>What you'll pay on a medical bill after deductible and coinsurance.</p></a><a class="card" href="/tools/medicare-irmaa-calculator"><h3>Medicare IRMAA calculator 2027</h3><p>Your 2027 or 2026 Part B and Part D premiums by income.</p></a></div>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav>
+      <a href="/tools/">All free tools</a>
+      <a href="/#apps">Apps</a>
+      <a href="/hsa/">HSA guides</a>
+      <a href="/tools/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/about">About</a>
+      <a href="mailto:support@parthdarji.com">Contact</a>
+    </nav>
+    <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
+  </div>
+</footer>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/tools/sw.js', { scope: '/tools/' }).catch(function () {}); }); }
+(function () { var s = location.pathname.split('/').filter(Boolean); if (s[0] !== 'tools' || !s[1]) return;
+  try { var k = 'pd-recent-tools', r = JSON.parse(localStorage.getItem(k) || '[]').filter(function (x) { return x !== s[1]; }); r.unshift(s[1]); localStorage.setItem(k, JSON.stringify(r.slice(0, 6))); } catch (e) {} })();
+</script>
+</body>
+</html>
