@@ -79,6 +79,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://parthdarji.com/hsa/hsa-mistaken-distribution</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://parthdarji.com/hsa/eob-explained</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -122,7 +128,7 @@
   </url>
   <url>
     <loc>https://parthdarji.com/hsa/hsa-withdrawal-penalty-calculator</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://parthdarji.com/hsa/triple-tax-advantage</loc>
