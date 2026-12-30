@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>1099 Tax Calculator 2026-2027: Deductions, Take-Home, Refund</title>
-<meta name="description" content="Free 1099 tax calculator with deductions: your self-employment and federal income tax for 2026 or 2027, take-home pay, and your refund or what you still owe.">
+<title>1099 Tax Calculator 2026: Federal + State, Deductions, Refund</title>
+<meta name="description" content="Free 1099 tax calculator, federal and state: self-employment tax, income tax in all 50 states, deductions, take-home pay, and your refund or what you still…">
 <link rel="canonical" href="https://parthdarji.com/tools/1099-tax-calculator">
 <link rel="alternate" hreflang="en" href="https://parthdarji.com/tools/1099-tax-calculator">
 <link rel="alternate" hreflang="es" href="https://parthdarji.com/tools/calculadora-impuestos-1099">
@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="1099 tax calculator 2026 and 2027">
-<meta property="og:description" content="Free 1099 tax calculator with deductions: your self-employment and federal income tax for 2026 or 2027, take-home pay, and your refund or what you still owe.">
+<meta property="og:title" content="1099 tax calculator 2026: federal and state">
+<meta property="og:description" content="Free 1099 tax calculator, federal and state: self-employment tax, income tax in all 50 states, deductions, take-home pay, and your refund or what you still…">
 <meta property="og:url" content="https://parthdarji.com/tools/1099-tax-calculator">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-1099-tax-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -40,8 +40,8 @@
  "@graph": [
   {
    "@type": "WebApplication",
-   "name": "1099 tax calculator 2026 and 2027",
-   "description": "Free 1099 tax calculator with deductions: your self-employment and federal income tax for 2026 or 2027, take-home pay, and your refund or what you still owe.",
+   "name": "1099 tax calculator 2026: federal and state",
+   "description": "Free 1099 tax calculator, federal and state: self-employment tax, income tax in all 50 states, deductions, take-home pay, and your refund or what you still\u2026",
    "url": "https://parthdarji.com/tools/1099-tax-calculator",
    "inLanguage": "en-US",
    "author": {
@@ -60,6 +60,22 @@
   {
    "@type": "FAQPage",
    "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does this 1099 calculator include state tax?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Pick your state and it adds the 2026 state income tax for all 50 states and Washington, DC, with that state's deduction and brackets. City and county taxes are not included."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which states have no income tax on 1099 income?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming have no state income tax on earnings. In Ohio most freelancers also owe none, because the first $250,000 of business income is deducted. Federal tax still applies everywhere."
+     }
+    },
     {
      "@type": "Question",
      "name": "How do I calculate my take-home pay on a 1099?",
@@ -130,7 +146,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "1099 tax calculator 2026 and 2027",
+     "name": "1099 tax calculator 2026: federal and state",
      "item": "https://parthdarji.com/tools/1099-tax-calculator"
     }
    ]
@@ -148,8 +164,8 @@
 <main class="wrap" id="main">
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
-<h1>1099 tax calculator 2026 and 2027</h1>
-<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 29, 2026</p>
+<h1>1099 tax calculator 2026: federal and state</h1>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 30, 2026</p>
 <p class="fine"><a href="/tools/calculadora-impuestos-1099" hreflang="es" lang="es">Usa esta calculadora en español</a></p>
 
 <style>.breakdown td:last-child{text-align:right;white-space:nowrap}.breakdown tr.total td{font-weight:700}.breakdown tr.past td{color:var(--muted)}label.check{display:flex;gap:10px;align-items:center;font-weight:500;cursor:pointer;min-height:44px}label.check input{width:20px;height:20px;flex:none}</style>
@@ -159,17 +175,19 @@
     <div class="field"><label for="gross">1099 income for the year ($)</label><input id="gross" type="number" min="0" step="1000" value="85000" inputmode="decimal"></div>
     <div class="field"><label for="exp">Business expenses ($)</label><input id="exp" type="number" min="0" step="500" value="9000" inputmode="decimal"></div>
     <div class="field"><label for="fs">Filing status</label><select id="fs"><option value="s">Single</option><option value="j">Married filing jointly</option><option value="h">Head of household</option></select></div>
+    <div class="field"><label for="state">State</label><select id="state"><option value="">Choose your state</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option value="x">Other: type a rate</option></select></div>
+    <div class="field" id="stbox" hidden><label for="st">State income tax rate (%)</label><input id="st" type="number" min="0" max="15" step="0.1" value="0" inputmode="decimal"></div>
   </div>
-  <details class="more"><summary>More options: other deductions, W-2 wages, state tax</summary><div class="row">
+  <details class="more"><summary>More options: other deductions, W-2 wages</summary><div class="row">
     <div class="field"><label for="adj">Health insurance and retirement deductions ($)</label><input id="adj" type="number" min="0" step="500" value="0" inputmode="decimal"></div>
     <div class="field"><label for="wages">W-2 wages, if any ($)</label><input id="wages" type="number" min="0" step="1000" value="0" inputmode="decimal"></div>
-    <div class="field"><label for="st">State income tax rate (%)</label><input id="st" type="number" min="0" max="15" step="0.1" value="0" inputmode="decimal"></div>
     <div class="field"><label class="check"><input id="qbi" type="checkbox" checked> Include the 20% business income (QBI) deduction. Most sole proprietors qualify.</label></div>
   </div></details>
   <p class="fine" style="margin:6px 0 2px">Set aside from your 1099 income</p>
   <div class="big-number" id="pct" aria-live="polite">0%</div>
   <p class="fine" id="sum"></p>
   <table class="breakdown" aria-label="Tax breakdown"><tbody id="rows"></tbody></table>
+  <p class="fine" id="sn" style="min-height:1.6em">Pick your state to add its income tax.</p>
   <h2 id="refund" style="font-size:19px;margin:24px 0 4px">Refund, or still to pay?</h2>
   <p class="fine">Add the federal tax you have already paid for this year. Have a W-2 job too? Put those wages under More options.</p>
   <div class="row">
@@ -179,11 +197,20 @@
   <table class="breakdown" aria-label="Refund or amount due" aria-live="polite"><tbody id="rf"></tbody></table>
 </div>
 <aside class="promo appcard"><img src="/images/apps/aheadly-192-2.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Aheadly</strong> · Want a reminder before each due date? See what to set aside from every payment and what to send the IRS. Pro adds reminders before each quarterly deadline.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-1099-tax-calculator&amp;mt=8">Get Aheadly for iPhone</a> <a class="how" href="/aheadly/">See how it works</a></div></aside>
-<div class="tldr"><strong>In short</strong>When you're paid on a 1099, no tax is taken out. You owe <strong>self-employment tax</strong> (15.3% on 92.35% of your profit, for Social Security and Medicare) plus <strong>income tax</strong>. Enter your income and deductions to see your tax, your take-home pay and the share of each payment to set aside. Add what you've already paid to see a refund or what you still owe.</div>
-<p class="note">An estimate using the IRS brackets and standard deduction for the year you pick, and the Social Security wage base ($184,500 in 2026, $192,300 in 2027). It doesn't include tax credits (such as the child tax credit), itemized deductions, penalties or local taxes, so your real refund can differ. The QBI deduction assumes a business without employees: for 2026 it shrinks above $201,750 of taxable income ($403,500 joint) and ends at $276,750 ($553,500 joint). Not tax advice.</p>
+<div class="tldr"><strong>In short</strong>When you're paid on a 1099, no tax is taken out. You owe <strong>self-employment tax</strong> (15.3% on 92.35% of your profit, for Social Security and Medicare) plus federal <strong>income tax</strong> and, in most states, state income tax. Enter your income, deductions and state to see your tax, your take-home pay and the share of each payment to set aside. Add what you've already paid to see a refund or what you still owe.</div>
+<p class="note">An estimate using the IRS brackets and standard deduction for the year you pick, and the Social Security wage base ($184,500 in 2026, $192,300 in 2027). It doesn't include tax credits (such as the child tax credit), itemized deductions, penalties or city and county taxes, so your real result can differ. State tax uses each state's 2026 rates, brackets, standard deduction and personal exemption, also when you pick 2027; head of household uses the state's single brackets. The QBI deduction assumes a business without employees: for 2026 it shrinks above $201,750 of taxable income ($403,500 joint) and ends at $276,750 ($553,500 joint). Not tax advice.</p>
 <h2>How much tax on 1099 income? Examples</h2>
 <p>Single filer, tax year 2026, no expenses, no other income and no state tax. Includes the standard deduction and the QBI deduction. Business expenses lower these numbers further.</p>
 <style>.ex th,.ex td{padding-left:8px;padding-right:8px}</style><div style="overflow-x:auto"><table class="breakdown ex"><thead><tr><th>Income</th><th>Total tax</th><th>Set aside</th><th>Take-home</th></tr></thead><tbody><tr><td>$25,000</td><td>$4,103</td><td>16%</td><td>$20,897</td></tr><tr><td>$50,000</td><td>$9,732</td><td>19%</td><td>$40,268</td></tr><tr><td>$75,000</td><td>$15,495</td><td>21%</td><td>$59,505</td></tr><tr><td>$100,000</td><td>$22,365</td><td>22%</td><td>$77,635</td></tr><tr><td>$150,000</td><td>$37,608</td><td>25%</td><td>$112,392</td></tr></tbody></table></div>
+<h2 id="states">1099 tax by state</h2>
+<p>Single filer, $75,000 of profit, tax year 2026, no other income. The last column is the share of your profit to set aside for the IRS and the state together.</p>
+<style>.st4 th:nth-child(n+2),.st4 td:nth-child(n+2){text-align:right}</style><div style="overflow-x:auto"><table class="breakdown ex st4"><thead><tr><th scope="col">State</th><th scope="col">State tax</th><th scope="col">Of profit</th><th scope="col">Set aside</th></tr></thead><tbody><tr><td>Alabama</td><td>$3,000</td><td>4.0%</td><td>25%</td></tr><tr><td>Alaska</td><td>$0</td><td>0.0%</td><td>21%</td></tr><tr><td>Arizona</td><td>$1,349</td><td>1.8%</td><td>22%</td></tr><tr><td>Arkansas</td><td>$2,091</td><td>2.8%</td><td>23%</td></tr><tr><td><a href="/tools/california-1099-tax-calculator">California</a></td><td>$2,241</td><td>3.0%</td><td>24%</td></tr><tr><td>Colorado</td><td>$1,887</td><td>2.5%</td><td>23%</td></tr><tr><td>Connecticut</td><td>$3,150</td><td>4.2%</td><td>25%</td></tr><tr><td>Delaware</td><td>$3,259</td><td>4.3%</td><td>25%</td></tr><tr><td>District of Columbia</td><td>$3,156</td><td>4.2%</td><td>25%</td></tr><tr><td><a href="/tools/1099-taxes-florida">Florida</a></td><td>$0</td><td>0.0%</td><td>21%</td></tr><tr><td>Georgia</td><td>$2,730</td><td>3.6%</td><td>24%</td></tr><tr><td>Hawaii</td><td>$3,494</td><td>4.7%</td><td>25%</td></tr><tr><td>Idaho</td><td>$2,018</td><td>2.7%</td><td>23%</td></tr><tr><td>Illinois</td><td>$3,305</td><td>4.4%</td><td>25%</td></tr><tr><td>Indiana</td><td>$2,027</td><td>2.7%</td><td>23%</td></tr><tr><td>Iowa</td><td>$1,589</td><td>2.1%</td><td>23%</td></tr><tr><td>Kansas</td><td>$3,090</td><td>4.1%</td><td>25%</td></tr><tr><td>Kentucky</td><td>$2,322</td><td>3.1%</td><td>24%</td></tr><tr><td>Louisiana</td><td>$1,705</td><td>2.3%</td><td>23%</td></tr><tr><td>Maine</td><td>$3,027</td><td>4.0%</td><td>25%</td></tr><tr><td>Maryland</td><td>$2,947</td><td>3.9%</td><td>25%</td></tr><tr><td>Massachusetts</td><td>$3,430</td><td>4.6%</td><td>25%</td></tr><tr><td>Michigan</td><td>$2,712</td><td>3.6%</td><td>24%</td></tr><tr><td>Minnesota</td><td>$3,216</td><td>4.3%</td><td>25%</td></tr><tr><td>Mississippi</td><td>$2,056</td><td>2.7%</td><td>23%</td></tr><tr><td>Missouri</td><td>$1,599</td><td>2.1%</td><td>23%</td></tr><tr><td>Montana</td><td>$2,577</td><td>3.4%</td><td>24%</td></tr><tr><td>Nebraska</td><td>$2,292</td><td>3.1%</td><td>24%</td></tr><tr><td><a href="/tools/1099-taxes-nevada">Nevada</a></td><td>$0</td><td>0.0%</td><td>21%</td></tr><tr><td>New Hampshire</td><td>$0</td><td>0.0%</td><td>21%</td></tr><tr><td>New Jersey</td><td>$2,598</td><td>3.5%</td><td>24%</td></tr><tr><td>New Mexico</td><td>$2,110</td><td>2.8%</td><td>23%</td></tr><tr><td>New York</td><td>$3,167</td><td>4.2%</td><td>25%</td></tr><tr><td>North Carolina</td><td>$2,272</td><td>3.0%</td><td>24%</td></tr><tr><td>North Dakota</td><td>$0</td><td>0.0%</td><td>21%</td></tr><tr><td>Ohio</td><td>$0</td><td>0.0%</td><td>21%</td></tr><tr><td>Oklahoma</td><td>$2,591</td><td>3.5%</td><td>24%</td></tr><tr><td>Oregon</td><td>$4,837</td><td>6.4%</td><td>27%</td></tr><tr><td>Pennsylvania</td><td>$2,302</td><td>3.1%</td><td>24%</td></tr><tr><td>Rhode Island</td><td>$1,997</td><td>2.7%</td><td>23%</td></tr><tr><td>South Carolina</td><td>$2,306</td><td>3.1%</td><td>24%</td></tr><tr><td>South Dakota</td><td>$0</td><td>0.0%</td><td>21%</td></tr><tr><td><a href="/tools/1099-taxes-tennessee">Tennessee</a></td><td>$0</td><td>0.0%</td><td>21%</td></tr><tr><td><a href="/tools/1099-taxes-texas">Texas</a></td><td>$0</td><td>0.0%</td><td>21%</td></tr><tr><td>Utah</td><td>$2,805</td><td>3.7%</td><td>24%</td></tr><tr><td>Vermont</td><td>$2,140</td><td>2.9%</td><td>24%</td></tr><tr><td>Virginia</td><td>$3,194</td><td>4.3%</td><td>25%</td></tr><tr><td>Washington</td><td>$0</td><td>0.0%</td><td>21%</td></tr><tr><td>West Virginia</td><td>$2,303</td><td>3.1%</td><td>24%</td></tr><tr><td>Wisconsin</td><td>$2,629</td><td>3.5%</td><td>24%</td></tr><tr><td>Wyoming</td><td>$0</td><td>0.0%</td><td>21%</td></tr></tbody></table></div>
+<p>Three things surprise people here:</p>
+<ul>
+<li><strong>Ohio</strong> takes nothing from most freelancers. The first $250,000 of business income, Schedule C profit included, is deducted on the state return.</li>
+<li><strong>Five states cut their rates in the middle of 2026</strong>, back to January 1: Arkansas (top rate 3.7%), Georgia (4.99%), South Carolina (1.99% and 5.21%), Utah (4.45%) and West Virginia (top rate 4.58%). An older rate table shows too much tax.</li>
+<li><strong>Your county or city may tax you too</strong>, for example in Maryland, Indiana, Ohio, Pennsylvania and New York City. Those taxes are not in the table.</li>
+</ul>
 <h2>Can you get a refund on 1099 income?</h2>
 <p>Yes, if you paid in more than you owe. No one withholds tax from most 1099 payments, so a refund usually comes from one of three places:</p>
 <ul>
@@ -211,14 +238,17 @@
 <li>Income minus business expenses is your profit.</li>
 <li>Self-employment tax is 15.3% of 92.35% of that profit (the Social Security part stops at $184,500 in 2026 and $192,300 in 2027).</li>
 <li>Income tax uses that year's brackets after half of the self-employment tax, your other deductions, the QBI deduction and the standard deduction (for 2026: $16,100 single, $32,200 joint, $24,150 head of household).</li>
+<li>State tax starts from your profit minus half of the self-employment tax (New Jersey, Pennsylvania and Massachusetts don't take that half off), then uses the state's own deduction, exemption and brackets.</li>
 <li>Take-home pay is your profit minus all of that tax.</li>
 <li>Refund or amount due is your federal tax for the year minus what was withheld and what you already paid.</li>
 </ol>
 <p>The next federal estimated payment, for income earned <span id="nx">September to December 2026</span>, is due <strong id="nd">January 15, 2027</strong>.</p>
 <script>(function () { var n = new Date(), d = n < new Date(2027, 0, 16) ? null : [[4, 15, 'April 15, 2027', 'January to March 2027'], [6, 15, 'June 15, 2027', 'April and May 2027'], [9, 15, 'September 15, 2027', 'June to August 2027'], [13, 18, 'January 18, 2028', 'September to December 2027']].find(function (x) { return n < new Date(2027, x[0] - 1, x[1] + 1); }); if (d) { document.getElementById('nx').textContent = d[3]; document.getElementById('nd').textContent = d[2]; } })();</script>
-<p>In California? The <a href="/tools/california-1099-tax-calculator">California 1099 tax calculator</a> adds the state tax and its own payment dates.</p>
+<p>In California? The <a href="/tools/california-1099-tax-calculator">California 1099 tax calculator</a> also gives the state's own payment dates.</p>
 <p>Next: see what to pay each quarter and when, with the <a href="/tools/quarterly-estimated-tax-calculator">quarterly estimated tax calculator</a>. Setting your rate? Try the <a href="/tools/freelance-rate-calculator">freelance rate calculator</a>.</p>
 <p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p><h2>Questions</h2>
+<details><summary>Does this 1099 calculator include state tax?</summary><p>Yes. Pick your state and it adds the 2026 state income tax for all 50 states and Washington, DC, with that state's deduction and brackets. City and county taxes are not included.</p></details>
+<details><summary>Which states have no income tax on 1099 income?</summary><p>Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming have no state income tax on earnings. In Ohio most freelancers also owe none, because the first $250,000 of business income is deducted. Federal tax still applies everywhere.</p></details>
 <details><summary>How do I calculate my take-home pay on a 1099?</summary><p>Subtract business expenses from your 1099 income, then subtract self-employment tax, federal income tax and any state tax. For example, a single filer with $50,000 of 1099 income, no expenses and no state tax, using the standard and QBI deductions, keeps about $40,268 in 2026.</p></details>
 <details><summary>Will I get a refund if I have 1099 income?</summary><p>Only if you paid in more than your tax for the year, through W-2 withholding, estimated payments or refundable credits. Clients usually withhold nothing from 1099 pay, so many freelancers owe money when they file.</p></details>
 <details><summary>How much should I set aside for taxes on 1099 income?</summary><p>Many people start at 25-30% of each payment, but it depends on your profit, filing status, other income and state. Self-employment tax alone is about 14.1% of profit (15.3% on 92.35% of it); income tax comes on top.</p></details>
@@ -226,7 +256,7 @@
 <details><summary>Can I take the QBI deduction on 1099 income?</summary><p>Usually yes. The IRS lets sole proprietors deduct up to 20% of qualified business income, with or without itemizing. For 2026 it starts to shrink above $201,750 of taxable income ($403,500 joint) if you have no employees. It lowers income tax, not self-employment tax.</p></details>
 <details><summary>Do I pay taxes on 1099 income if I made less than $400?</summary><p>You don't owe self-employment tax if your net earnings from self-employment are under $400, but the income may still be subject to income tax.</p></details>
 <details><summary>Are business expenses deducted before tax?</summary><p>Yes. Self-employment tax and income tax are based on your profit: 1099 income minus ordinary and necessary business expenses.</p></details>
-<h2>Sources</h2><ul><li><a href="https://www.irs.gov/taxtopics/tc554" rel="noopener">IRS Topic 554: Self-employment tax</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS Rev. Proc. 2025-32: 2026 brackets, standard deduction and QBI limits</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener">IRS Rev. Proc. 2026-35: the same figures for 2027</a></li><li><a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">Social Security Administration: wage base</a></li><li><a href="https://www.irs.gov/newsroom/qualified-business-income-deduction" rel="noopener">IRS: Qualified business income deduction</a></li><li><a href="https://www.irs.gov/faqs/estimated-tax/individuals/individuals-2" rel="noopener">IRS: Estimated tax due dates</a></li></ul><p class="fine">Checked December 29, 2026.</p>
+<h2>Sources</h2><ul><li><a href="https://www.irs.gov/taxtopics/tc554" rel="noopener">IRS Topic 554: Self-employment tax</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS Rev. Proc. 2025-32: 2026 brackets, standard deduction and QBI limits</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener">IRS Rev. Proc. 2026-35: the same figures for 2027</a></li><li><a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">Social Security Administration: wage base</a></li><li><a href="https://www.irs.gov/newsroom/qualified-business-income-deduction" rel="noopener">IRS: Qualified business income deduction</a></li><li><a href="https://www.irs.gov/faqs/estimated-tax/individuals/individuals-2" rel="noopener">IRS: Estimated tax due dates</a></li><li><a href="https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/" rel="noopener">Tax Foundation: 2026 state income tax rates and brackets (February 2026), updated here with the later changes below</a></li><li><a href="https://dor.sc.gov/tax/individual-income" rel="noopener">South Carolina Department of Revenue: 2026 rates</a></li><li><a href="https://gov.georgia.gov/press-releases/2026-05-11/gov-kemp-signs-legislation-lowering-taxes-and-supporting-economic-growth" rel="noopener">Georgia: 4.99% for 2026</a></li><li><a href="https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx" rel="noopener">West Virginia Tax Division: 2026 rates</a></li><li><a href="https://taxnews.ey.com/news/2026-0913" rel="noopener">EY: Utah 4.45% for 2026</a></li><li><a href="https://taxnews.ey.com/news/2026-1239-arkansas-law-lowers-top-individual-income-tax-rate-retroactive-to-january-1-2026" rel="noopener">EY: Arkansas 3.7% for 2026</a></li><li><a href="https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/itbus.pdf" rel="noopener">Ohio Schedule of Business Income: $250,000 deduction</a></li><li><a href="https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf" rel="noopener">New York: 2026 estimated tax instructions</a></li></ul><p class="fine">Checked December 30, 2026.</p>
 <script>
 (function () {
   var YEARS = {"2026":{"s":[12400,50400,105700,201775,256225,640600],"j":[24800,100800,211400,403550,512450,768700],"h":[17700,67450,105700,201750,256200,640600],"std":{"s":16100,"j":32200,"h":24150},"cap":184500,"q":201750,"qj":403500,"qmin":400,"qinc":1000},"2027":{"s":[12800,52025,109125,208325,264550,661375],"j":[25600,104050,218250,416650,529100,793650],"h":[18250,69650,109100,208300,264550,661350],"std":{"s":16600,"j":33200,"h":24925},"cap":192300,"q":208300,"qj":416600,"qmin":415,"qinc":1030}}, RATES = [0.1, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
@@ -243,31 +273,70 @@
       if (q >= y.qinc) qbi = Math.min(Math.max(qbi, y.qmin), ti);
     }
     var all = incomeTax(Math.max(0, ti - qbi), y, fs);
-    return { ss: ss, med: med, se: se, addl: addl, qbi: qbi, inc: all - incomeTax(Math.max(0, w - y.std[fs]), y, fs), year: all + se + addl + Math.max(0, w - thr) * 0.009 };
+    return { ss: ss, med: med, se: se, addl: addl, qbi: qbi, inc: all - incomeTax(Math.max(0, w - y.std[fs]), y, fs), year: all + se + addl + Math.max(0, w - thr) * 0.009, tax: all, tax0: incomeTax(Math.max(0, w - y.std[fs]), y, fs), adj: adj };
   }
-  var W = {"sum": "About {total} for the year, or {quarter} a quarter. Take-home pay after expenses and tax: {take}.", "cap": "State rate is capped at 15%.", "se": "Self-employment tax (Social Security + Medicare)", "addl": "Additional Medicare tax (0.9%)", "inc": "Federal income tax on this income", "qbi": "QBI deduction used (lowers income tax)", "state": "State income tax (your rate)", "total": "Total to set aside", "take": "Take-home pay", "year": "Federal tax for the year", "yearw": "Federal tax for the year, W-2 wages included", "paid": "Already withheld or paid", "refund": "Estimated federal refund", "due": "Still to pay the IRS"};
+  var ST = {"Alabama":{"s":[[0,2],[500,4],[3000,5]],"j":[[0,2],[1000,4],[6000,5]],"d":[2500,5000],"x":[1500,3000],"f":"AL"},"Alaska":{},"Arizona":{"s":[[0,2.5]],"d":[15750,31500,23625]},"Arkansas":{"t":"AR","d":[2470,4940],"c":[29,58]},"California":{"s":[[0,1],[11456,2],[27157,4],[42861,6],[59498,8],[75197,9.3],[384109,10.3],[460927,11.3],[768213,12.3],[1000000,13.3]],"j":[[0,1],[22912,2],[54314,4],[85722,6],[118996,8],[150394,9.3],[768218,10.3],[921854,11.3],[1000000,12.3],[1536426,13.3]],"d":[5900,11800,11800],"c":[158,316]},"Colorado":{"s":[[0,4.4]],"d":[16100,32200,24150],"q":1},"Connecticut":{"s":[[0,2],[10000,4.5],[50000,5.5],[100000,6],[200000,6.5],[250000,6.9],[500000,6.99]],"j":[[0,2],[20000,4.5],[100000,5.5],[200000,6],[400000,6.5],[500000,6.9],[1000000,6.99]],"x":[15000,24000],"t":"CT"},"Delaware":{"s":[[2000,2.2],[5000,3.9],[10000,4.8],[20000,5.2],[25000,5.55],[60000,6.6]],"d":[3250,6500],"c":[110,220]},"District of Columbia":{"s":[[0,4],[10000,6],[40000,6.5],[60000,8.5],[250000,9.25],[500000,9.75],[1000000,10.75]],"d":[15000,30000,22500]},"Florida":{},"Georgia":{"s":[[0,4.99]],"d":[15000,30000,15000]},"Hawaii":{"s":[[0,1.4],[9600,3.2],[14400,5.5],[19200,6.4],[24000,6.8],[36000,7.2],[48000,7.6],[125000,7.9],[175000,8.25],[225000,9],[275000,10],[325000,11]],"j":[[0,1.4],[19200,3.2],[28800,5.5],[38400,6.4],[48000,6.8],[72000,7.2],[96000,7.6],[250000,7.9],[350000,8.25],[450000,9],[550000,10],[650000,11]],"d":[8000,16000,12000],"x":[1144,2288]},"Idaho":{"s":[[4811,5.3]],"j":[[9622,5.3]],"d":[16100,32200,24150],"q":1},"Illinois":{"s":[[0,4.95]],"x":[2925,5850],"xp":[250000,250001,500000,500001]},"Indiana":{"s":[[0,2.95]],"x":[1000,2000]},"Iowa":{"s":[[0,3.8]],"d":[16100,32200,24150],"c":[40,80],"q":1},"Kansas":{"s":[[0,5.2],[23000,5.58]],"j":[[0,5.2],[46000,5.58]],"d":[3605,8240],"x":[9160,18320]},"Kentucky":{"s":[[0,3.5]],"d":[3360,3360]},"Louisiana":{"s":[[0,3]],"d":[12875,25750]},"Maine":{"s":[[0,5.8],[27400,6.75],[64850,7.15],[1000000,9.15]],"j":[[0,5.8],[54850,6.75],[129750,7.15],[1500000,9.15]],"d":[15700,31400,23550],"x":[5300,10600],"p":[102250,177250,204550,354550]},"Maryland":{"s":[[0,2],[1000,3],[2000,4],[3000,4.75],[100000,5],[125000,5.25],[150000,5.5],[250000,5.75],[500000,6.25],[1000000,6.5]],"j":[[0,2],[1000,3],[2000,4],[3000,4.75],[150000,5],[175000,5.25],[225000,5.5],[300000,5.75],[600000,6.25],[1200000,6.5]],"d":[3350,6700],"x":[3200,6400],"xp":[100000,150000,150000,200000]},"Massachusetts":{"s":[[0,5],[1107750,9]],"x":[4400,8800],"b":"MA"},"Michigan":{"s":[[0,4.25]],"x":[5900,11800]},"Minnesota":{"s":[[0,5.35],[33310,6.8],[109430,7.85],[203150,9.85]],"j":[[0,5.35],[48700,6.8],[193480,7.85],[337930,9.85]],"d":[15300,30600]},"Mississippi":{"s":[[10000,4]],"d":[2300,4600],"x":[6000,12000]},"Missouri":{"s":[[1348,2],[2696,2.5],[4044,3],[5392,3.5],[6740,4],[8088,4.5],[9436,4.7]],"d":[16100,32200,24150],"f":"MO"},"Montana":{"s":[[0,4.7],[47500,5.65]],"j":[[0,4.7],[95000,5.65]],"d":[16100,32200,24150]},"Nebraska":{"s":[[0,2.46],[4130,3.51],[24760,4.55]],"j":[[0,2.46],[8250,3.51],[49530,4.55]],"d":[8850,17700],"c":[176,352]},"Nevada":{},"New Hampshire":{},"New Jersey":{"s":[[0,1.4],[20000,1.75],[35000,3.5],[40000,5.53],[75000,6.37],[500000,8.97],[1000000,10.75]],"j":[[0,1.4],[20000,1.75],[50000,2.45],[70000,3.5],[80000,5.53],[150000,6.37],[500000,8.97],[1000000,10.75]],"x":[1000,2000],"b":"G"},"New Mexico":{"s":[[0,1.5],[5500,3.2],[16500,4.3],[33500,4.7],[66500,4.9],[210000,5.9]],"j":[[0,1.5],[8000,3.2],[25000,4.3],[50000,4.7],[100000,4.9],[315000,5.9]],"d":[16100,32200,24150]},"New York":{"s":[[0,3.9],[8500,4.4],[11700,5.15],[13900,5.4],[80650,5.9],[215400,6.85],[1077550,9.65],[5000000,10.3],[25000000,10.9]],"j":[[0,3.9],[17150,4.4],[23600,5.15],[27900,5.4],[161550,5.9],[323200,6.85],[2155350,9.65],[5000000,10.3],[25000000,10.9]],"d":[8000,16050,11200],"t":"NY"},"North Carolina":{"s":[[0,3.99]],"d":[12750,25500]},"North Dakota":{"s":[[48475,1.95],[244825,2.5]],"j":[[80975,1.95],[298075,2.5]],"d":[16100,32200,24150],"q":1},"Ohio":{"t":"OH"},"Oklahoma":{"s":[[3750,2.5],[4900,3.5],[7200,4.5]],"j":[[7500,2.5],[9800,3.5],[14400,4.5]],"d":[6350,12700],"x":[1000,2000]},"Oregon":{"s":[[0,4.75],[4550,6.75],[11400,8.75],[125000,9.9]],"j":[[0,4.75],[9100,6.75],[22800,8.75],[250000,9.9]],"d":[2910,5820],"c":[260,520],"cp":[100000,200000],"f":"OR"},"Pennsylvania":{"s":[[0,3.07]],"b":"G"},"Rhode Island":{"s":[[0,3.75],[82050,4.75],[186450,5.99]],"d":[11200,22400],"x":[5250,10500],"p":[261000,290800,261000,290800],"xp":[261000,290800,261000,290800]},"South Carolina":{"t":"SC","d":[15000,30000,22500],"p":[40000,95000,80000,190000,60000,142500]},"South Dakota":{},"Tennessee":{},"Texas":{},"Utah":{"t":"UT"},"Vermont":{"s":[[0,3.35],[49400,6.6],[119700,7.6],[249700,8.75]],"j":[[0,3.35],[82500,6.6],[199450,7.6],[304000,8.75]],"d":[7650,15300],"x":[5300,10600]},"Virginia":{"s":[[0,2],[3000,3],[5000,5],[17000,5.75]],"d":[8750,17500],"x":[930,1860]},"Washington":{},"West Virginia":{"s":[[0,2.11],[10000,2.81],[25000,3.16],[40000,4.22],[60000,4.58]],"x":[2000,4000]},"Wisconsin":{"s":[[0,3.5],[15110,4.4],[51950,5.3],[332720,7.65]],"j":[[0,3.5],[20150,4.4],[69260,5.3],[443630,7.65]],"d":[13960,25840],"x":[700,1400],"p":[20119,136453,29039,159690]},"Wyoming":{}};
+  function clamp(v) { return Math.min(1, Math.max(0, v)); }
+  function part(v, a, k, i) {
+    if (!v[k]) return 0;
+    var amt = i < v[k].length ? v[k][i] : v[k][0], ph = v[k === 'd' ? 'p' : 'xp'], n;
+    if (ph) { n = 2 * i < ph.length ? i : 0; amt *= 1 - clamp((a - ph[2 * n]) / (ph[2 * n + 1] - ph[2 * n])); }
+    return amt;
+  }
+  // State income tax for the year on wages w and profit net together. inc = federal income tax for the year.
+  function stateTax(name, fs, w, net, half, se, adj, inc, qbi) {
+    var v = ST[name], i = { s: 0, j: 1, h: 2 }[fs], m = i === 1, a = Math.max(0, w + net - half - adj), ti, tax = 0, b, lo;
+    if (!v || !Object.keys(v).length) return 0;
+    if (v.t === 'OH') return 0.03 * Math.max(0, net - 250000);
+    if (v.t === 'UT') return Math.max(0, 0.0445 * a - Math.max(0, 0.06 * [16100, 32200, 24150][i] - 0.013 * Math.max(0, a - [18213, 36426, 27320][i])));
+    if (v.b === 'G') a = w + net;
+    if (v.b === 'MA') a = Math.max(0, w + net - Math.min(m ? 4000 : 2000, se + w * 0.0765));
+    ti = a - part(v, a, 'd', i) - part(v, a, 'x', i);
+    if (v.t === 'CT') ti = a - Math.max(0, v.x[m ? 1 : 0] - Math.max(0, a - (m ? 48000 : 30000)));
+    if (v.q) ti -= qbi;
+    if (v.f === 'AL') ti -= inc;
+    if (v.f === 'MO') ti -= 0.2 * net + Math.min(m ? 10000 : 5000, inc * (a <= 25000 ? 0.35 : a <= 50000 ? 0.25 : a <= 100000 ? 0.15 : a <= 125000 ? 0.05 : 0));
+    if (v.f === 'OR') { lo = m ? 250000 : 125000; ti -= Math.min(8750 * (1 - clamp((a - lo) / (m ? 40000 : 20000))), inc); }
+    ti = Math.max(0, ti);
+    if (v.t === 'SC') tax = ti < 30000 ? ti * 0.0199 : ti * 0.0521 - 966;
+    else if (v.t === 'AR') tax = ti >= 26400 ? ti * 0.037 - 367.16 + 287.26 * clamp((ti - 94700) / 3100) : ti >= 16000 ? ti * 0.034 - 287.97 : ti >= 11200 ? ti * 0.03 - 223.97 : ti >= 5600 ? ti * 0.02 - 111.98 : 0;
+    else { b = m && v.j ? v.j : v.s; b.forEach(function (x, n) { if (ti > x[0]) tax += (Math.min(ti, n + 1 < b.length ? b[n + 1][0] : ti) - x[0]) * x[1] / 100; }); }
+    if (v.t === 'CT') tax += m ? 500 * clamp((a - 100500) / 50000) + 500 * clamp((a - 210000) / 100000) : 250 * clamp((a - 56500) / 50000) + 250 * clamp((a - 105000) / 50000);
+    if (v.t === 'NY') {
+      if (ti <= (m ? 161550 : 215400)) tax += Math.max(0, ti * (m ? 0.054 : 0.059) - tax) * clamp((a - 107650) / 50000);
+      else if (!m) tax += 567 + 2047 * clamp((a - 215400) / 50000);
+      else tax += ti <= 323200 ? 333 + 807 * clamp((a - 161550) / 50000) : 1140 + 3071 * clamp((a - 323200) / 50000);
+    }
+    if (v.c && !(v.cp && a > v.cp[m ? 1 : 0])) tax -= v.c[m ? 1 : 0];
+    return Math.max(0, tax);
+  }
+  var W = {"sum": "About {total} for the year, or {quarter} a quarter. Take-home pay after expenses and tax: {take}.", "cap": "State rate is capped at 15%.", "se": "Self-employment tax (Social Security + Medicare)", "addl": "Additional Medicare tax (0.9%)", "inc": "Federal income tax on this income", "qbi": "QBI deduction used (lowers income tax)", "state": "State income tax (your rate)", "total": "Total to set aside", "take": "Take-home pay", "year": "Federal tax for the year", "yearw": "Federal tax for the year, W-2 wages included", "paid": "Already withheld or paid", "refund": "Estimated federal refund", "due": "Still to pay the IRS", "state0": "State income tax: {s}", "pick": "Pick your state to add its income tax.", "zero": "This state has no income tax on this profit.", "notes": {"Alaska": "Alaska has no state income tax.", "South Dakota": "South Dakota has no state income tax.", "Wyoming": "Wyoming has no state income tax.", "Florida": "Florida has no state income tax. See <a href='/tools/1099-taxes-florida'>1099 taxes in Florida</a>.", "Nevada": "Nevada has no state income tax. See <a href='/tools/1099-taxes-nevada'>1099 taxes in Nevada</a>.", "Tennessee": "Tennessee has no state income tax. See <a href='/tools/1099-taxes-tennessee'>1099 taxes in Tennessee</a>.", "Texas": "Texas has no state income tax. See <a href='/tools/1099-taxes-texas'>1099 taxes in Texas</a>.", "New Hampshire": "New Hampshire has no income tax on earnings, but larger one-person businesses can owe its business profits tax.", "Washington": "Washington has no income tax on earnings, but a business can owe its business and occupation (B&amp;O) tax.", "California": "For payment dates and the LLC fee, use the <a href='/tools/california-1099-tax-calculator'>California 1099 calculator</a>.", "Ohio": "Ohio lets you deduct the first $250,000 of business income, so most freelancers owe no state income tax on it. Many Ohio cities have their own income tax.", "Maryland": "Every Maryland county adds its own income tax, about 2.25% to 3.3%. It is not included here.", "Indiana": "Indiana counties add their own income tax. It is not included here.", "Pennsylvania": "Most Pennsylvania towns add a local earned income tax. It is not included here.", "New York": "New York City and Yonkers add their own income tax. It is not included here.", "Kentucky": "Many Kentucky cities and counties tax business profits too. That is not included here.", "Michigan": "Some Michigan cities have their own income tax. It is not included here.", "Missouri": "Includes Missouri's 20% business income deduction. Kansas City and St. Louis have their own 1% tax, not included here.", "Connecticut": "Connecticut gives a credit at lower incomes that is not included, so you may owe less.", "North Dakota": "North Dakota starts at $48,475 of taxable income for a single filer ($80,975 joint)."}};
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   var ids = ['yr', 'gross', 'exp', 'fs', 'adj', 'wages', 'st', 'qbi', 'wh', 'est'], el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
   function n(i) { var v = parseFloat(el[i].value); return isFinite(v) && v > 0 ? v : 0; }
   function money(v) { v = Math.round(v) || 0; return v < 0 ? '−' + usd.format(-v) : usd.format(v); }
   function row(l, v, total) { return '<tr' + (total ? ' class="total"' : '') + '><td>' + l + '</td><td>' + money(v) + '</td></tr>'; }
+  var sel = document.getElementById('state'), box = document.getElementById('stbox'), note = document.getElementById('sn');
   function run() {
     var net = Math.max(0, n('gross') - n('exp')), f = fed(el.yr.value, el.fs.value, net, n('wages'), n('adj'), el.qbi.checked);
-    var state = net * Math.min(n('st'), 15) / 100, total = f.se + f.addl + f.inc + state, pct = n('gross') > 0 ? total / n('gross') * 100 : 0;
+    var own = !sel || sel.value === 'x', w = n('wages'), state = own ? net * Math.min(n('st'), 15) / 100 : 0;
+    if (!own && sel.value) state = Math.max(0, stateTax(sel.value, el.fs.value, w, net, f.se / 2, f.se, f.adj, f.tax, f.qbi) - stateTax(sel.value, el.fs.value, w, 0, 0, 0, 0, f.tax0, 0));
+    if (sel) { box.hidden = !own; note.innerHTML = own ? '' : !sel.value ? W.pick : (W.notes[sel.value] || (state || !net ? '' : W.zero)); }
+    var total = f.se + f.addl + f.inc + state, pct = n('gross') > 0 ? total / n('gross') * 100 : 0;
     document.getElementById('pct').textContent = (Math.ceil(pct * 10) / 10).toFixed(1) + '%';
-    document.getElementById('sum').textContent = W.sum.replace('{total}', money(total)).replace('{quarter}', money(total / 4)).replace('{take}', money(net - total)) + (n('st') > 15 ? ' ' + W.cap : '');
-    document.getElementById('rows').innerHTML = row(W.se, f.se) + (f.addl ? row(W.addl, f.addl) : '') + (f.inc ? row(W.inc, f.inc) : '') + (f.qbi ? row(W.qbi, -f.qbi) : '') + (state ? row(W.state, state) : '') + row(W.total, total, 1) + row(W.take, net - total, 1);
+    document.getElementById('sum').textContent = W.sum.replace('{total}', money(total)).replace('{quarter}', money(total / 4)).replace('{take}', money(net - total)) + (own && n('st') > 15 ? ' ' + W.cap : '');
+    document.getElementById('rows').innerHTML = row(W.se, f.se) + (f.addl ? row(W.addl, f.addl) : '') + (f.inc ? row(W.inc, f.inc) : '') + (f.qbi ? row(W.qbi, -f.qbi) : '') + (state || (sel && sel.value) ? row(own ? W.state : W.state0.replace('{s}', sel.value), state) : '') + row(W.total, total, 1) + row(W.take, net - total, 1);
     var paid = n('wh') + n('est'), left = Math.round(f.year) - Math.round(paid);
     document.getElementById('rf').innerHTML = row(n('wages') ? W.yearw : W.year, f.year) + row(W.paid, -paid) + row(left < 0 ? W.refund : W.due, Math.abs(left), 1);
   }
-  ids.forEach(function (i) { el[i].addEventListener('input', run); el[i].addEventListener('change', run); }); run();
+  ids.forEach(function (i) { el[i].addEventListener('input', run); el[i].addEventListener('change', run); }); if (sel) sel.addEventListener('change', run); run();
 })();
 </script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/quarterly-estimated-tax-calculator"><h3>Quarterly estimated tax calculator</h3><p>What to pay each quarter, worked out from your income, with the 2026 and 2027 due dates.</p></a><a class="card" href="/tools/no-tax-on-overtime-calculator"><h3>No tax on overtime calculator</h3><p>Estimate your 2025-2028 overtime deduction and tax saved.</p></a><a class="card" href="/tools/donation-deduction-calculator-2026"><h3>2026 donation deduction calculator</h3><p>How much of your 2026 cash gifts you can deduct with the standard deduction ($1,000 / $2,000), and what doesn't count.</p></a><a class="card" href="/tools/january-15-estimated-tax-payment"><h3>January 15, 2027 estimated tax payment</h3><p>The last 2026 quarterly payment: who pays, how much, how to pay, the Feb 1 exception, and a calendar reminder.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
 <p>Free for blogs and websites. Paste this code into your page; it stays up to date automatically. No tracking.</p>
-<textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/1099-tax-calculator?embed=1&quot; title=&quot;1099 tax calculator 2026 and 2027&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/1099-tax-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
+<textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://parthdarji.com/tools/1099-tax-calculator?embed=1&quot; title=&quot;1099 tax calculator 2026: federal and state&quot; width=&quot;100%&quot; height=&quot;860&quot; style=&quot;border:1px solid #e1e7e4;border-radius:12px;max-width:760px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;p style=&quot;font-size:13px&quot;&gt;Free tool by &lt;a href=&quot;https://parthdarji.com/tools/1099-tax-calculator&quot; rel=&quot;nofollow&quot;&gt;parthdarji.com&lt;/a&gt;&lt;/p&gt;</textarea>
 <button class="btn ghost" type="button" onclick="var t=this.previousElementSibling;t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy embed code</button>
 </details><script>
 (function () {

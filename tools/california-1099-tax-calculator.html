@@ -169,7 +169,7 @@
       if (q >= y.qinc) qbi = Math.min(Math.max(qbi, y.qmin), ti);
     }
     var all = incomeTax(Math.max(0, ti - qbi), y, fs);
-    return { ss: ss, med: med, se: se, addl: addl, qbi: qbi, inc: all - incomeTax(Math.max(0, w - y.std[fs]), y, fs), year: all + se + addl + Math.max(0, w - thr) * 0.009 };
+    return { ss: ss, med: med, se: se, addl: addl, qbi: qbi, inc: all - incomeTax(Math.max(0, w - y.std[fs]), y, fs), year: all + se + addl + Math.max(0, w - thr) * 0.009, tax: all, tax0: incomeTax(Math.max(0, w - y.std[fs]), y, fs), adj: adj };
   }
   var CA = {"s":[11456,27157,42861,59498,75197,384109,460927,768213],"j":[22912,54314,85722,118996,150394,768218,921854,1536426],"h":[22927,54316,70018,86654,102356,522385,626864,1044771],"std":{"s":5900,"j":11800,"h":11800},"cr":{"s":158,"j":316,"h":158},"dep":491}, CR = [0.01, 0.02, 0.04, 0.06, 0.08, 0.093, 0.103, 0.113, 0.123];
   function $(i) { return document.getElementById(i); }
@@ -268,7 +268,7 @@
 </ul>
 <p class="fine">Checked December 30, 2026. General information, not tax advice.</p><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
-<div class="cards"><a class="card" href="/tools/nanny-pay-stub-template"><h3>Nanny pay stub maker and template</h3><p>Type the hours and rate to get a pay stub in English or Spanish. Print it, save a PDF, or use the Excel payroll sheet.</p></a><a class="card" href="/tools/itsdeductible-replacement"><h3>ItsDeductible replacement: what to use now</h3><p>How to get your old records from Intuit, what to use instead, and a free donation tracker spreadsheet.</p></a><a class="card" href="/tools/1099-tax-calculator"><h3>1099 tax calculator 2026 and 2027</h3><p>Tax with deductions, take-home pay, what to set aside, and your refund or amount due.</p></a><a class="card" href="/tools/quarterly-estimated-tax-calculator"><h3>Quarterly estimated tax calculator</h3><p>What to pay each quarter, worked out from your income, with the 2026 and 2027 due dates.</p></a></div><script>
+<div class="cards"><a class="card" href="/tools/nanny-pay-stub-template"><h3>Nanny pay stub maker and template</h3><p>Type the hours and rate to get a pay stub in English or Spanish. Print it, save a PDF, or use the Excel payroll sheet.</p></a><a class="card" href="/tools/itsdeductible-replacement"><h3>ItsDeductible replacement: what to use now</h3><p>How to get your old records from Intuit, what to use instead, and a free donation tracker spreadsheet.</p></a><a class="card" href="/tools/1099-tax-calculator"><h3>1099 tax calculator 2026 and 2027</h3><p>Federal and state tax for all 50 states, with deductions, take-home pay, and your refund or amount due.</p></a><a class="card" href="/tools/quarterly-estimated-tax-calculator"><h3>Quarterly estimated tax calculator</h3><p>What to pay each quarter, worked out from your income, with the 2026 and 2027 due dates.</p></a></div><script>
 (function () {
   if (/[?&]embed=1/.test(location.search)) return;
   var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;

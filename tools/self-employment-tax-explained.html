@@ -169,7 +169,7 @@
       if (q >= y.qinc) qbi = Math.min(Math.max(qbi, y.qmin), ti);
     }
     var all = incomeTax(Math.max(0, ti - qbi), y, fs);
-    return { ss: ss, med: med, se: se, addl: addl, qbi: qbi, inc: all - incomeTax(Math.max(0, w - y.std[fs]), y, fs), year: all + se + addl + Math.max(0, w - thr) * 0.009 };
+    return { ss: ss, med: med, se: se, addl: addl, qbi: qbi, inc: all - incomeTax(Math.max(0, w - y.std[fs]), y, fs), year: all + se + addl + Math.max(0, w - thr) * 0.009, tax: all, tax0: incomeTax(Math.max(0, w - y.std[fs]), y, fs), adj: adj };
   }
 
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });

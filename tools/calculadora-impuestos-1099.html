@@ -236,7 +236,7 @@
       if (q >= y.qinc) qbi = Math.min(Math.max(qbi, y.qmin), ti);
     }
     var all = incomeTax(Math.max(0, ti - qbi), y, fs);
-    return { ss: ss, med: med, se: se, addl: addl, qbi: qbi, inc: all - incomeTax(Math.max(0, w - y.std[fs]), y, fs), year: all + se + addl + Math.max(0, w - thr) * 0.009 };
+    return { ss: ss, med: med, se: se, addl: addl, qbi: qbi, inc: all - incomeTax(Math.max(0, w - y.std[fs]), y, fs), year: all + se + addl + Math.max(0, w - thr) * 0.009, tax: all, tax0: incomeTax(Math.max(0, w - y.std[fs]), y, fs), adj: adj };
   }
   var W = {"sum": "Unos {total} al año, o {quarter} por trimestre. Te quedan {take} después de gastos e impuestos.", "cap": "La tasa estatal se limita al 15%.", "se": "Impuesto sobre el trabajo por cuenta propia (Seguro Social y Medicare)", "addl": "Impuesto adicional del Medicare (0.9%)", "inc": "Impuesto federal sobre este ingreso", "qbi": "Deducción QBI usada (baja el impuesto federal)", "state": "Impuesto estatal (tu tasa)", "total": "Total para guardar", "take": "Te queda", "year": "Impuesto federal del año", "yearw": "Impuesto federal del año, con tu sueldo W-2", "paid": "Ya retenido o pagado", "refund": "Reembolso federal aproximado", "due": "Falta pagar al IRS"};
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -244,16 +244,20 @@
   function n(i) { var v = parseFloat(el[i].value); return isFinite(v) && v > 0 ? v : 0; }
   function money(v) { v = Math.round(v) || 0; return v < 0 ? '−' + usd.format(-v) : usd.format(v); }
   function row(l, v, total) { return '<tr' + (total ? ' class="total"' : '') + '><td>' + l + '</td><td>' + money(v) + '</td></tr>'; }
+  var sel = document.getElementById('state'), box = document.getElementById('stbox'), note = document.getElementById('sn');
   function run() {
     var net = Math.max(0, n('gross') - n('exp')), f = fed(el.yr.value, el.fs.value, net, n('wages'), n('adj'), el.qbi.checked);
-    var state = net * Math.min(n('st'), 15) / 100, total = f.se + f.addl + f.inc + state, pct = n('gross') > 0 ? total / n('gross') * 100 : 0;
+    var own = !sel || sel.value === 'x', w = n('wages'), state = own ? net * Math.min(n('st'), 15) / 100 : 0;
+    if (!own && sel.value) state = Math.max(0, stateTax(sel.value, el.fs.value, w, net, f.se / 2, f.se, f.adj, f.tax, f.qbi) - stateTax(sel.value, el.fs.value, w, 0, 0, 0, 0, f.tax0, 0));
+    if (sel) { box.hidden = !own; note.innerHTML = own ? '' : !sel.value ? W.pick : (W.notes[sel.value] || (state || !net ? '' : W.zero)); }
+    var total = f.se + f.addl + f.inc + state, pct = n('gross') > 0 ? total / n('gross') * 100 : 0;
     document.getElementById('pct').textContent = (Math.ceil(pct * 10) / 10).toFixed(1) + '%';
-    document.getElementById('sum').textContent = W.sum.replace('{total}', money(total)).replace('{quarter}', money(total / 4)).replace('{take}', money(net - total)) + (n('st') > 15 ? ' ' + W.cap : '');
-    document.getElementById('rows').innerHTML = row(W.se, f.se) + (f.addl ? row(W.addl, f.addl) : '') + (f.inc ? row(W.inc, f.inc) : '') + (f.qbi ? row(W.qbi, -f.qbi) : '') + (state ? row(W.state, state) : '') + row(W.total, total, 1) + row(W.take, net - total, 1);
+    document.getElementById('sum').textContent = W.sum.replace('{total}', money(total)).replace('{quarter}', money(total / 4)).replace('{take}', money(net - total)) + (own && n('st') > 15 ? ' ' + W.cap : '');
+    document.getElementById('rows').innerHTML = row(W.se, f.se) + (f.addl ? row(W.addl, f.addl) : '') + (f.inc ? row(W.inc, f.inc) : '') + (f.qbi ? row(W.qbi, -f.qbi) : '') + (state || (sel && sel.value) ? row(own ? W.state : W.state0.replace('{s}', sel.value), state) : '') + row(W.total, total, 1) + row(W.take, net - total, 1);
     var paid = n('wh') + n('est'), left = Math.round(f.year) - Math.round(paid);
     document.getElementById('rf').innerHTML = row(n('wages') ? W.yearw : W.year, f.year) + row(W.paid, -paid) + row(left < 0 ? W.refund : W.due, Math.abs(left), 1);
   }
-  ids.forEach(function (i) { el[i].addEventListener('input', run); el[i].addEventListener('change', run); }); run();
+  ids.forEach(function (i) { el[i].addEventListener('input', run); el[i].addEventListener('change', run); }); if (sel) sel.addEventListener('change', run); run();
 })();
 </script><p class="fine">Cómo se hizo esta página: escrita con ayuda de IA a partir de las fuentes oficiales de arriba. No la ha revisado un profesional de impuestos. ¿Encontraste un error? <a href="mailto:support@parthdarji.com">Escríbeme</a> y lo corrijo.</p>
 <h2>Más herramientas gratis (en inglés)</h2>
