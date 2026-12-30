@@ -110,8 +110,8 @@
   </section>
   <section>
     <div class="wrap read">
-      <h2>Ready for January 15?</h2>
-      <p style="color:var(--muted)">The last estimated tax payment for 2026 is due January 15, 2027. Set up Aheadly in three questions and see your number.</p>
+      <h2 id="nh">Ready for January 15?</h2>
+      <p style="color:var(--muted)"><span id="nt">The last estimated tax payment for 2026 is due January 15, 2027.</span> Set up Aheadly in three questions and see your number.</p>
       <div class="cta-row"><a class="btn big" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=aheadly&amp;mt=8">Download on the App Store</a></div>
     </div>
   </section>
@@ -124,5 +124,6 @@
     <p>Made by <a href="/">Parth Darji</a>, an independent developer. Aheadly gives estimates, not tax or legal advice.</p>
   </div>
 </footer>
+<script>(function () { var n = new Date(), d = n < new Date(2027, 0, 16) ? null : [[4, 15, 'April 15, 2027', 'January to March 2027'], [6, 15, 'June 15, 2027', 'April and May 2027'], [9, 15, 'September 15, 2027', 'June to August 2027'], [13, 18, 'January 18, 2028', 'September to December 2027']].find(function (x) { return n < new Date(2027, x[0] - 1, x[1] + 1); }); if (d) { document.getElementById('nh').textContent = 'Ready for ' + d[2].split(',')[0] + '?'; document.getElementById('nt').textContent = 'The next estimated tax payment, for income earned ' + d[3] + ', is due ' + d[2] + '.'; } })();</script>
 </body>
 </html>

@@ -68,7 +68,13 @@
   </url>
   <url>
     <loc>https://parthdarji.com/hsa/form-8889</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://parthdarji.com/hsa/1099-sa-and-5498-sa</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

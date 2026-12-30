@@ -121,17 +121,18 @@
   function num(id) { var s = $(id).value.replace(/[$,\s]/g, ''); return /^(\d+\.?\d*|\.\d+)$/.test(s) ? +s : null; }
   function usd(n) { return '$' + (Math.ceil(n - 1e-6) || 0).toLocaleString('en-US'); }
   function run() {
-    var c = num('jc'), p = num('jp'), paid = num('jd') || 0, w = num('jw') || 0, k = $('jh').checked ? 1.1 : 1, now = new Date(), days = Math.round((new Date(2027, 0, 15) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    var c = num('jc'), p = num('jp'), paid = num('jd') || 0, w = num('jw') || 0, k = $('jh').checked ? 1.1 : 1, now = new Date(), late = now < new Date(2027, 1, 2) ? 'If you file your 2026 return and pay everything by February 1, 2027, there is no penalty for missing this payment.' : 'The penalty grows until you pay, so pay as soon as you can.', days = Math.round((new Date(2027, 0, 15) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
     if (c === null && p === null) { $('jout').innerHTML = '<p class="fine">Enter your expected 2026 tax, your 2025 tax or both.</p>'; return; }
     var need = Math.min(c === null ? Infinity : c * .9, p === null ? Infinity : p * k), due = Math.max(0, need - w - paid), why;
     if (c !== null && c - w < 1000) { due = 0; why = 'You would owe less than $1,000 after withholding, so there is generally no penalty.'; }
     else if (p === 0) { due = 0; why = 'If you had no tax for all of 2025 as a US citizen or resident, there is generally no penalty for 2026.'; }
     else if (!due) why = 'You have already paid enough to reach the safe harbor.';
     else why = 'This brings you up to ' + usd(need) + ', which is ' + (c !== null && c * .9 <= (p === null ? Infinity : p * k) ? '90% of your 2026 tax.' : (k > 1 ? '110%' : '100%') + ' of your 2025 tax.');
-    var left = c === null ? null : c - w - paid - due, when = days > 1 ? days + ' days left' : days === 1 ? '1 day left' : days === 0 ? 'Due today' : 'The date has passed. Pay as soon as you can.';
-    $('jout').innerHTML = '<p class="fine" style="margin:10px 0 2px">Send by January 15, 2027</p><div class="big-number">' + usd(due) + '</div><p style="margin:4px 0">' + why + '</p>' +
+    var left = c === null ? null : c - w - paid - due, when = days > 1 ? days + ' days left' : days === 1 ? '1 day left' : days === 0 ? 'Due today' : due ? late : '';
+    $('jout').innerHTML = '<p class="fine" style="margin:10px 0 2px">' + (days < 0 ? (due ? 'Was due January 15, 2027. Send it now' : 'Was due January 15, 2027') : 'Send by January 15, 2027') + '</p><div class="big-number">' + usd(due) + '</div><p style="margin:4px 0">' + why + '</p>' +
       (left !== null && left > .5 ? '<p style="margin:4px 0">Then about <strong>' + usd(left) + '</strong> is left to pay with your return by April 15, 2027.</p>' : '') + '<p class="fine" style="margin:4px 0">' + when + '</p>';
   }
+  if (new Date() >= new Date(2027, 0, 16)) $('ics').style.display = 'none';
   $('j15').addEventListener('input', run); $('j15').addEventListener('change', run); run();
 })();
 </script><aside class="promo appcard"><img src="/images/apps/aheadly-192-2.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Aheadly</strong> · Want this worked out from your real payments? Aheadly shows what to send the IRS by January 15, and before every quarter after that.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6838603879?pt=128719990&amp;ct=tools-january-15-estimated-tax-payment&amp;mt=8">Get Aheadly for iPhone</a> <a class="how" href="/aheadly/">See how it works</a></div></aside>
