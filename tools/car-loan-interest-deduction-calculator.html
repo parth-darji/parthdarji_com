@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Car Loan Interest Deduction Calculator 2026 ($10,000 Limit)</title>
-<meta name="description" content="Free car loan interest deduction calculator: check if your new US-assembled car qualifies, estimate the interest you can deduct (up to $10,000) and the tax…">
+<title>Car Loan Interest Deduction Calculator 2026 + VIN Lookup</title>
+<meta name="description" content="Check your VIN for US assembly, work out your loan interest for the year, and see the deduction and tax you save. With Form 1098-VLI and income limits.">
 <link rel="canonical" href="https://parthdarji.com/tools/car-loan-interest-deduction-calculator">
 <meta name="apple-itunes-app" content="app-id=6842913690">
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Car loan interest deduction calculator">
-<meta property="og:description" content="Free car loan interest deduction calculator: check if your new US-assembled car qualifies, estimate the interest you can deduct (up to $10,000) and the tax…">
+<meta property="og:description" content="Check your VIN for US assembly, work out your loan interest for the year, and see the deduction and tax you save. With Form 1098-VLI and income limits.">
 <meta property="og:url" content="https://parthdarji.com/tools/car-loan-interest-deduction-calculator">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-car-loan-interest-deduction-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
   {
    "@type": "WebApplication",
    "name": "Car loan interest deduction calculator",
-   "description": "Free car loan interest deduction calculator: check if your new US-assembled car qualifies, estimate the interest you can deduct (up to $10,000) and the tax\u2026",
+   "description": "Check your VIN for US assembly, work out your loan interest for the year, and see the deduction and tax you save. With Form 1098-VLI and income limits.",
    "url": "https://parthdarji.com/tools/car-loan-interest-deduction-calculator",
    "inLanguage": "en-US",
    "author": {
@@ -59,10 +59,18 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Can I deduct car loan interest in 2026?",
+     "name": "How do I check if my car qualifies by VIN?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, up to $10,000 a year for 2025 through 2028, if the loan is for a new, US-assembled vehicle bought after 2024 for personal use. It phases out above $100,000 of income ($200,000 joint)."
+      "text": "Type the first 11 characters of the VIN into the lookup on this page. It asks the government's NHTSA service where the car was built. The factory has to be in the United States, and the car must have been new when you bought it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Form 1098-VLI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is the Vehicle Loan Interest Statement. Lenders send it when you paid $600 or more of interest on a qualifying car loan in the year. Box 1 shows the interest you can use for the deduction."
      }
     },
     {
@@ -70,7 +78,23 @@
      "name": "Do used cars or leases qualify for the car loan interest deduction?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Only new vehicles bought with a loan secured by the vehicle qualify."
+      "text": "No. The vehicle has to be new when you buy it, with a loan secured by the vehicle that started after 2024. Lease payments don't count."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the income limit for the car loan interest deduction?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The deduction starts to shrink above $100,000 of modified adjusted gross income, or $200,000 for joint filers. It drops by $200 for every $1,000 over, rounded up, and that comes off your own interest amount."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I deduct car loan interest and take the standard deduction?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It goes on Schedule 1-A and works with the standard deduction or with itemized deductions, for tax years 2025 through 2028."
      }
     }
    ]
@@ -106,45 +130,129 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Car loan interest deduction calculator</h1>
-<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 23, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 30, 2026</p>
+<style>#vin{text-transform:uppercase}.vinline{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.vinline .field{flex:1 1 230px;margin:0}#vout{min-height:3.2em;margin:12px 0 0}</style>
 
 <div class="tool" id="cl">
+  <div class="vinline">
+    <div class="field"><label for="vin">VIN lookup: was it built in the US?</label><input id="vin" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="First 11 characters"></div>
+    <button class="btn" type="button" id="vgo">Check the VIN</button>
+  </div>
+  <p class="fine" id="vout" aria-live="polite">The VIN is on your registration, insurance card, loan papers and the driver's side of the windshield.</p>
   <div class="row">
-    <div class="field"><label for="q1">Bought new, after 2024?</label><select id="q1"><option value="1">Yes</option><option value="0">No, used or before 2025</option></select></div>
-    <div class="field"><label for="q2">Final assembly in the US?</label><select id="q2"><option value="1">Yes</option><option value="0">No or not sure</option></select></div>
+    <div class="field"><label for="q1">New when you bought it, with a loan from 2025 or later?</label><select id="q1"><option value="1">Yes</option><option value="0">No, used or an older loan</option></select></div>
+    <div class="field"><label for="q2">Final assembly in the US?</label><select id="q2"><option value="1">Yes</option><option value="0">No</option></select></div>
     <div class="field"><label for="q3">Loan or lease?</label><select id="q3"><option value="1">Loan secured by the vehicle</option><option value="0">Lease</option></select></div>
-    <div class="field"><label for="int">Interest paid this year ($)</label><input id="int" type="number" min="0" step="100" value="2400" inputmode="decimal"></div>
-    <div class="field"><label for="fs">Filing status</label><select id="fs"><option value="s">Single or head of household</option><option value="j">Married filing jointly</option><option value="m">Married filing separately</option></select></div>
-    <div class="field"><label for="inc">Modified AGI ($)</label><input id="inc" type="number" min="0" step="1000" value="85000" inputmode="decimal"></div>
-    <div class="field"><label for="br">Federal tax bracket</label><select id="br"><option>10</option><option selected>12</option><option>22</option><option>24</option><option>32</option><option>35</option><option>37</option></select></div>
+    <div class="field"><label for="q4">Mostly personal use?</label><select id="q4"><option value="1">Yes, more than half</option><option value="0">No, mostly business</option></select></div>
+  </div>
+  <div class="field"><label for="how">Interest you paid in the year</label><select id="how"><option value="est" selected>Work it out from my loan</option><option value="box">I have the amount (Form 1098-VLI, box 1)</option></select></div>
+  <div class="row" id="f-est">
+    <div class="field"><label for="amt">Loan amount ($)</label><input id="amt" type="number" min="0" step="500" value="38000" inputmode="decimal"></div>
+    <div class="field"><label for="apr">Interest rate, APR (%)</label><input id="apr" type="number" min="0" max="40" step="0.1" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="term">Length of the loan (months)</label><input id="term" type="number" min="1" max="120" step="12" value="72" inputmode="numeric"></div>
+    <div class="field"><label for="fm">Month of the first payment</label><select id="fm"><option value="0">January</option><option value="1">February</option><option value="2" selected>March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select></div>
+    <div class="field"><label for="fy">Year of the first payment</label><select id="fy"><option>2025</option><option selected>2026</option><option>2027</option><option>2028</option></select></div>
+    <div class="field"><label for="neg">Old car debt rolled into this loan ($)</label><input id="neg" type="number" min="0" step="100" value="" placeholder="optional" inputmode="decimal"></div>
+  </div>
+  <div class="field" id="f-box" hidden><label for="int">Interest paid ($)</label><input id="int" type="number" min="0" step="100" value="2400" inputmode="decimal"></div>
+  <div class="row">
+    <div class="field"><label for="ty">Tax year</label><select id="ty"><option>2025</option><option selected>2026</option><option>2027</option><option>2028</option></select></div>
+    <div class="field"><label for="fs">Filing status</label><select id="fs"><option value="s">Single, head of household or married filing separately</option><option value="j">Married filing jointly</option></select></div>
+    <div class="field"><label for="inc">Income for the year, roughly your AGI ($)</label><input id="inc" type="number" min="0" step="1000" value="85000" inputmode="decimal"></div>
+    <div class="field"><label for="br">Federal tax bracket</label><select id="br"><option value="10">10%</option><option value="12">12%</option><option value="22" selected>22%</option><option value="24">24%</option><option value="32">32%</option><option value="35">35%</option><option value="37">37%</option></select></div>
   </div>
   <p class="fine" style="margin:6px 0 2px">Estimated deduction</p>
-  <div class="big-number" id="ded" aria-live="polite">$0</div>
-  <p class="fine" id="sub"></p>
+  <div class="big-number" id="ded" aria-live="polite">$2,103</div>
+  <p class="fine" id="sub" style="min-height:4.6em">About $2,103 of interest in 2026. That is about $463 less federal income tax.</p>
 </div>
 <aside class="promo appcard"><img src="/images/home/fuellog-icon-2.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Fuel Log</strong> · The loan is only part of what a car costs. Fuel Log keeps your gas spending, oil changes and repairs in one private logbook.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6842913690?pt=128719990&amp;ct=tools-car-loan-interest-deduction-calcul&amp;mt=8">Get Fuel Log for iPhone</a> <a class="how" href="/fuellog/">See how it works</a></div></aside>
-<div class="tldr"><strong>In short</strong>For 2025 through 2028, you can deduct up to $10,000 a year of interest on a loan for a new car, SUV, truck, van or motorcycle with final assembly in the United States, bought for personal use. It shrinks above $100,000 of income ($200,000 joint).</div>
-<p class="note">Check final assembly on the window sticker or with the NHTSA VIN decoder. Your lender should report the interest paid. Business-use vehicles, leases and used cars don't qualify. You'll need the VIN on your return. An estimate based on IRS guidance as of November 2026.</p>
-<p>Not sure what your loan costs? Compare <a href="/tools/ev-vs-gas-calculator">EV vs gas running costs</a>.</p>
-<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<div class="tldr"><strong>In short</strong>For 2025 through 2028 you can deduct up to $10,000 a year of interest on the loan for a <strong>new</strong> car, SUV, van, pickup or motorcycle that was <strong>assembled in the US</strong>, bought for personal use with a loan that started after 2024. It works with the standard deduction too. Above $100,000 of income ($200,000 joint) your deduction drops by $200 for every $1,000 over, so with ordinary loan interest it is gone soon after the limit.</div>
 <script>
 (function () {
+  function $(i) { return document.getElementById(i); }
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-  var ids = ['q1', 'q2', 'q3', 'int', 'fs', 'inc', 'br'], el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
-  function n(i) { var v = parseFloat(el[i].value); return isFinite(v) && v > 0 ? v : 0; }
-  function run() {
-    var why = el.q1.value === '0' ? 'Only new vehicles bought after 2024 qualify.' : el.q2.value === '0' ? 'The vehicle needs final assembly in the United States.' : el.q3.value === '0' ? 'Leases don\'t qualify; it must be a loan secured by the vehicle.' : '';
-    if (why) { document.getElementById('ded').textContent = '$0'; document.getElementById('sub').textContent = why; return; }
-    var start = el.fs.value === 'j' ? 200000 : 100000, cap = Math.max(0, 10000 - Math.max(0, n('inc') - start) * 0.2), ded = Math.min(n('int'), cap);
-    document.getElementById('ded').textContent = usd.format(ded);
-    document.getElementById('sub').textContent = 'Limit ' + usd.format(cap) + ' · about ' + usd.format(ded * n('br') / 100) + ' less federal income tax';
+  function n(i) { var v = parseFloat($(i).value); return isFinite(v) && v > 0 ? v : 0; }
+  function yearInterest(year) {
+    var amt = n('amt'), r = Math.min(40, n('apr')) / 1200, term = Math.min(120, Math.max(1, Math.round(n('term')) || 72)), first = +$('fy').value * 12 + +$('fm').value, bal = amt, sum = 0, k, i;
+    var pay = r ? amt * r / (1 - Math.pow(1 + r, -term)) : amt / term;
+    for (k = 0; k < term; k++) { i = bal * r; if (Math.floor((first + k) / 12) === year) sum += i; bal -= pay - i; }
+    return sum * (amt ? 1 - Math.min(1, n('neg') / amt) : 0);
   }
-  ids.forEach(function (i) { el[i].addEventListener('input', run); el[i].addEventListener('change', run); }); run();
+  function run() {
+    var est = $('how').value === 'est', year = +$('ty').value; $('f-est').hidden = !est; $('f-box').hidden = est;
+    var why = $('q1').value === '0' ? 'Only a new vehicle counts, with a loan that started after December 31, 2024.' : $('q2').value === '0' ? 'The vehicle needs final assembly in the United States.' : $('q3').value === '0' ? 'Lease payments don’t count. It has to be a loan secured by the vehicle.' : $('q4').value === '0' ? 'The vehicle has to be mostly for personal use. Business interest goes on your business schedule instead.' : '';
+    if (why) { $('ded').textContent = '$0'; $('sub').textContent = why; return; }
+    var raw = est ? yearInterest(year) : n('int'), base = Math.min(10000, raw), over = Math.max(0, n('inc') - ($('fs').value === 'j' ? 200000 : 100000)), cut = Math.min(base, Math.ceil(over / 1000) * 200), ded = base - cut, t;
+    if (!raw) { $('ded').textContent = '$0'; $('sub').textContent = est ? 'No interest in ' + year + ' with these numbers. Check the loan amount, the rate and the first payment.' : 'Type the interest from box 1 of Form 1098-VLI or your loan statement.'; return; }
+    t = (est ? 'About ' : '') + usd.format(raw) + ' of interest in ' + year + (raw > 10000 ? ', limited to $10,000' : '') + (cut ? ', minus ' + usd.format(cut) + ' because your income is over the limit' : '') + '. ';
+    t += ded ? 'That is about ' + usd.format(ded * $('br').value / 100) + ' less federal income tax.' : 'Nothing is left to deduct at this income.';
+    $('ded').textContent = usd.format(ded); $('sub').textContent = t;
+  }
+  ['q1', 'q2', 'q3', 'q4', 'how', 'amt', 'apr', 'term', 'fm', 'fy', 'neg', 'int', 'ty', 'fs', 'inc', 'br'].forEach(function (i) { $(i).addEventListener('input', run); $(i).addEventListener('change', run); }); run();
+  function name(s) { return s.toLowerCase().replace(/(^|[\s\-\/])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+  var busy = false, HELP = ' Or read the final assembly point on the window label.';
+  function look() {
+    var v = $('vin').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), out = $('vout'); if (busy) return;
+    if (v.length < 11) { out.textContent = 'Type at least the first 11 characters of the VIN.'; return; }
+    if (/[IOQ]/.test(v)) { out.textContent = 'A VIN never has the letters I, O or Q. Check for 1 and 0.'; return; }
+    busy = true; $('vgo').disabled = true; out.textContent = 'Looking it up…';
+    var stop = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (stop) stop.abort(); }, 12000);
+    fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/' + v.slice(0, 11) + '?format=json', stop ? { signal: stop.signal } : {}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var d = j.Results[0], land = (d.PlantCountry || '').toUpperCase(), us = land.indexOf('UNITED STATES') === 0, car = [d.ModelYear, d.Make && (d.Make.length > 3 ? name(d.Make) : d.Make), d.Model].filter(Boolean).join(' '), cls = /Class (\d)/.exec(d.GVWR || '');
+      if (!d.Make) { out.textContent = 'NHTSA doesn’t know this VIN. Check the characters.' + HELP; return; }
+      if (!land) { out.textContent = car + ': NHTSA doesn’t list the factory for this VIN.' + HELP; return; }
+      var place = [d.PlantCity && name(d.PlantCity), us ? d.PlantState && name(d.PlantState) : name(land.replace(/\s*\(.*/, ''))].filter(Boolean).join(', ');
+      $('q2').value = us ? '1' : '0';
+      var t = car + ', built in ' + place + '. ' + (us ? 'It passes the US assembly test.' : 'It was not built in the US, so the interest doesn’t count.');
+      if (us && cls && +cls[1] > 3) t += ' But it is rated at 14,000 pounds or more, which is too heavy.';
+      if (us && +d.ModelYear && +d.ModelYear < 2024) t += ' Make sure it was new when you bought it in 2025 or later.';
+      out.textContent = t; run();
+    }).catch(function () { out.textContent = 'The government VIN service didn’t answer. Try again in a minute.' + HELP; }).then(function () { clearTimeout(timer); busy = false; $('vgo').disabled = false; });
+  }
+  $('vgo').addEventListener('click', look);
+  $('vin').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); look(); } });
 })();
 </script>
+<p class="note">An estimate. The amounts on your return come from Form 1098-VLI or your lender's statement and Schedule 1-A.</p>
+<h2 id="income">The income limit cuts your deduction, not just the $10,000 cap</h2>
+<p>This is easy to get wrong. On Schedule 1-A you first take your interest (up to $10,000), then subtract $200 for each $1,000 of income over the limit, rounded up. Here is $2,400 of interest for a single person:</p>
+<div style="overflow-x:auto"><table class="breakdown"><thead><tr><th>Income (MAGI)</th><th>Cut</th><th>Deduction left</th></tr></thead><tbody><tr><td>$100,000</td><td>$0</td><td>$2,400</td></tr><tr><td>$102,500</td><td>$600</td><td>$1,800</td></tr><tr><td>$105,000</td><td>$1,000</td><td>$1,400</td></tr><tr><td>$110,000</td><td>$2,000</td><td>$400</td></tr><tr><td>$112,000</td><td>$2,400</td><td>$0</td></tr></tbody></table></div>
+<p>For joint filers the same steps start at $200,000. The $10,000 maximum is per tax return, also for a couple with two loans.</p>
+<h2 id="vli">Form 1098-VLI: the new form from your lender</h2>
+<p>For 2026 and later, a lender that received $600 or more of interest on your qualifying car loan must send you <strong>Form 1098-VLI, Vehicle Loan Interest Statement</strong>. It is due by January 31, which for 2026 moves to Monday, February 1, 2027. Look for it in your lender's app or website too.</p>
+<ul>
+<li><strong>Box 1:</strong> the interest you paid in the year. This is the number for the calculator.</li>
+<li><strong>Box 2d:</strong> the VIN, which has to be on your tax return.</li>
+<li><strong>Boxes 6 and 7:</strong> checked if the car was new with you and if final assembly was in the US.</li>
+</ul>
+<p>Paid less than $600? The lender doesn't have to send the form. The interest can still count, so use your loan statements.</p>
+<h2 id="vin-rule">Which cars qualify?</h2>
+<p>There is no list of models, because the same model can come from different factories. The IRS lets you rely on the factory in the VIN or on the final assembly point on the window label. The car must also weigh less than 14,000 pounds loaded (its gross vehicle weight rating).</p>
+<ul>
+<li><strong>Counts:</strong> new car, minivan, van, SUV, pickup or motorcycle; interest on the price, sales tax, title fees, an extended warranty or GAP cover in the same loan; the balance you refinanced.</li>
+<li><strong>Doesn't count:</strong> used cars, leases, a loan from a relative, debt from your old car rolled into the new loan, and insurance or a trailer added to it. If part of the loan is old debt, the same part of the interest is out.</li>
+<li><strong>Some business use is fine</strong> if you expected more than half of the use to be personal. Interest you deduct on Schedule C can't be deducted here again.</li>
+</ul>
+<h2 id="first-year">How much interest is in the first year of a car loan?</h2>
+<p>First 12 payments of a 72-month loan:</p>
+<div style="overflow-x:auto"><table class="breakdown"><thead><tr><th>Loan</th><th>5% APR</th><th>7% APR</th><th>9% APR</th></tr></thead><tbody><tr><td>$25,000</td><td>$1,167</td><td>$1,640</td><td>$2,116</td></tr><tr><td>$35,000</td><td>$1,633</td><td>$2,296</td><td>$2,963</td></tr><tr><td>$45,000</td><td>$2,100</td><td>$2,952</td><td>$3,810</td></tr><tr><td>$60,000</td><td>$2,800</td><td>$3,936</td><td>$5,079</td></tr></tbody></table></div>
+<p>Interest falls as the loan is paid down, so the first full year usually gives the largest deduction.</p>
+<h2 id="claim">How to claim it</h2>
+<ol>
+<li>Find the interest (Form 1098-VLI, box 1, or your loan statements) and the VIN.</li>
+<li>Fill in Part IV of <strong>Schedule 1-A (Form 1040)</strong>. Tax software asks for the same facts.</li>
+<li>Take it with the standard deduction or with itemized deductions. It lowers federal income tax only.</li>
+</ol>
+<p>Working overtime or earning tips? Those have their own lines on the same form: <a href="/tools/no-tax-on-overtime-calculator">overtime calculator</a>, <a href="/tools/no-tax-on-tips-calculator">tips calculator</a>.</p>
+<p class="note">The calculator runs in your browser and nothing is stored. The VIN lookup sends only the first 11 characters of the VIN (model and factory, not the serial number of your car) to the US government's free VIN service at NHTSA, and only when you press the button.</p>
 <h2>Questions</h2>
-<details><summary>Can I deduct car loan interest in 2026?</summary><p>Yes, up to $10,000 a year for 2025 through 2028, if the loan is for a new, US-assembled vehicle bought after 2024 for personal use. It phases out above $100,000 of income ($200,000 joint).</p></details>
-<details><summary>Do used cars or leases qualify for the car loan interest deduction?</summary><p>No. Only new vehicles bought with a loan secured by the vehicle qualify.</p></details>
+<details><summary>How do I check if my car qualifies by VIN?</summary><p>Type the first 11 characters of the VIN into the lookup on this page. It asks the government's NHTSA service where the car was built. The factory has to be in the United States, and the car must have been new when you bought it.</p></details>
+<details><summary>What is Form 1098-VLI?</summary><p>It is the Vehicle Loan Interest Statement. Lenders send it when you paid $600 or more of interest on a qualifying car loan in the year. Box 1 shows the interest you can use for the deduction.</p></details>
+<details><summary>Do used cars or leases qualify for the car loan interest deduction?</summary><p>No. The vehicle has to be new when you buy it, with a loan secured by the vehicle that started after 2024. Lease payments don't count.</p></details>
+<details><summary>What is the income limit for the car loan interest deduction?</summary><p>The deduction starts to shrink above $100,000 of modified adjusted gross income, or $200,000 for joint filers. It drops by $200 for every $1,000 over, rounded up, and that comes off your own interest amount.</p></details>
+<details><summary>Can I deduct car loan interest and take the standard deduction?</summary><p>Yes. It goes on Schedule 1-A and works with the standard deduction or with itemized deductions, for tax years 2025 through 2028.</p></details>
+<h2>Sources</h2><ul><li><a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf" rel="noopener">IRS: Schedule 1-A (Form 1040) for 2026, Part IV</a></li><li><a href="https://www.federalregister.gov/documents/2026/09/08/2026-18219/car-loan-interest-deduction" rel="noopener">Treasury and IRS: final rules on the car loan interest deduction, September 8, 2026</a></li><li><a href="https://www.irs.gov/instructions/i1098vli" rel="noopener">IRS: Instructions for Form 1098-VLI</a></li><li><a href="https://www.irs.gov/pub/irs-pdf/p6126.pdf" rel="noopener">IRS Publication 6126: Purchased a new vehicle?</a></li><li><a href="https://www.nhtsa.gov/vin-decoder" rel="noopener">NHTSA VIN Decoder</a></li></ul><p class="fine">Checked December 30, 2026. General information, not tax advice.</p>
+<p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/medical-expense-deduction-calculator"><h3>Medical expense deduction calculator</h3><p>See if your medical bills are tax-deductible above 7.5% of income.</p></a><a class="card" href="/tools/estimated-tax-safe-harbor-calculator"><h3>Estimated tax safe harbor calculator 2026</h3><p>See the smallest 2026 estimated tax payments that avoid the IRS underpayment penalty.</p></a><a class="card" href="/tools/1099-forms-january-2027"><h3>1099 forms in January 2027: what freelancers get</h3><p>When your 1099-NEC and 1099-K should arrive for 2026, the $20,000 / 200 rule, and what to do if a form is wrong or missing.</p></a><a class="card" href="/tools/missed-estimated-tax-payment"><h3>Missed an estimated tax payment?</h3><p>What to do if you missed or paid a quarterly estimated tax payment late, and how the penalty works.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
@@ -191,7 +299,7 @@
       <a href="/about">About</a>
       <a href="mailto:support@parthdarji.com">Contact</a>
     </nav>
-    <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
+    <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies. <a href="/tools/privacy">How the VIN lookup treats your data</a>. Estimates only, not financial or tax advice.</p>
   </div>
 </footer>
 <script>

@@ -114,7 +114,7 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>No tax on overtime calculator</h1>
-<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated November 23, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 30, 2026</p>
 
 <div class="tool" id="ot">
   <div class="row">
@@ -129,17 +129,17 @@
   <div class="big-number" id="ded" aria-live="polite">$0</div>
   <p class="fine" id="sub"></p>
 </div>
-<div class="tldr"><strong>In short</strong>For tax years 2025 through 2028, you can deduct the extra "half" part of overtime pay required by federal law (the premium above your regular rate), up to $12,500 a year, or $25,000 if married filing jointly. It shrinks above $150,000 of income ($300,000 joint). It lowers federal income tax only.</div>
-<p class="note">An estimate based on IRS guidance as of November 2026. Only overtime required by the Fair Labor Standards Act counts, and only the premium part: for time-and-a-half, that's the extra half. Double time still counts as the half. Overtime from union contracts or state law beyond the federal rule may not count. Social Security, Medicare and most state income taxes still apply.</p>
+<div class="tldr"><strong>In short</strong>For tax years 2025 through 2028, you can deduct the extra "half" part of overtime pay required by federal law (the premium above your regular rate), up to $12,500 a year, or $25,000 if married filing jointly. Above $150,000 of income ($300,000 joint) your deduction drops by $100 for every full $1,000 over. It lowers federal income tax only.</div>
+<p class="note">An estimate that follows <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf" rel="noopener">Schedule 1-A for 2026</a>, Part III, checked December 30, 2026. Only overtime required by the Fair Labor Standards Act counts, and only the premium part: for time-and-a-half, that's the extra half. Double time still counts as the half. Overtime from union contracts or state law beyond the federal rule may not count. Social Security, Medicare and most state income taxes still apply.</p>
 <h2>How it's calculated</h2>
 <ol class="steps">
 <li><strong>Qualified premium</strong> = half your regular rate × overtime hours × weeks.</li>
 <li><strong>Cap:</strong> up to $12,500 ($25,000 joint).</li>
-<li><strong>Phase-out:</strong> the cap drops by $100 for every $1,000 of income above $150,000 ($300,000 joint).</li>
+<li><strong>Phase-out:</strong> what is left after the cap drops by $100 for every full $1,000 of income above $150,000 ($300,000 joint).</li>
 <li><strong>Tax saved</strong> ≈ deduction × your federal bracket.</li>
 </ol>
 <h2>What to keep</h2>
-<p>Keep your pay stubs and W-2 showing overtime hours and pay. Employers are expected to report qualified overtime separately; if yours doesn't, your pay stubs are your record.</p>
+<p>Keep your pay stubs and W-2 showing overtime hours and pay. Your 2026 W-2 should show qualified overtime in Box 12 with code TT; if it doesn't, your pay stubs are your record.</p>
 <p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <script>
 (function () {
@@ -150,10 +150,10 @@
     var fs = el.fs.value, prem = n('rate') * 0.5 * n('hrs') * Math.min(52, n('wks'));
     if (fs === 'm') { document.getElementById('ded').textContent = '$0'; document.getElementById('sub').textContent = 'Married couples filing separately can\'t take this deduction.'; return; }
     var cap = fs === 'j' ? 25000 : 12500, start = fs === 'j' ? 300000 : 150000;
-    var capNow = Math.max(0, cap - Math.floor(Math.max(0, n('inc') - start) / 1000) * 100);
-    var ded = Math.min(prem, capNow), saved = ded * n('br') / 100;
+    var base = Math.min(prem, cap), cut = Math.min(base, Math.floor(Math.max(0, n('inc') - start) / 1000) * 100);
+    var ded = base - cut, saved = ded * n('br') / 100;
     document.getElementById('ded').textContent = usd.format(ded);
-    document.getElementById('sub').textContent = usd.format(prem) + ' qualified overtime premium · limit ' + usd.format(capNow) + ' · about ' + usd.format(saved) + ' less federal income tax';
+    document.getElementById('sub').textContent = usd.format(prem) + ' qualified overtime premium' + (prem > cap ? ' · ' + usd.format(cap) + ' maximum' : '') + (cut ? ' · ' + usd.format(cut) + ' cut because your income is over the limit' : '') + ' · about ' + usd.format(saved) + ' less federal income tax';
   }
   ids.forEach(function (i) { el[i].addEventListener('input', run); }); run();
 })();
