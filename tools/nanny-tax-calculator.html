@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nanny Tax Calculator 2026 and 2027: FICA and FUTA</title>
-<meta name="description" content="Free nanny tax calculator for 2026 and 2027: enter weekly pay to see Social Security, Medicare and FUTA for you and your nanny, with IRS Pub 926 rates.">
+<title>Nanny Tax Calculator 2026 and 2027: Take-Home Pay and Cost</title>
+<meta name="description" content="Free nanny tax calculator: type hourly, weekly or yearly pay to see what to hold back, your nanny&#x27;s take-home pay, your share, and the total for Schedule H.">
 <link rel="canonical" href="https://parthdarji.com/tools/nanny-tax-calculator">
 <meta name="apple-itunes-app" content="app-id=6842802757">
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nanny tax calculator 2026 and 2027">
-<meta property="og:description" content="Free nanny tax calculator for 2026 and 2027: enter weekly pay to see Social Security, Medicare and FUTA for you and your nanny, with IRS Pub 926 rates.">
+<meta property="og:description" content="Free nanny tax calculator: type hourly, weekly or yearly pay to see what to hold back, your nanny&#x27;s take-home pay, your share, and the total for Schedule H.">
 <meta property="og:url" content="https://parthdarji.com/tools/nanny-tax-calculator">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-nanny-tax-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   {
    "@type": "WebApplication",
    "name": "Nanny tax calculator 2026 and 2027",
-   "description": "Free nanny tax calculator for 2026 and 2027: enter weekly pay to see Social Security, Medicare and FUTA for you and your nanny, with IRS Pub 926 rates.",
+   "description": "Free nanny tax calculator: type hourly, weekly or yearly pay to see what to hold back, your nanny's take-home pay, your share, and the total for Schedule H.",
    "url": "https://parthdarji.com/tools/nanny-tax-calculator",
    "inLanguage": "en-US",
    "author": {
@@ -54,7 +54,15 @@
      "name": "How much is nanny tax in 2026?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "If you pay $3,000 or more in cash wages in 2026, Social Security and Medicare are 15.3% of wages: 7.65% from you and 7.65% from the employee. FUTA can add up to 0.6% of the first $7,000."
+      "text": "If you pay $3,000 or more in cash wages in 2026, Social Security and Medicare are 15.3% of wages: 7.65% from you and 7.65% from the employee. FUTA usually adds 0.6% of the first $7,000, which is $42. In California it is 2.1%, or $147."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I calculate nanny payroll each week?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Multiply the hours by the hourly rate, with time and a half after 40 hours if they don't live with you. Hold back 7.65% for Social Security and Medicare, and set aside the same amount from your own money. At $800 a week you hold back $61.20 and pay $738.80."
      }
     },
     {
@@ -114,21 +122,79 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>Nanny tax calculator 2026 and 2027</h1>
-<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 26, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 30, 2026</p>
 
-<style>.wx td:last-child{text-align:right;white-space:nowrap}.q{border:0;padding:0;margin:0 0 14px}.q legend{font-weight:600;margin-bottom:6px}.q label{display:block;padding:6px 0}</style>
+<style>.wx td:last-child,.wx th:last-child{text-align:right;white-space:nowrap}@media(max-width:480px){.nt th,.nt td{padding-left:8px;padding-right:8px;font-size:14px}.nt th{font-size:11px;letter-spacing:0}}.q{border:0;padding:0;margin:0 0 14px}.q legend{font-weight:600;margin-bottom:6px}.q label{display:block;padding:6px 0}</style>
 <div class="tool" id="nc">
   <div class="row">
     <div class="field"><label for="yr">Year</label><select id="yr"><option value="2026">2026</option><option value="2027">2027</option></select></div>
-    <div class="field"><label for="pay">Weekly cash pay ($)</label><input id="pay" type="number" min="0" step="1" value="800" inputmode="decimal"></div>
+    <div class="field"><label for="how">I know the pay</label><select id="how"><option value="week">Per week</option><option value="hour">Per hour</option><option value="year">For the whole year</option></select></div>
+    <div class="field"><label for="pay" id="lpay">Weekly cash pay ($)</label><input id="pay" type="number" min="0" step="any" value="800" inputmode="decimal"></div>
+    <div class="field" id="fh" hidden><label for="hrs">Hours a week</label><input id="hrs" type="number" min="0" max="168" step="any" value="45" inputmode="decimal"></div>
+    <div class="field" id="fo" hidden><label for="ot">Over 40 hours</label><select id="ot"><option value="yes">Pay 1.5× (lives out)</option><option value="no">Regular rate (lives in)</option></select></div>
     <div class="field"><label for="weeks">Weeks paid that year</label><input id="weeks" type="number" min="1" max="53" step="1" value="52" inputmode="numeric"></div>
-    <div class="field"><label for="who">Employee share</label><select id="who"><option value="withhold">Withheld from pay</option><option value="you">I pay it for them</option></select></div>
+    <div class="field"><label for="who">Their 7.65%</label><select id="who"><option value="withhold">Held back from pay</option><option value="you">I pay it, or never held it back</option></select></div>
+    <div class="field"><label for="st">State</label><select id="st"><option value="other">Outside California</option><option value="ca">California</option></select></div>
   </div>
   <div id="out" aria-live="polite"></div>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function money(n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function r2(n) { return Math.round((n + 1e-9) * 100) / 100; }
+  function tr(a, b) { return '<tr><td>' + a + '</td><td>' + b + '</td></tr>'; }
+  function run() {
+    var how = $('how').value, amt = parseFloat($('pay').value), hrs = parseFloat($('hrs').value), weeks = parseInt($('weeks').value, 10), y = $('yr').value;
+    var you = $('who').value === 'you', ca = $('st').value === 'ca', live = $('ot').value === 'no', next = y === '2027';
+    var line = next ? 3100 : 3000, base = next ? 192300 : 184500, rate = ca ? 0.021 : 0.006;
+    $('lpay').textContent = how === 'hour' ? 'Hourly pay ($)' : how === 'year' ? 'Total paid that year ($)' : 'Weekly cash pay ($)';
+    $('fh').hidden = $('fo').hidden = how !== 'hour';
+    if (!(amt > 0) || !(weeks > 0) || weeks > 53 || (how === 'hour' && !(hrs > 0 && hrs <= 168))) { $('out').innerHTML = '<p class="fine">Enter the pay' + (how === 'hour' ? ', hours a week' : '') + ' and the weeks paid (1 to 53).</p>'; return; }
+    var over = how === 'hour' && !live ? Math.max(0, hrs - 40) : 0;
+    var wk = how === 'hour' ? amt * (hrs + over * 0.5) : how === 'year' ? amt / weeks : amt, w;
+    wk = r2(wk); w = how === 'year' ? amt : wk * weeks;
+    var futaDue = wk * Math.min(weeks, 13) >= 1000 - 1e-6, futa = futaDue ? r2(Math.min(w, 7000) * rate) : 0;
+    var caNote = ca ? (next ? ' California’s 2027 rate comes out in November 2027, so this uses the 2026 rate of 2.1%.' : ' California’s 2026 rate is 2.1% because the state still owes the federal government.') : '';
+    var top = tr('Gross pay per week', money(wk)) + (over ? tr('<span class="fine">Includes overtime, ' + (+over.toFixed(2)) + ' hours at 1.5×</span>', money(amt * 1.5 * over)) : '');
+    if (w < line) {
+      $('out').innerHTML = '<p class="fine" style="margin:6px 0 2px">Cash wages in ' + y + '</p><div class="big-number">' + money(w) + '</div><p>Below the <strong>$' + (next ? '3,100' : '3,000') + '</strong> line, so no Social Security or Medicare tax for this worker in ' + y + '.' + (futaDue ? ' But a quarter reaches $1,000, so <strong>FUTA</strong> (federal unemployment tax) can apply: about ' + money(futa) + ' if you get the full state credit.' + caNote : '') + '</p>' + (how === 'week' ? '' : '<table class="wx">' + top + '</table>');
+      return;
+    }
+    var emp = r2(Math.min(w, base) * 0.062) + r2(w * 0.0145), hold = you ? 0 : r2(emp / weeks), net = wk - hold, mine = emp + futa + (you ? emp : 0);
+    $('out').innerHTML = '<p class="fine" style="margin:6px 0 2px">Schedule H total for ' + y + '</p><div class="big-number">' + money(2 * emp + futa) + '</div>' +
+      '<p>' + (you ? 'All of it comes from you.' : money(emp) + ' is held back from their pay. ' + money(emp + futa) + ' comes from you.') + '</p>' +
+      '<table class="wx"><tr><th scope="col">Each payday</th><th scope="col">Per week</th></tr>' + top +
+      tr(you ? 'Held back' : 'Hold back (7.65%)', money(hold)) + tr('<strong>Nanny’s take-home pay*</strong>', '<strong>' + money(net) + '</strong>') +
+      tr('Set aside for the tax, both shares', money((2 * emp + futa) / weeks)) + '</table>' +
+      '<table class="wx"><tr><th scope="col">The whole year</th><th scope="col">' + y + '</th></tr>' + tr('Cash wages', money(w)) +
+      tr('Their share, 7.65%' + (you ? ' <span class="fine">(you pay it)</span>' : ''), money(emp)) + tr('Your share, 7.65%', money(emp)) + tr('FUTA, ' + (ca ? '2.1%' : '0.6%') + ' of the first $7,000', money(futa)) +
+      tr('<strong>Total cost to you, wages and tax</strong>', '<strong>' + money(w + mine) + '</strong>') + '</table>' +
+      '<p class="fine">' + (futaDue ? 'FUTA can be up to ' + money(Math.min(w, 7000) * 0.06) + ' (6%) if you don’t pay state unemployment tax on time.' + caNote : 'No FUTA: no quarter reaches $1,000 at this pay. It can still apply if you paid $1,000 or more in any quarter of this year or last, counting all your household workers.') + ' *Before any income tax you both agree to hold back. State taxes are not included.</p>';
+  }
+  $('nc').addEventListener('input', run);
+  $('nc').addEventListener('change', function (e) {
+    if (e.target.id === 'how') $('pay').value = { hour: 20, week: 800, year: 41600 }[e.target.value];
+    run();
+  });
+  run();
+})();
+</script>
 </div>
 <aside class="promo appcard"><img src="/images/home/nannybook-icon-2.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Nannybook</strong> · Do this every payday without the math. Log the hours and Nannybook shows what to hold back, what to pay and what to set aside.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6842802757?pt=128719990&amp;ct=tools-nanny-tax-calculator&amp;mt=8">Get Nannybook for iPhone</a> <a class="how" href="/nannybook/">See how it works</a></div></aside>
-<div class="tldr"><strong>In short</strong>If you pay one household worker <strong>$3,000 or more</strong> in cash wages in 2026 (<strong>$3,100</strong> in 2027), you owe 7.65% Social Security and Medicare and they owe 7.65%. FUTA adds up to 0.6% of the first $7,000. Enter the pay above to see the numbers.</div>
-<p class="note">Uses 2026 and 2027 federal rates from IRS Publication 926: Social Security 6.2% each side (up to $184,500 of wages in 2026, $192,300 in 2027), Medicare 1.45% each side, FUTA 6% of the first $7,000 with up to a 5.4% credit for paying state unemployment. Doesn't include state taxes, the 0.9% Additional Medicare Tax over $200,000, or income tax withholding (optional if you both agree).</p>
+<div class="tldr"><strong>In short</strong>If you pay one household worker <strong>$3,000 or more</strong> in cash wages in 2026 (<strong>$3,100</strong> in 2027), the tax is 15.3% of their pay: 7.65% from them and 7.65% from you. Federal unemployment tax (FUTA) usually adds $42 a year per worker, or $147 in California for 2026.</div>
+<p class="note">Federal tax only, from IRS Publication 926: Social Security 6.2% each side (up to $184,500 of wages in 2026, $192,300 in 2027), Medicare 1.45% each side, and FUTA. It leaves out state taxes, the extra 0.9% Medicare tax over $200,000, and income tax, which you hold back only if you both agree.</p>
+<h2>Nanny tax by weekly pay</h2>
+<p>For 2026, 52 paid weeks, with the 7.65% held back, outside California. The Schedule H total is your tax plus what you held back.</p>
+<table class="nt"><tr><th scope="col">Weekly pay</th><th scope="col">Take-home</th><th scope="col">Your tax, a year</th><th scope="col">Schedule H total</th></tr>
+<tr><td>$300</td><td>$277.05</td><td>$1,235.40</td><td>$2,428.80</td></tr><tr><td>$500</td><td>$461.75</td><td>$2,031.00</td><td>$4,020.00</td></tr><tr><td>$700</td><td>$646.45</td><td>$2,826.60</td><td>$5,611.20</td></tr><tr><td>$800</td><td>$738.80</td><td>$3,224.40</td><td>$6,406.80</td></tr><tr><td>$1,000</td><td>$923.50</td><td>$4,020.00</td><td>$7,998.00</td></tr><tr><td>$1,200</td><td>$1,108.20</td><td>$4,815.60</td><td>$9,589.20</td></tr></table>
+<h2>Paid all year and never held anything back?</h2>
+<p>This is common, and you can still file on time. If you didn't hold back their 7.65%, you owe it as well as your own. Choose "I pay it, or never held it back" and "For the whole year", then type the total from your bank or payment app. The W-2 is due February 1, 2027. The <a href="/tools/nanny-w2-schedule-h-guide">W-2 and Schedule H guide</a> shows which boxes change.</p>
+<h2>What a nanny really costs</h2>
+<p>Plan for the wages, plus 7.65%, plus FUTA. At $800 a week for a full year, that is $41,600 in wages and $3,224.40 in federal tax from you. State unemployment tax comes on top, and its rate depends on your state. Overtime can matter more than tax: under federal rules, a nanny who doesn't live with you earns time and a half after 40 hours in a week. A live-in nanny is exempt from the federal rule, but some states have their own.</p>
+<h2>California pays more FUTA</h2>
+<p>For 2026, California is the only state where the usual FUTA credit is cut. The rate there is 2.1% of the first $7,000 instead of 0.6%, so <strong>$147 per worker, not $42</strong>. The extra goes on Schedule H.</p>
+<h2>Are you the nanny or babysitter?</h2>
+<p>If the family decides what you do and how, you're usually their employee. They give you a W-2, and you don't pay self-employment tax on that pay. If you really work for yourself, for example you look after several families' children in your own home and set the terms, use the <a href="/tools/1099-tax-calculator">self-employed tax calculator</a>.</p>
 <h2>What changes in 2027</h2>
 <table><tr><th scope="col">Rule</th><th scope="col">2026</th><th scope="col">2027</th></tr>
 <tr><td>Tax starts at, per worker</td><td>$3,000</td><td>$3,100</td></tr>
@@ -139,11 +205,10 @@
 <tr><td>Schedule H due</td><td>Apr 15, 2027</td><td>Apr 18, 2028</td></tr></table>
 <h2>Who doesn't count</h2>
 <p>Don't count wages you pay to your spouse, your child under 21, your parent (with exceptions), or anyone under 18 at any time in the year unless household work is their main job. Not sure? Use <a href="/tools/do-i-owe-nanny-tax">Do I owe nanny tax?</a></p>
-<h2>What to do next</h2>
-<p>For 2026 pay: get an EIN, give the W-2 by February 1, 2027, and file Schedule H with your 2026 return. Steps: <a href="/tools/nanny-w2-schedule-h-guide">nanny W-2 and Schedule H guide</a>.</p>
 
 <h2>Questions</h2>
-<details><summary>How much is nanny tax in 2026?</summary><p>If you pay $3,000 or more in cash wages in 2026, Social Security and Medicare are 15.3% of wages: 7.65% from you and 7.65% from the employee. FUTA can add up to 0.6% of the first $7,000.</p></details>
+<details><summary>How much is nanny tax in 2026?</summary><p>If you pay $3,000 or more in cash wages in 2026, Social Security and Medicare are 15.3% of wages: 7.65% from you and 7.65% from the employee. FUTA usually adds 0.6% of the first $7,000, which is $42. In California it is 2.1%, or $147.</p></details>
+<details><summary>How do I calculate nanny payroll each week?</summary><p>Multiply the hours by the hourly rate, with time and a half after 40 hours if they don't live with you. Hold back 7.65% for Social Security and Medicare, and set aside the same amount from your own money. At $800 a week you hold back $61.20 and pay $738.80.</p></details>
 <details><summary>What is the nanny tax threshold for 2027?</summary><p>$3,100 in cash wages to one household worker, up from $3,000 in 2026. The Social Security wage base rises to $192,300. The 7.65% rate for each side stays the same.</p></details>
 <details><summary>Can I pay my nanny's share myself?</summary><p>Yes. IRS Publication 926 says you can choose to pay the employee's share instead of withholding it. It then counts as extra wages for income tax.</p></details>
 <details><summary>Does this include state taxes?</summary><p>No. State unemployment, disability and income tax rules differ. Check your state's agency.</p></details>
@@ -153,38 +218,11 @@
 <li><a href="https://www.irs.gov/pub/irs-prior/p926--2026.pdf">IRS Publication 926 (2026), PDF</a></li>
 <li><a href="https://www.irs.gov/taxtopics/tc756">IRS Topic 756, Employment taxes for household employees</a></li>
 <li><a href="https://www.irs.gov/forms-pubs/about-schedule-h-form-1040">IRS: About Schedule H (Form 1040)</a></li>
-<li><a href="https://www.irs.gov/instructions/i1040sh">IRS: Instructions for Schedule H</a></li>
+<li><a href="https://www.irs.gov/instructions/i1040sh">IRS: Instructions for Schedule H (2026), with the California FUTA rate</a></li>
+<li><a href="https://www.law.cornell.edu/cfr/text/29/552.100">29 CFR 552.100, overtime for household workers</a> and <a href="https://www.law.cornell.edu/cfr/text/29/552.102">552.102, live-in workers</a></li>
 </ul>
-<p class="fine">Checked December 26, 2026. General information, not tax advice. State unemployment, disability and income tax rules differ by state; check your state's tax or labor agency.</p>
-
-<script>
-(function () {
-  function $(id) { return document.getElementById(id); }
-  function money(n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function run() {
-    var pay = parseFloat($('pay').value), weeks = parseInt($('weeks').value, 10), you = $('who').value === 'you', y = $('yr').value, line = y === '2027' ? 3100 : 3000, base = y === '2027' ? 192300 : 184500;
-    var futaDue = pay * Math.min(weeks, 13) >= 1000;
-    if (!(pay > 0) || !(weeks > 0) || weeks > 53) { $('out').innerHTML = '<p class="fine">Enter weekly cash pay and the weeks paid.</p>'; return; }
-    var w = pay * weeks;
-    if (w < line) {
-      $('out').innerHTML = '<p class="fine" style="margin:6px 0 2px">Cash wages in ' + y + '</p><div class="big-number">' + money(w) + '</div><p>Below the <strong>' + money(line).replace('.00', '') + '</strong> line, so no Social Security or Medicare tax for this employee in ' + y + '.' + (futaDue ? ' But you paid $1,000 or more in a quarter, so <strong>FUTA</strong> (federal unemployment) tax may apply: about ' + money(Math.min(w, 7000) * 0.006) + ' if you get the full state credit.' : '') + '</p>';
-      return;
-    }
-    var ssw = Math.min(w, base), ss = ssw * 0.062, mc = w * 0.0145, emp = ss + mc;
-    var futa = futaDue ? Math.min(w, 7000) * 0.006 : 0, futaMax = Math.min(w, 7000) * 0.06;
-    var yours = emp + futa + (you ? emp : 0);
-    var net = you ? pay : pay - emp / weeks;
-    $('out').innerHTML = '<p class="fine" style="margin:6px 0 2px">Your total federal nanny tax for ' + y + '</p><div class="big-number">' + money(yours) + '</div>' +
-      '<table class="wx"><tr><td>Cash wages</td><td>' + money(w) + '</td></tr>' +
-      '<tr><td>Employee share (7.65%)</td><td>' + money(emp) + (you ? ' <span class="fine">(you pay it)</span>' : ' <span class="fine">(withheld)</span>') + '</td></tr>' +
-      '<tr><td>Your share (7.65%)</td><td>' + money(emp) + '</td></tr>' +
-      '<tr><td>FUTA (0.6% with full credit)</td><td>' + money(futa) + '</td></tr>' +
-      '<tr><td>Nanny’s take-home per week*</td><td>' + money(net) + '</td></tr></table>' +
-      '<p class="fine">' + (futaDue ? 'FUTA can be up to ' + money(futaMax) + ' (6%) if you don’t pay state unemployment on time.' : 'No FUTA: no quarter reaches $1,000 at this pay. It can still apply if you paid $1,000 or more in any quarter of this year or last, counting all your household workers.') + ' *Before any income tax you agree to withhold.</p>';
-  }
-  $('nc').addEventListener('input', run); $('nc').addEventListener('change', run); run();
-})();
-</script><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
+<p class="fine">Checked December 30, 2026. General information, not tax advice. State unemployment, disability and income tax rules differ by state; check your state's tax or labor agency.</p>
+<p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/do-i-owe-nanny-tax"><h3>Do I owe nanny tax?</h3><p>Answer four questions to see whether 2026 or 2027 household employment taxes apply to you.</p></a><a class="card" href="/tools/nanny-w2-schedule-h-guide"><h3>Nanny W-2 and Schedule H guide</h3><p>Step by step: EIN, W-2, W-3 and Schedule H for a nanny or caregiver, with 2027 dates.</p></a><a class="card" href="/tools/dependent-care-fsa-nanny-receipt"><h3>Nanny receipt for a dependent care FSA</h3><p>Fill in the dates and pay, print a receipt your nanny can sign, and see what FSA plans ask for.</p></a><a class="card" href="/tools/w-2-vs-1099-taxes"><h3>W-2 vs 1099: how your taxes differ</h3><p>Employee or contractor: who withholds tax, the 15.3% self-employment tax, quarterly payments and what you can deduct.</p></a></div><script>
 (function () {
