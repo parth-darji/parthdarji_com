@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Export Fuelly, Fuelio or Drivvo Data: Free CSV Converter</title>
+<meta name="description" content="How to export your fuel log from Fuelly, Fuelio or Drivvo, and a free converter that turns the file into one clean CSV. It runs in your browser.">
+<link rel="canonical" href="https://parthdarji.com/tools/export-fuelly-fuelio-drivvo-data">
+<meta name="apple-itunes-app" content="app-id=6842913690">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Move your Fuelly, Fuelio or Drivvo history">
+<meta property="og:description" content="How to export your fuel log from Fuelly, Fuelio or Drivvo, and a free converter that turns the file into one clean CSV. It runs in your browser.">
+<meta property="og:url" content="https://parthdarji.com/tools/export-fuelly-fuelio-drivvo-data">
+<meta property="og:image" content="https://parthdarji.com/images/og/tools-export-fuelly-fuelio-drivvo-data.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=22">
+<style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
+<link rel="manifest" href="/tools/manifest.webmanifest">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Move your Fuelly, Fuelio or Drivvo history",
+   "description": "How to export your fuel log from Fuelly, Fuelio or Drivvo, and a free converter that turns the file into one clean CSV. It runs in your browser.",
+   "url": "https://parthdarji.com/tools/export-fuelly-fuelio-drivvo-data",
+   "inLanguage": "en-US",
+   "author": {
+    "@type": "Person",
+    "name": "Parth Darji",
+    "url": "https://parthdarji.com/about"
+   },
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is my file uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Your browser reads the file and makes the new one on your own device. Nothing is sent or saved."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my Fuelio CSV look wrong in Excel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It holds several tables in one file, each under a line that starts with ##. A spreadsheet expects a single table. The converter keeps the fill-ups and the services and puts them in one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will my average MPG be the same as before?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It should be close. The converter measures from full tank to full tank and skips the gap after a missed fill-up. Apps differ in how they average, so a small difference is normal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I move from Fuelly to Fuelio or Drivvo with this?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The clean CSV is a plain table, so it helps with any app that lets you match columns. Each app has its own import rules, so check its help page first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if my dates are mixed up?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "When a file could be read as month first or day first, the converter asks you. Compare one fill-up with your old app before you download."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tools",
+     "item": "https://parthdarji.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Move your Fuelly, Fuelio or Drivvo history",
+     "item": "https://parthdarji.com/tools/export-fuelly-fuelio-drivvo-data"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<article class="article read">
+<div class="crumbs"><a href="/tools/">Free tools</a></div>
+<h1>Move your Fuelly, Fuelio or Drivvo history</h1>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 30, 2026</p>
+<div class="tool" id="fuel-tool">
+  <div class="field"><label for="file">Your exported file (CSV)</label><input id="file" type="file" accept=".csv,.txt,text/csv,text/plain,text/comma-separated-values"></div>
+  <p class="fine" id="msg" aria-live="polite">Works with files from Fuelly, Fuelio, Drivvo and most plain fuel logs.</p>
+  <p class="fine">No file yet? <button class="linkbtn" type="button" id="sample" style="background:none;border:0;padding:4px 0;color:var(--brand);font:inherit;text-decoration:underline;cursor:pointer">Try a sample</button></p>
+  <div class="field" id="orderbox" hidden><label for="order">How are the dates in this file written?</label><select id="order"><option value="m">Month first (3/4 is March 4)</option><option value="d">Day first (3/4 is April 3)</option></select></div>
+  <div class="results" id="out" hidden></div>
+</div>
+<aside class="promo appcard"><img src="/images/home/fuellog-icon-2.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Fuel Log</strong> · Looking for a new home for your history? Fuel Log is a private logbook on your iPhone. Import this file and your MPG and costs carry on from there.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6842913690?pt=128719990&amp;ct=tools-export-fuelly-fuelio-drivvo-data&amp;mt=8">Get Fuel Log for iPhone</a> <a class="how" href="/fuellog/">See how it works</a></div></aside>
+<script>
+/* Reads Fuelly, Fuelio, Drivvo and plain fuel log CSV files. Same rules as car-log/CarLog/Core/CSVImport.swift + CSVSections.swift: change them together. */
+var FuelCSV = (function () {
+  var UK = 4.54609, LEAVE = /^(parking|tolls?|fines|tickets?|peajes?|multas?|estacionamiento|estacionamento|pedagio)$/;
+  function key(s) { return String(s == null ? '' : s).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function rows(t) {
+    t = t.replace(/^\uFEFF/, '');
+    var n = {}, q = false, i, c;
+    for (i = 0; i < t.length; i++) { c = t[i]; if (c === '"') q = !q; else if (!q) { if (c === '\n' || c === '\r') { if (Object.keys(n).length) break; } else if (c === ',' || c === ';' || c === '\t') n[c] = (n[c] || 0) + 1; } }
+    var sep = Object.keys(n).sort(function (a, b) { return n[b] - n[a]; })[0] || ',', out = [], cells = [], cell = '', line = 1, start = 1;
+    function endRow() { cells.push(cell); cell = ''; if (cells.some(function (x) { return x.trim(); })) out.push({ line: start, c: cells }); cells = []; }
+    q = false;
+    for (i = 0; i < t.length; i++) {
+      c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += c; i++; } else q = false; } else { cell += c; if (c === '\n') line++; } }
+      else if (c === '"' && !cell.trim()) { cell = ''; q = true; }
+      else if (c === sep) { cells.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; endRow(); line++; start = line; }
+      else cell += c;
+    }
+    if (cell || cells.length) endRow();
+    return out;
+  }
+  function num(s, whole) {
+    var t = String(s == null ? '' : s).replace(/[^0-9.,-]/g, '');
+    if (!/\d/.test(t)) return null;
+    var c = t.lastIndexOf(','), d = t.lastIndexOf('.');
+    if (c >= 0 && d >= 0) t = c > d ? t.replace(/\./g, '').replace(/,/g, '.') : t.replace(/,/g, '');
+    else if (c >= 0) { var p = t.split(','); t = t.replace(/,/g, p.length > 2 || (whole && p.length === 2 && p[1].length === 3) ? '' : '.'); }
+    else if (/^\d{1,3}(\.\d{3}){2,}$/.test(t)) t = t.replace(/\./g, '');
+    var v = Number(t); return isFinite(v) ? v : null;
+  }
+  function flag(s) { return ['1', '1.0', 'yes', 'true', 'y', 'full', 'si', 'lleno'].indexOf(key(s)) >= 0; }
+  function parts(s) { var p = String(s || '').trim().split(/[\sT]/)[0].split(/[\/.\-]/); return p.length === 3 && p.every(function (x) { return /^\d+$/.test(x); }) ? p.map(Number) : null; }
+  function day(s, dayFirst) {
+    var p = parts(s), y, m, d; if (!p) return null;
+    if (p[0] > 31) { y = p[0]; m = p[1]; d = p[2]; } else { y = p[2]; m = p[dayFirst ? 1 : 0]; d = p[dayFirst ? 0 : 1]; }
+    if (y < 100) y += y < 70 ? 2000 : 1900;
+    var t = new Date(Date.UTC(y, m - 1, d));
+    if (y < 1950 || t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d || t > new Date(Date.now() + 1728e5)) return null;
+    return t.toISOString().slice(0, 10);
+  }
+  function proven(list) { for (var i = 0; i < list.length; i++) { var p = parts(list[i]); if (p && p[0] <= 31) { if (p[0] > 12) return true; if (p[1] > 12) return false; } } return null; }
+  function money(v) { return Math.round(v * 100) / 100; }
+  function road(s) { return key(s) === 'fine' || key(s).split(/[^a-z]+/).some(function (w) { return LEAVE.test(w); }); }
+  function fail(m) { var e = new Error(m); e.known = true; throw e; }
+  var NOUNIT = 'This file does not measure fuel in gallons or liters, so it can\u2019t be converted here.';
+
+  function read(text, dayFirst) {
+    var all = rows(text); if (!all.length) fail('This file is empty.');
+    if (all.length > 30000) fail('This file is too big to be a fuel log.');
+    var isHead = function (r) { return /^\s*##/.test(r.c[0]) && r.c.slice(1).every(function (x) { return !x.trim(); }); };
+    var R = { app: 'CSV', miles: true, gal: true, fills: [], services: [], skipped: [], asked: false, trip: false };
+    R.skip = function (r, why) { R.skipped.push({ line: r.line, why: why }); };
+    if (all.length && isHead(all[0])) {
+      var P = [], name;
+      all.forEach(function (r) { if (isHead(r)) P.push({ n: key(r.c[0].replace(/^\s*#+/, '')), h: null, r: [] }); else { var p = P[P.length - 1]; if (!p.h) p.h = r.c.map(key); else p.r.push(r); } });
+      P.forEach(function (p) { p.h = p.h || []; }); name = P[0].n;
+      (name === 'vehicle' ? fuelio : drivvo)(P, R); wrongWay(R);
+      R.services.forEach(function (s) {
+        if (s.odo > 0 || !R.fills.length) return;
+        var mine = R.fills.filter(function (f) { return f.car === s.car && f.date; }).sort(byDate), before = mine.filter(function (f) { return f.date <= s.date; });
+        var f = before.length ? before[before.length - 1] : mine[0]; if (f) s.odo = f.odo;
+      });
+    } else { plain(all, R, dayFirst); if (!R.trip) wrongWay(R); }
+    R.fills.sort(function (a, b) { return (a.car > b.car) - (a.car < b.car) || a.odo - b.odo || byDate(a, b); }); R.services.sort(byDate);
+    R.skipped.sort(function (a, b) { return a.line - b.line; });
+    if (!R.fills.length && !R.services.length) fail('No fill-ups or services could be read from this file.');
+    return R;
+  }
+  /* Drops fill-ups whose odometer can't be right next to the others: all but the longest run that only goes up. Keeps all when more than a fifth disagree. */
+  function wrongWay(R) {
+    var cars = {}, out = [];
+    R.fills.forEach(function (f) { (cars[' ' + f.car] = cars[' ' + f.car] || []).push(f); });
+    Object.keys(cars).forEach(function (k) {
+      var a = cars[k].slice().sort(function (x, y) { return byDate(x, y) || x.odo - y.odo; }), tails = [], before = [], keep = {}, i;
+      a.forEach(function (f, n) { var lo = 0, hi = tails.length; while (lo < hi) { var m = (lo + hi) >> 1; if (a[tails[m]].odo <= f.odo) lo = m + 1; else hi = m; } before[n] = lo ? tails[lo - 1] : -1; tails[lo] = n; });
+      for (i = tails[tails.length - 1]; i >= 0; i = before[i]) keep[i] = 1;
+      var bad = a.filter(function (f, n) { return !keep[n]; }); if (bad.length * 5 <= a.length) out = out.concat(bad);
+    });
+    out.forEach(function (f) { R.skip({ line: f.line }, 'odometer doesn\u2019t fit its date'); });
+    R.fills = R.fills.filter(function (f) { return out.indexOf(f) < 0; });
+  }
+  function byDate(a, b) { return (a.date > b.date) - (a.date < b.date); }
+  function addFill(R, r, f) {
+    if (!f.date) return R.skip(r, 'no readable date');
+    if (f.vol == null || f.vol <= 0 || f.vol >= 2000 * (R.gal ? 1 : 4)) return R.skip(r, 'no fuel amount');
+    if (f.odo == null || f.odo < 0) return R.skip(r, 'no odometer reading');
+    f.cost = f.cost > 0 ? f.cost : 0; f.line = r.line; R.fills.push(f);
+  }
+  function addService(R, r, s) { if (!s.date) return R.skip(r, 'no readable date'); s.odo = s.odo > 0 ? s.odo : 0; s.cost = s.cost > 0 ? s.cost : 0; R.services.push(s); }
+
+  function fuelio(P, R) {
+    R.app = 'Fuelio';
+    var find = function (n) { return P.filter(function (p) { return p.n === n; })[0]; };
+    var log = find('log') || find('costs'), veh = find('vehicle'), kinds = {}, car = '', model = '', order = null;
+    if (!log) fail('No fill-ups or services could be read from this file.');
+    var set = function (k) { return veh && veh.r[0] ? String(veh.r[0].c[veh.h.indexOf(k)] || '').trim() : ''; };
+    var oh = log.h.filter(function (h) { return /^odo/.test(h); })[0] || '', fh = ((find('log') || {}).h || []).filter(function (h) { return /^fuel.*\(/.test(h); })[0] || '';
+    R.miles = oh.indexOf('(mi') >= 0 || (oh.indexOf('(km') < 0 && set('distunit') === '1');
+    var uk = /uk|imp/.test(fh) || (!fh && set('fuelunit') === '2'), us = !uk && (fh.indexOf('gal') >= 0 || (!fh && set('fuelunit') === '1'));
+    if (fh && !uk && !us && !/lit|\(l/.test(fh)) fail(NOUNIT);
+    R.gal = us;
+    P.forEach(function (p) {
+      var col = function (n) { for (var i = 0; i < p.h.length; i++) if (p.h[i] === n || p.h[i].indexOf(n + ' (') === 0 || p.h[i].indexOf(n + '(') === 0) return i; return -1; };
+      var at = function (r, n) { return String(r.c[col(n)] || '').trim(); };
+      if (p.n === 'vehicle' && p.r[0]) {
+        car = at(p.r[0], 'name'); model = ['make', 'model', 'year'].map(function (k) { return at(p.r[0], k); }).filter(Boolean).join(' ');
+        var f = at(p.r[0], 'importcsvdateformat').toLowerCase().replace(/^[^a-z]+/, '')[0]; order = f === 'd' ? true : false;
+      } else if (p.n === 'log') {
+        var fi = p.h.indexOf(fh);
+        p.r.forEach(function (r) {
+          if (/^2(\.0)?$/.test(at(r, 'tanknumber'))) return R.skip(r, 'it\u2019s for a second fuel tank');
+          var v = num(r.c[fi]), c = num(at(r, 'price')), each = num(at(r, 'volumeprice')) || 0;
+          if (c == null && each > 0 && v != null) c = money(v * each);
+          addFill(R, r, { car: car, model: model, date: day(at(r, 'data') || at(r, 'date'), order), odo: num(at(r, 'odo'), true), vol: v != null && uk ? v * UK : v, cost: c, full: !at(r, 'full') || flag(at(r, 'full')), missed: flag(at(r, 'missed')), place: at(r, 'city'), note: at(r, 'notes') });
+        });
+      } else if (p.n === 'costcategories') p.r.forEach(function (r) { kinds[at(r, 'costtypeid')] = at(r, 'name'); });
+      else if (p.n === 'costs') p.r.forEach(function (r) {
+        if (flag(at(r, 'istemplate')) || flag(at(r, 'isincome'))) return;
+        var id = at(r, 'costtypeid'), kind = kinds[id] || '';
+        if (['5', '7', '8'].indexOf(id) >= 0 || road(kind)) return R.skip(r, 'parking, tolls and fines are left out');
+        addService(R, r, { car: car, model: model, date: day(at(r, 'date'), order), odo: num(at(r, 'odo'), true), item: at(r, 'costtitle') || kind || 'Service', cost: num(at(r, 'cost')), place: '', note: at(r, 'notes') });
+      });
+    });
+  }
+
+  function drivvo(P, R) {
+    R.app = 'Drivvo';
+    var log = P.filter(function (p) { return p.h.length > 5 && p.h[3].indexOf('/') >= 0; })[0], any = log || P.filter(function (p) { return p.h.length; })[0];
+    if (!any) fail('No fill-ups or services could be read from this file.');
+    var price = log ? log.h[3].split('/').pop().trim() : '', gal = price.indexOf('gal') >= 0, uk = gal && /uk|imp/.test(price);
+    if (log && !gal && price[0] !== 'l') fail(NOUNIT);
+    R.miles = any.h[0].indexOf('(mi') >= 0; R.gal = gal && !uk;
+    var english = any.n.indexOf('refuel') === 0, dates = [];
+    P.forEach(function (p) { p.r.forEach(function (r) { dates.push(r.c[1]); }); });
+    var order = proven(dates); if (order == null) order = !R.miles;
+    P.forEach(function (p, i) {
+      var at = function (r, n, d) { var k = p.h.indexOf(n); return String(r.c[k >= 0 ? k : d] || '').trim(); };
+      if (p === log) p.r.forEach(function (r) {
+        var v = num(at(r, 'volume', 5)), k = p.h.indexOf('volume'), two = k >= 0 ? p.h.indexOf('volume', k + 1) : -1;
+        if (!(v > 0) && two > 0 && num(r.c[two]) > 0) return R.skip(r, 'it\u2019s for a second fuel tank');
+        addFill(R, r, { car: '', model: '', date: day(at(r, 'date', 1), order), odo: num(r.c[0], true), vol: v != null && uk ? v * UK : v, cost: num(at(r, 'total cost', 4)), full: ['no', 'nao', 'non', 'nein', 'nie', 'nee', 'false', '0'].indexOf(key(at(r, 'filled tank completely', 6))) < 0, missed: false, place: at(r, 'gas station', -1), note: at(r, 'notes', -1) });
+      });
+      else if (/^(service|expense)/.test(p.n) || (!english && (i === 1 || i === 2))) p.r.forEach(function (r) {
+        var e = /^expense/.test(p.n), item = at(r, e ? 'type of expense' : 'type of service', 3);
+        if (road(item)) return R.skip(r, 'parking, tolls and fines are left out');
+        addService(R, r, { car: '', model: '', date: day(at(r, 'date', 1), order), odo: num(r.c[0], true), item: item || 'Service', cost: num(at(r, 'total cost', 2)), place: at(r, e ? 'local expense' : 'local service', 4), note: at(r, 'notes', -1) });
+      });
+    });
+  }
+
+  function plain(all, R, dayFirst) {
+    var h = all[0].c.map(key), col = function (a) { for (var i = 0; i < a.length; i++) { var k = h.indexOf(a[i]); if (k >= 0) return k; } return -1; };
+    if (h.indexOf('fuelup_date') >= 0 || h.indexOf('cost/gallon') >= 0) R.app = 'Fuelly';
+    var date = col(['fuelup_date', 'date', 'fill date', 'fuel date', 'datetime']), oMi = col(['odometer (mi)', 'odometer (miles)']), oKm = col(['odometer (km)']), odo = oMi >= 0 ? oMi : oKm >= 0 ? oKm : col(['odometer', 'odo', 'odometer reading', 'mileage']);
+    var tMi = col(['miles', 'trip miles', 'distance (mi)', 'miles driven']), tKm = col(['km', 'kilometers', 'kilometres', 'distance (km)']), trip = tMi >= 0 ? tMi : tKm;
+    var vG = col(['gallons', 'volume (gal)', 'gal', 'fuel (gal)']), vL = col(['litres', 'liters', 'volume (l)', 'l', 'fuel (l)']), vol = vG >= 0 ? vG : vL >= 0 ? vL : col(['volume', 'quantity', 'fuel', 'amount', 'qty']);
+    var total = col(['total', 'cost', 'total cost', 'total_cost', 'total price', 'total paid', 'amount paid']), price = col(['price', 'price per gallon', 'price/gallon', 'price per unit', 'price per liter', 'price per litre', 'price/liter', 'cost/gallon', 'cost/liter', 'cost/litre']);
+    var part = col(['partial_fuelup', 'partial', 'partial fill', 'partial tank']), full = col(['full tank', 'filled up', 'full', 'is full']), miss = col(['missed_fuelup', 'missed', 'missed fuelup', 'skipped before']);
+    var car = col(['car_name', 'vehicle', 'car', 'vehicle name']), model = col(['model']), type = col(['type']), item = col(['item', 'services', 'service']), place = col(['shop/station', 'station', 'gas brand', 'brand', 'gas station', 'location']), note = col(['note', 'notes']);
+    var need = []; if (date < 0) need.push('date'); if (odo < 0 && trip < 0) need.push('odometer or miles'); if (vol < 0) need.push('gallons or liters');
+    if (need.length) fail('This doesn\u2019t look like a fuel log. Missing: ' + need.join(', ') + '.');
+    R.miles = oKm >= 0 || (oMi < 0 && tMi < 0 && tKm >= 0) ? false : oMi >= 0 || tMi >= 0 ? true : vL < 0; R.gal = vG >= 0 || (vL < 0 && R.miles);
+    var body = all.slice(1), dates = body.map(function (r) { return r.c[date]; }), order = proven(dates);
+    if (order == null) { R.asked = dates.some(function (d) { var p = parts(d); return p && p[0] <= 12 && p[1] <= 12 && p[0] !== p[1]; }); order = dayFirst == null ? !R.miles : dayFirst; }
+    R.dayFirst = order; R.trip = odo < 0;
+    var at = function (r, k) { return k < 0 ? '' : String(r.c[k] || '').trim(); };
+    body.forEach(function (r) {
+      var d = day(at(r, date), order), o = num(at(r, odo), true), c = { car: at(r, car), model: at(r, model), date: d, place: at(r, place).replace(/^'(?=[=+\-@])/, ''), note: at(r, note).replace(/^'(?=[=+\-@])/, '') };
+      if (/^servic/.test(key(at(r, type)))) { c.odo = o; c.item = at(r, item) || 'Service'; c.cost = num(at(r, total)); return addService(R, r, c); }
+      var v = num(at(r, vol)), t = num(at(r, total)), p = num(at(r, price));
+      c.vol = v; c.cost = t != null ? t : p != null && v != null ? money(p * v) : 0; c.odo = R.trip ? num(at(r, trip)) : o;
+      c.full = part >= 0 ? !flag(at(r, part)) : full >= 0 && at(r, full) ? flag(at(r, full)) : true; c.missed = flag(at(r, miss));
+      addFill(R, r, c);
+    });
+  }
+
+  /* Average economy between full tanks, one car at a time. */
+  function economy(R) {
+    var dist = 0, vol = 0, cars = {};
+    R.fills.forEach(function (f) { (cars[f.car] = cars[f.car] || []).push(f); });
+    Object.keys(cars).forEach(function (k) {
+      var last = null, add = 0;
+      cars[k].slice().sort(function (a, b) { return R.trip ? byDate(a, b) : a.odo - b.odo; }).forEach(function (f) {
+        if (R.trip) return;
+        if (f.missed) last = null;
+        if (last != null) { add += f.vol; if (f.full && f.odo > last) { dist += f.odo - last; vol += add; } }
+        if (f.full) { last = f.odo; add = 0; }
+      });
+    });
+    return vol > 0 && dist > 0 ? { dist: dist, vol: vol } : null;
+  }
+  function cell(s) { s = String(s == null ? '' : s).replace(/[\r\n]+/g, ' '); if (/^[=+\-@\t]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
+  function fix(v, n) { return String(Number(v.toFixed(n))); }
+  function csv(R) {
+    var mi = R.miles ? 'mi' : 'km', out = [['Type', 'Date', 'Vehicle', 'Model', R.trip ? (R.miles ? 'Miles' : 'Km') : 'Odometer (' + mi + ')', 'Item', 'Volume (' + (R.gal ? 'gal' : 'L') + ')', 'Cost', 'Full tank', 'Shop/Station', 'Note', 'Skipped before'].join(',')];
+    R.fills.forEach(function (f) { out.push(['Fuel', f.date, cell(f.car), cell(f.model), fix(f.odo, 3), 'Fuel', fix(f.vol, 3), f.cost.toFixed(2), f.full ? 'yes' : 'no', cell(f.place), cell(f.note), f.missed ? 'yes' : 'no'].join(',')); });
+    R.services.forEach(function (s) { out.push(['Service', s.date, cell(s.car), cell(s.model), fix(s.odo, 3), cell(s.item), '', s.cost.toFixed(2), '', cell(s.place), cell(s.note), ''].join(',')); });
+    return out.join('\r\n') + '\r\n';
+  }
+  return { read: read, csv: csv, economy: economy };
+})();
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, text = '', name = 'fuel-log', url = null;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function n(v, d) { return v.toLocaleString('en-US', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); }
+  function many(c, one) { return n(c) + ' ' + one + (c === 1 ? '' : 's'); }
+  function when(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
+  function show(order) {
+    var out = $('out'), msg = $('msg'), R;
+    if (url) { URL.revokeObjectURL(url); url = null; }
+    try { R = FuelCSV.read(text, order); } catch (e) { out.hidden = true; $('orderbox').hidden = true; msg.textContent = e.known ? e.message : 'This file could not be read. Export it again as CSV.'; return; }
+    $('orderbox').hidden = !R.asked; if (R.asked) $('order').value = R.dayFirst ? 'd' : 'm';
+    var all = R.fills.concat(R.services), dates = all.map(function (x) { return x.date; }).sort(), cars = {}, e = FuelCSV.economy(R), mi = R.miles ? 'mi' : 'km', u = R.gal ? 'gal' : 'L';
+    all.forEach(function (x) { if (x.car) cars[x.car] = 1; });
+    var sum = function (a) { return a.reduce(function (t, x) { return t + x.cost; }, 0); };
+    var eco = !e ? 'needs two full tanks' : R.miles ? n(e.dist / (R.gal ? e.vol : e.vol / 3.785411784), 1) + ' MPG' : n(e.vol / e.dist * 100, 1) + ' L/100 km (' + n(e.dist / e.vol, 1) + ' km/L)';
+    msg.textContent = (R.app === 'CSV' ? 'File read.' : 'This is a ' + R.app + ' file.') + ' It was read on this device and not sent anywhere.';
+    url = URL.createObjectURL(new Blob(['\uFEFF' + FuelCSV.csv(R)], { type: 'text/csv;charset=utf-8' }));
+    var rows = [['Found', [many(R.fills.length, 'fill-up')].concat(R.services.length ? [many(R.services.length, 'service')] : []).join(', ')], ['Dates', when(dates[0]) + ' to ' + when(dates[dates.length - 1])]];
+    if (Object.keys(cars).length) rows.unshift(['Vehicle', Object.keys(cars).map(esc).join(', ')]);
+    rows.push(['Average economy', R.trip ? 'needs odometer readings' : eco], ['Spent on fuel', n(sum(R.fills), 2)]);
+    if (R.services.length) rows.push(['Spent on service', n(sum(R.services), 2)]);
+    var first = R.fills.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).slice(0, 5), why = {};
+    R.skipped.forEach(function (s) { (why[s.why] = why[s.why] || []).push(s.line); });
+    out.innerHTML = '<div class="table-scroll" tabindex="0" role="region" aria-label="What is in your file"><table>' + rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</table></div>'
+      + '<div class="cta-row"><a class="btn big" id="save" download="' + esc(name) + '-clean.csv" href="' + url + '">Download the clean CSV</a></div>'
+      + (first.length ? '<p class="fine">Your last fill-ups. Check one or two against your old app.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Your last fill-ups, scrolls sideways"><table><tr><th>Date</th><th>' + (R.trip ? 'Distance' : 'Odometer') + '</th><th>Fuel</th><th>Cost</th><th>Full</th></tr>' + first.map(function (f) { return '<tr><td>' + f.date + '</td><td>' + n(f.odo) + ' ' + mi + '</td><td>' + n(f.vol, 2) + ' ' + u + '</td><td>' + n(f.cost, 2) + '</td><td>' + (f.full ? 'Yes' : 'No') + '</td></tr>'; }).join('') + '</table></div>' : '')
+      + (R.skipped.length ? '<p class="fine"><strong>' + many(R.skipped.length, 'row') + ' left out.</strong> ' + Object.keys(why).map(function (k) { return esc(k.charAt(0).toUpperCase() + k.slice(1)) + ': line ' + why[k].slice(0, 8).join(', ') + (why[k].length > 8 ? ' and ' + (why[k].length - 8) + ' more' : '') + '.'; }).join(' ') + '</p>' : '');
+    out.hidden = false;
+  }
+  $('file').addEventListener('change', function () {
+    var f = this.files[0]; if (!f) return;
+    if (f.size > 10e6) { $('out').hidden = true; $('msg').textContent = 'This file is too big to be a fuel log.'; return; }
+    name = f.name.replace(/\.[^.]*$/, '').replace(/[^\w-]+/g, '-').slice(0, 40) || 'fuel-log';
+    f.arrayBuffer().then(function (b) {
+      var h = new Uint8Array(b.slice(0, 2)), utf16 = h[0] === 255 && h[1] === 254 ? 'utf-16le' : h[0] === 254 && h[1] === 255 ? 'utf-16be' : '';
+      try { text = new TextDecoder(utf16 || 'utf-8', { fatal: true }).decode(b); } catch (e) { text = new TextDecoder('windows-1252').decode(b); }
+      show();
+    }, function () { $('msg').textContent = 'This file could not be opened.'; });
+  });
+  $('order').addEventListener('change', function () { show(this.value === 'd'); });
+  $('sample').addEventListener('click', function () { name = 'sample'; text = '"## Vehicle"\n"Name","Description","DistUnit","FuelUnit","ConsumptionUnit","ImportCSVDateFormat","Make","Model","Year"\n"Sample car","","1","1","1","yyyy-MM-dd","","",""\n"## Log"\n"Data","Odo (mi)","Fuel (us gallons)","Full","Price (optional)","City (optional)","Notes (optional)","Missed","TankNumber"\n"2026-12-19","48822","7.0","1","21.35","","","0","1"\n"2026-12-13","48610","3.0","0","9.30","","","0","1"\n"2026-12-08","48522","10.4","1","31.72","","road trip","0","1"\n"2026-11-29","48210","11.0","1","33.00","","","0","1"\n"## CostCategories"\n"CostTypeID","Name"\n"1","Service"\n"7","Tolls"\n"## Costs"\n"CostTitle","Date","Odo","CostTypeID","Notes","Cost"\n"Oil change","2026-12-10","0","1","0W-20","64.99"\n"Bridge","2026-12-12","0","7","","6.00"'; $('file').value = ''; show(); });
+})();
+</script>
+<div class="tldr"><strong>In short</strong>All three apps can give you your history as a CSV file. Fuelly has an export link on your vehicle&rsquo;s web page. Fuelio exports from its backup screen. Drivvo exports from its History tab on a paid plan. The converter above turns any of them into one plain table that opens in Excel, Google Sheets or another fuel app.</div>
+<h2>How to export from Fuelly</h2>
+<ol>
+<li>Sign in on fuelly.com in a browser and open your vehicle&rsquo;s page.</li>
+<li>Find the export link under <strong>Recent Fuel-ups</strong>. The same link is at the bottom of <strong>View All Fuel-ups</strong>.</li>
+<li>Save the CSV file. On an iPhone it goes to the Files app, usually in Downloads.</li>
+</ol>
+<p>In this file the price is per gallon, not the total you paid. The converter multiplies it by the gallons for you.</p>
+<h2>How to export from Fuelio</h2>
+<ol>
+<li><strong>Android:</strong> open Settings, then Backup, and choose Export CSV.</li>
+<li><strong>iPhone:</strong> open the iCloud Drive backup screen and use the import and export option to move a single vehicle. If you use &ldquo;Send to iCloud&rdquo;, the files are in the Fuelio folder in iCloud Drive.</li>
+<li>Export each vehicle. There is one file per vehicle.</li>
+</ol>
+<p>A Fuelio file is several small tables in one: the vehicle, the fill-ups, the cost categories and the costs. That is why it looks broken in a spreadsheet, and why many apps refuse it.</p>
+<h2>How to export from Drivvo</h2>
+<ol>
+<li>Drivvo says exporting needs one of its paid plans.</li>
+<li>In the app, open the <strong>History</strong> tab and tap the download icon at the top, next to the magnifying glass.</li>
+<li>You get a CSV of the selected vehicle. If a filter is on, only the filtered entries are in the file, so clear it first.</li>
+</ol>
+<h2>What comes over, and what does not</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="What the converter keeps, scrolls sideways"><table>
+<tr><th>In your old app</th><th>In the clean CSV</th></tr>
+<tr><td>Date, odometer, fuel, cost</td><td>Yes</td></tr>
+<tr><td>Partial tanks and missed fill-ups</td><td>Yes, so your MPG stays right. Drivvo files don&rsquo;t mark missed fill-ups</td></tr>
+<tr><td>Oil changes, repairs, registration</td><td>Yes, from Fuelio and Drivvo, and from Fuelly&rsquo;s app export</td></tr>
+<tr><td>A cost without an odometer reading</td><td>Yes, from Fuelio and Drivvo. It gets the reading of the fill-up before it</td></tr>
+<tr><td>Parking, tolls and fines</td><td>No</td></tr>
+<tr><td>A second fuel tank</td><td>No</td></tr>
+<tr><td>Photos, trips and reminders</td><td>No</td></tr>
+</table></div>
+<p>Keep the original file too. It is your only full copy if you close the old account.</p>
+<h2>How to bring it into Fuel Log on your iPhone</h2>
+<ol>
+<li>Open this page on your iPhone, choose your file and download the clean CSV.</li>
+<li>In Fuel Log, tap <strong>Bring my history or a backup</strong> on the first screen, or open Settings and tap <strong>Bring history or a backup</strong>.</li>
+<li>Choose the file. You see what was found before anything is added, and entries you already have are not added twice.</li>
+</ol>
+<p>A Fuelly file can go straight into Fuel Log without the converter. The import is free, and so is one vehicle. Several vehicles are part of Fuel Log Pro.</p>
+<h2>Questions</h2>
+<details><summary>Is my file uploaded?</summary><p>No. Your browser reads the file and makes the new one on your own device. Nothing is sent or saved.</p></details>
+<details><summary>Why does my Fuelio CSV look wrong in Excel?</summary><p>It holds several tables in one file, each under a line that starts with ##. A spreadsheet expects a single table. The converter keeps the fill-ups and the services and puts them in one.</p></details>
+<details><summary>Will my average MPG be the same as before?</summary><p>It should be close. The converter measures from full tank to full tank and skips the gap after a missed fill-up. Apps differ in how they average, so a small difference is normal.</p></details>
+<details><summary>Can I move from Fuelly to Fuelio or Drivvo with this?</summary><p>The clean CSV is a plain table, so it helps with any app that lets you match columns. Each app has its own import rules, so check its help page first.</p></details>
+<details><summary>What if my dates are mixed up?</summary><p>When a file could be read as month first or day first, the converter asks you. Compare one fill-up with your old app before you download.</p></details>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://fuelly.com/index.php/faq/9/Can-I-export-my-fuelup-data" rel="noopener">Fuelly FAQ: Can I export my fuelup data?</a></li>
+<li><a href="https://fuel.io/faq/backup-and-import/" rel="noopener">Fuelio help: Backup and import</a></li>
+<li><a href="https://www.drivvo.com/en/faq" rel="noopener">Drivvo: Frequently asked questions</a></li>
+</ul>
+<p class="fine">Checked December 30, 2026. Menus can change with app updates. Fuelly, Fuelio and Drivvo are names of their owners. This page and Fuel Log are not connected to them.</p><p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
+<h2>Related free tools</h2>
+<div class="cards"><a class="card" href="/tools/gas-mileage-log-printable"><h3>Gas Mileage Log: Free Printable PDF and Excel (2027)</h3><p>Free printable gas mileage log: a fill-up sheet with MPG, a business trip sheet for taxes and a monthly page. PDF, Excel and Google Sheets. No sign-up.</p></a><a class="card" href="/tools/car-maintenance-schedule-by-mileage"><h3>Car Maintenance Schedule by Mileage: What's Due Now?</h3><p>Enter your mileage to see what your car is due for now, what comes next and what should already be done. Free printable checklist, no sign-up.</p></a><a class="card" href="/tools/why-is-my-gas-mileage-getting-worse"><h3>Why Is My Gas Mileage Getting Worse? Check Your Drop</h3><p>Work out how much your MPG has dropped, what it costs you, and whether cold weather, short trips, speed or tires can explain it.</p></a><a class="card" href="/tools/next-oil-change-calculator"><h3>Next Oil Change Calculator: When Is My Oil Change Due?</h3><p>Enter your last oil change and today's mileage to see when the next one is due. Add a calendar reminder or print a tag for the car.</p></a></div>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav>
+      <a href="/tools/">All free tools</a>
+      <a href="/#apps">Apps</a>
+      <a href="/hsa/">HSA guides</a>
+      <a href="/tools/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/about">About</a>
+      <a href="mailto:support@parthdarji.com">Contact</a>
+    </nav>
+    <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
+  </div>
+</footer>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/tools/sw.js', { scope: '/tools/' }).catch(function () {}); }); }
+(function () { var s = location.pathname.split('/').filter(Boolean); if (s[0] !== 'tools' || !s[1]) return;
+  try { var k = 'pd-recent-tools', r = JSON.parse(localStorage.getItem(k) || '[]').filter(function (x) { return x !== s[1]; }); r.unshift(s[1]); localStorage.setItem(k, JSON.stringify(r.slice(0, 6))); } catch (e) {} })();
+</script>
+</body>
+</html>
