@@ -54,7 +54,7 @@
      "name": "What records do I need for donations to charity?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "For cash gifts, a bank or card record or a written record from the charity. For $250 or more, a written acknowledgment from the charity. For goods, a receipt or your own written record, and Form 8283 if your goods total more than $500 in the year."
+      "text": "For cash gifts, a bank or card record or a written record from the charity. For $250 or more, a written acknowledgment from the charity. For goods, a receipt (your own written record only at an unattended drop box), and Form 8283 if your goods total more than $500 in the year."
      }
     },
     {
@@ -143,7 +143,7 @@
 <ul>
 <li><strong>Cash gifts (any amount):</strong> a bank or card record, or a written record from the charity.</li>
 <li><strong>$250 or more:</strong> a written acknowledgment from the charity, which must say whether you got anything in return. Get it by the earlier of the date you file or the due date (including extensions).</li>
-<li><strong>Goods under $250:</strong> a receipt from the charity, or your own written record of the charity, date, place and what you gave.</li>
+<li><strong>Goods under $250:</strong> a receipt from the charity. At an unattended drop box, your own written record of the charity, date, place, what you gave and its condition.</li>
 <li><strong>Goods totalling over $500 in the year:</strong> Form 8283 goes with your return.</li>
 <li><strong>Clothing and household items:</strong> must be in good used condition or better. A single item over $500 that isn't, needs a qualified appraisal.</li>
 </ul>
@@ -153,7 +153,7 @@
 <p>This page forgets your list when you close it. If you give through the year, use the <a href="/downloads/donation-tracker.xlsx" download>free donation spreadsheet (Excel, Numbers or Google Sheets)</a>, or read what to use <a href="/tools/itsdeductible-replacement">now that ItsDeductible is gone</a>.</p>
 
 <h2>Questions</h2>
-<details><summary>What records do I need for donations to charity?</summary><p>For cash gifts, a bank or card record or a written record from the charity. For $250 or more, a written acknowledgment from the charity. For goods, a receipt or your own written record, and Form 8283 if your goods total more than $500 in the year.</p></details>
+<details><summary>What records do I need for donations to charity?</summary><p>For cash gifts, a bank or card record or a written record from the charity. For $250 or more, a written acknowledgment from the charity. For goods, a receipt (your own written record only at an unattended drop box), and Form 8283 if your goods total more than $500 in the year.</p></details>
 <details><summary>Can I deduct donated clothes that are worn out?</summary><p>Generally no. The IRS says clothing and household items must be in good used condition or better. A single item over $500 that isn't needs a qualified appraisal.</p></details>
 <details><summary>Do I have to itemize to deduct donations?</summary><p>Not for cash gifts in 2026. People who take the standard deduction may deduct up to $1,000 ($2,000 joint) of cash gifts to eligible charities. Goods don't qualify for that, and itemizers can only deduct gifts above 0.5% of their adjusted gross income.</p></details>
 <h2>Sources</h2><ul><li><a href="https://www.irs.gov/publications/p526" rel="noopener">IRS Publication 526: Charitable Contributions</a></li><li><a href="https://www.irs.gov/publications/p561" rel="noopener">IRS Publication 561: Determining the Value of Donated Property</a></li><li><a href="https://www.irs.gov/pub/irs-pdf/i8283.pdf" rel="noopener">IRS Instructions for Form 8283 (noncash contributions)</a></li><li><a href="https://www.irs.gov/newsroom/tips-for-tracking-charitable-donations" rel="noopener">IRS: Tips for tracking charitable donations</a></li><li><a href="https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize" rel="noopener">IRS: New charitable deduction for people who don't itemize</a></li><li><a href="https://www.irs.gov/taxtopics/tc506" rel="noopener">IRS Topic no. 506: Charitable contributions</a></li></ul><p class="fine">Checked against these official pages on November 25, 2026. Rules and amounts change; confirm on the source before you file.</p>
@@ -172,7 +172,7 @@
     if (e.kind === 'noncash' && (e.type === 'Clothing' || e.type === 'Household items') && e.cond === 'notgood') f.push('Clothing and household items generally can\'t be deducted unless they are in good used condition or better.');
     if (e.kind === 'cash' && !e.proof) f.push('Cash gifts need a bank record or a written record from the charity.');
     if (e.amount >= 250 && !e.proof) f.push('For $250 or more, get a written acknowledgment from the charity before you file.');
-    if (e.kind === 'noncash' && e.amount < 250 && !e.proof) f.push('For goods under $250, get a receipt or keep a written record (charity, date, place, what you gave).');
+    if (e.kind === 'noncash' && e.amount < 250 && !e.proof) f.push('For goods under $250, get a receipt. At an unattended drop box, keep your own written record (charity, date, place, what you gave, condition).');
     return f;
   }
   function sorted() { return rows.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }); }
