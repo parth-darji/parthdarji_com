@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>No Tax on Overtime Calculator 2026: Estimate Your Deduction</title>
-<meta name="description" content="Free no tax on overtime calculator: estimate your qualified overtime deduction (up to $12,500, or $25,000 joint) for 2025-2028, the income phase-out, and…">
+<title>No Tax on Overtime Calculator 2026: Check Your W-2 Code TT</title>
+<meta name="description" content="Work out your overtime deduction and the tax you save, and check the amount in W-2 box 12, code TT. For 2026, only overtime shown there counts.">
 <link rel="canonical" href="https://parthdarji.com/tools/no-tax-on-overtime-calculator">
 
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="No tax on overtime calculator">
-<meta property="og:description" content="Free no tax on overtime calculator: estimate your qualified overtime deduction (up to $12,500, or $25,000 joint) for 2025-2028, the income phase-out, and…">
+<meta property="og:description" content="Work out your overtime deduction and the tax you save, and check the amount in W-2 box 12, code TT. For 2026, only overtime shown there counts.">
 <meta property="og:url" content="https://parthdarji.com/tools/no-tax-on-overtime-calculator">
 <meta property="og:image" content="https://parthdarji.com/images/og/tools-no-tax-on-overtime-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
   {
    "@type": "WebApplication",
    "name": "No tax on overtime calculator",
-   "description": "Free no tax on overtime calculator: estimate your qualified overtime deduction (up to $12,500, or $25,000 joint) for 2025-2028, the income phase-out, and\u2026",
+   "description": "Work out your overtime deduction and the tax you save, and check the amount in W-2 box 12, code TT. For 2026, only overtime shown there counts.",
    "url": "https://parthdarji.com/tools/no-tax-on-overtime-calculator",
    "inLanguage": "en-US",
    "author": {
@@ -59,10 +59,26 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "How does no tax on overtime work?",
+     "name": "What does code TT in box 12 of my W-2 mean?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "For 2025 through 2028, workers can deduct the overtime premium required by the Fair Labor Standards Act, the extra half in time-and-a-half, up to $12,500 a year or $25,000 for joint filers. It reduces federal income tax, not payroll tax."
+      "text": "It is your qualified overtime for the year: the extra half of time-and-a-half for hours over 40 in a workweek. It is the number you copy to Schedule 1-A to take the overtime deduction. The full overtime pay is still in box 1."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I deduct overtime that isn't on my W-2?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not for 2026 or later. The IRS says only the amount in box 12, code TT counts. Ask your employer for a corrected Form W-2c. For 2025, you could still work it out from your pay stubs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I calculate the overtime deduction from my pay stub?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Divide your total time-and-a-half pay by 3. If you were paid double time, divide by 4. If the stub shows only the extra half as a premium, use it as it is. Count only hours over 40 in a workweek."
      }
     },
     {
@@ -70,15 +86,23 @@
      "name": "Is all overtime pay tax free?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Only the premium part counts: for time-and-a-half, the extra half of your rate. The regular part of overtime pay is still taxable, and Social Security and Medicare taxes still apply."
+      "text": "No. Only the extra half is deducted, up to $12,500 a year or $25,000 on a joint return. Social Security and Medicare tax still apply to all of it, and many states still tax it."
      }
     },
     {
      "@type": "Question",
-     "name": "Who can't take the overtime deduction?",
+     "name": "Does California follow no tax on overtime?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Married people filing separately can't. The deduction also shrinks for income above $150,000, or $300,000 for joint filers."
+      "text": "No. California's tax office lists it as a federal change that state law doesn't follow, so overtime is still taxed on the state return. Daily overtime after 8 hours also doesn't count for the federal deduction unless the week goes over 40 hours."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can salaried workers take the overtime deduction?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only if the federal overtime law covers their job. Most salaried managers and professionals are exempt, so overtime their employer pays them anyway doesn't qualify."
      }
     }
    ]
@@ -114,54 +138,141 @@
 <article class="article read">
 <div class="crumbs"><a href="/tools/">Free tools</a></div>
 <h1>No tax on overtime calculator</h1>
-<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 30, 2026</p>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 31, 2026</p>
+<style>#chk{margin:14px 0 0}#chk[hidden]{display:none}#steps td:last-child{text-align:right;white-space:nowrap}#msg{width:100%;min-height:25em;font:inherit;padding:10px 12px}</style>
 
 <div class="tool" id="ot">
   <div class="row">
-    <div class="field"><label for="rate">Regular hourly rate ($)</label><input id="rate" type="number" min="0" step="0.5" value="28" inputmode="decimal"></div>
-    <div class="field"><label for="hrs">Overtime hours per week</label><input id="hrs" type="number" min="0" step="1" value="6" inputmode="decimal"></div>
-    <div class="field"><label for="wks">Weeks with overtime per year</label><input id="wks" type="number" min="0" max="52" step="1" value="40" inputmode="numeric"></div>
-    <div class="field"><label for="fs">Filing status</label><select id="fs"><option value="s">Single or head of household</option><option value="j">Married filing jointly</option><option value="m">Married filing separately</option></select></div>
-    <div class="field"><label for="inc">Modified AGI, roughly your total income ($)</label><input id="inc" type="number" min="0" step="1000" value="72000" inputmode="decimal"></div>
-    <div class="field"><label for="br">Federal tax bracket</label><select id="br"><option>10</option><option selected>12</option><option>22</option><option>24</option><option>32</option><option>35</option><option>37</option></select></div>
+    <div class="field"><label for="ty">Tax year</label><select id="ty"><option>2025</option><option selected>2026</option><option>2027</option></select></div>
+    <div class="field"><label for="how">What do you know?</label><select id="how"><option value="hrs" selected>My rate and overtime hours</option><option value="pay">My overtime pay, from pay stubs</option><option value="tt">Only my W-2, box 12 code TT</option></select></div>
   </div>
-  <p class="fine" style="margin:6px 0 2px">Estimated overtime deduction</p>
-  <div class="big-number" id="ded" aria-live="polite">$0</div>
-  <p class="fine" id="sub"></p>
+  <div class="row" id="f-hrs">
+    <div class="field"><label for="rate">Regular hourly rate ($)</label><input id="rate" type="number" min="0" step="0.5" value="28" inputmode="decimal"></div>
+    <div class="field"><label for="hrs">Hours over 40 in a week</label><input id="hrs" type="number" min="0" max="128" step="1" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="wks">Weeks like that in the year</label><input id="wks" type="number" min="0" max="53" step="1" value="40" inputmode="numeric"></div>
+  </div>
+  <div class="row" id="f-pay" hidden>
+    <div class="field"><label for="amt">Overtime pay for the year ($)</label><input id="amt" type="number" min="0" step="100" value="10080" inputmode="decimal"></div>
+    <div class="field"><label for="mul">That pay is</label><select id="mul"><option value="3" selected>All of it, at time and a half</option><option value="4">All of it, at double time</option><option value="1">Only the extra half</option></select></div>
+  </div>
+  <div class="field" id="f-tt"><label for="tt">Box 12, code TT on your W-2 ($)</label><input id="tt" type="number" min="0" step="100" value="" placeholder="optional, to check it" inputmode="decimal"></div>
+  <div class="row">
+    <div class="field"><label for="fs">Filing status</label><select id="fs"><option value="s">Single</option><option value="j">Married filing jointly</option><option value="h">Head of household</option><option value="m">Married filing separately</option></select></div>
+    <div class="field"><label for="inc">Total income for the year ($)</label><input id="inc" type="number" min="0" step="1000" value="68000" inputmode="decimal"></div>
+  </div>
+  <p class="fine" style="margin:6px 0 2px">Your overtime deduction</p>
+  <div class="big-number" id="ded" aria-live="polite">$3,360</div>
+  <p class="fine" id="sub" style="min-height:3em">About $553 less federal income tax for 2026.</p>
+  <div class="tldr" id="chk" aria-live="polite" hidden></div>
 </div>
-<div class="tldr"><strong>In short</strong>For tax years 2025 through 2028, you can deduct the extra "half" part of overtime pay required by federal law (the premium above your regular rate), up to $12,500 a year, or $25,000 if married filing jointly. Above $150,000 of income ($300,000 joint) your deduction drops by $100 for every full $1,000 over. It lowers federal income tax only.</div>
-<p class="note">An estimate that follows <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf" rel="noopener">Schedule 1-A for 2026</a>, Part III, checked December 30, 2026. Only overtime required by the Fair Labor Standards Act counts, and only the premium part: for time-and-a-half, that's the extra half. Double time still counts as the half. Overtime from union contracts or state law beyond the federal rule may not count. Social Security, Medicare and most state income taxes still apply.</p>
-<h2>How it's calculated</h2>
-<ol class="steps">
-<li><strong>Qualified premium</strong> = half your regular rate × overtime hours × weeks.</li>
-<li><strong>Cap:</strong> up to $12,500 ($25,000 joint).</li>
-<li><strong>Phase-out:</strong> what is left after the cap drops by $100 for every full $1,000 of income above $150,000 ($300,000 joint).</li>
-<li><strong>Tax saved</strong> ≈ deduction × your federal bracket.</li>
-</ol>
-<h2>What to keep</h2>
-<p>Keep your pay stubs and W-2 showing overtime hours and pay. Your 2026 W-2 should show qualified overtime in Box 12 with code TT; if it doesn't, your pay stubs are your record.</p>
-<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
+<div class="tldr"><strong>In short</strong>For 2025 through 2028 you can deduct the extra <strong>half</strong> in time-and-a-half, up to $12,500 a year ($25,000 on a joint return). It lowers federal income tax only. <strong>New for 2026:</strong> only the amount your employer puts in <strong>box 12 of your W-2 with code TT</strong> counts. If it is missing or too low, ask for a corrected W-2 before you file.</div>
 <script>
 (function () {
+  function $(i) { return document.getElementById(i); }
+  var YEARS = {"2025":{"s":[11925,48475,103350,197300,250525,626350],"j":[23850,96950,206700,394600,501050,751600],"h":[17000,64850,103350,197300,250500,626350],"std":{"s":15750,"j":31500,"h":23625}},"2026":{"s":[12400,50400,105700,201775,256225,640600],"j":[24800,100800,211400,403550,512450,768700],"h":[17700,67450,105700,201750,256200,640600],"std":{"s":16100,"j":32200,"h":24150}},"2027":{"s":[12800,52025,109125,208325,264550,661375],"j":[25600,104050,218250,416650,529100,793650],"h":[18250,69650,109100,208300,264550,661350],"std":{"s":16600,"j":33200,"h":24925}}}, RATES = [0.1, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-  var ids = ['rate', 'hrs', 'wks', 'fs', 'inc', 'br'], el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
-  function n(i) { var v = parseFloat(el[i].value); return isFinite(v) && v > 0 ? v : 0; }
+  function n(i) { var v = parseFloat($(i).value); return isFinite(v) && v > 0 ? v : 0; }
+  function tax(ti, y, fs) { var t = 0, lo = 0, b = YEARS[y][fs], k, hi; for (k = 0; k < 7; k++) { hi = k < 6 ? b[k] : Infinity; if (ti > lo) t += (Math.min(ti, hi) - lo) * RATES[k]; lo = hi; } return t; }
+  var touched = false;
   function run() {
-    var fs = el.fs.value, prem = n('rate') * 0.5 * n('hrs') * Math.min(52, n('wks'));
-    if (fs === 'm') { document.getElementById('ded').textContent = '$0'; document.getElementById('sub').textContent = 'Married couples filing separately can\'t take this deduction.'; return; }
-    var cap = fs === 'j' ? 25000 : 12500, start = fs === 'j' ? 300000 : 150000;
-    var base = Math.min(prem, cap), cut = Math.min(base, Math.floor(Math.max(0, n('inc') - start) / 1000) * 100);
-    var ded = base - cut, saved = ded * n('br') / 100;
-    document.getElementById('ded').textContent = usd.format(ded);
-    document.getElementById('sub').textContent = usd.format(prem) + ' qualified overtime premium' + (prem > cap ? ' · ' + usd.format(cap) + ' maximum' : '') + (cut ? ' · ' + usd.format(cut) + ' cut because your income is over the limit' : '') + ' · about ' + usd.format(saved) + ' less federal income tax';
+    var y = $('ty').value, how = $('how').value, old = y === '2025', fs = $('fs').value;
+    $('f-hrs').hidden = how !== 'hrs'; $('f-pay').hidden = how !== 'pay'; $('f-tt').hidden = old && how !== 'tt';
+    $('tt').placeholder = how === 'tt' ? 'the amount next to TT' : 'optional, to check it';
+    var typed = $('tt').value.trim() !== '' && isFinite(parseFloat($('tt').value)), tt = n('tt');
+    var own = how === 'hrs' ? n('rate') * 0.5 * Math.min(128, n('hrs')) * Math.min(53, n('wks')) : how === 'pay' ? n('amt') / +$('mul').value : tt;
+    var half = own, note = '', gap = Math.max(25, own * 0.04);
+    if (how !== 'tt' && typed && !old) {
+      if (tt < own - gap) { half = tt; note = '<strong>Your W-2 shows ' + usd.format(own - tt) + ' less than your own count of ' + usd.format(own) + '.</strong> Only the W-2 amount counts for ' + y + ', so the deduction above uses ' + usd.format(tt) + '. First check your count: were those hours really over 40 in the week, without vacation or sick days? If yes, <a href="#ask">ask payroll for a W-2c</a>.'; }
+      else if (tt > own + gap) { note = '<strong>Your W-2 shows ' + usd.format(tt - own) + ' more than your own count of ' + usd.format(own) + '.</strong> ' + (Math.abs(tt - own * 3) < gap * 3 ? 'It looks like the whole time-and-a-half pay is there, not just the half. ' : '') + 'You can only deduct the half that you were really paid, so the deduction above uses your count. Ask payroll which one is right.'; }
+      else { half = tt; note = '<strong>Your W-2 matches your own count.</strong> Use the W-2 amount, ' + usd.format(tt) + ', on Schedule 1-A.'; }
+    }
+    $('chk').hidden = !note; $('chk').innerHTML = note;
+    if (!touched) $('msg').value = $('msg').value.replace(/my \d{4} Form/, 'my ' + (old ? 2026 : y) + ' Form').replace(/My W-2 shows:.*/, 'My W-2 shows: ' + (typed && how !== 'tt' ? usd.format(tt) : '(amount, or nothing)')).replace(/My own count:.*/, 'My own count: ' + (how === 'tt' ? '(your count)' : 'about ' + usd.format(own)));
+    if (fs === 'm') { $('ded').textContent = '$0'; $('sub').textContent = 'Married couples have to file a joint return to take this deduction.'; return; }
+    var cap = fs === 'j' ? 25000 : 12500, base = Math.min(half, cap), cut = Math.min(base, Math.floor(Math.max(0, n('inc') - (fs === 'j' ? 300000 : 150000)) / 1000) * 100), ded = base - cut;
+    var ti = Math.max(0, n('inc') - YEARS[y].std[fs]), save = tax(ti, y, fs) - tax(Math.max(0, ti - ded), y, fs), t = '';
+    if (!half) t = how === 'tt' ? 'Type the amount next to code TT in box 12.' : typed && own && !old ? 'With nothing in code TT there is nothing to deduct.' : 'Type your overtime to see the deduction.';
+    else {
+      if (half > cap) t += usd.format(half) + ' of overtime counts, limited to ' + usd.format(cap) + '. ';
+      if (cut) t += usd.format(cut) + ' is cut because your income is over the limit. ';
+      t += ded ? 'About ' + usd.format(save) + ' less federal income tax for ' + y + '.' : 'Nothing is left to deduct at this income.';
+      if (ded && old) t += ' For 2025, pay stubs are enough: the IRS did not require a separate amount on the W-2.';
+    }
+    $('ded').textContent = usd.format(ded); $('sub').textContent = t;
   }
-  ids.forEach(function (i) { el[i].addEventListener('input', run); }); run();
+  ['ty', 'how', 'rate', 'hrs', 'wks', 'amt', 'mul', 'tt', 'fs', 'inc'].forEach(function (i) { $(i).addEventListener('input', run); $(i).addEventListener('change', run); });
+  document.addEventListener('DOMContentLoaded', function () {
+    run(); $('msg').addEventListener('input', function () { touched = true; });
+    $('copy').addEventListener('click', function () {
+      function done() { $('copied').textContent = 'Copied.'; }
+      function hand() { $('msg').focus(); $('msg').select(); $('copied').textContent = document.execCommand && document.execCommand('copy') ? 'Copied.' : 'Selected. Copy it now.'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($('msg').value).then(done, hand); else hand();
+    });
+  });
 })();
 </script>
+<p class="note">An estimate with the standard deduction. "Total income" means your wages and other income before deductions, overtime included.</p>
+<h2 id="w2">Code TT on your W-2: why it decides everything</h2>
+<p>For 2025 the IRS let people work out the amount from their pay stubs. For 2026 that is over. The IRS says employees may not count any overtime beyond what is reported on Form W-2, box 12, code TT, even if they really earned more. So check that box when your W-2 arrives. Employers have to hand it over by Monday, February 1, 2027.</p>
+<ul>
+<li><strong>Code TT is missing or too low:</strong> ask your employer for a corrected form, a <strong>W-2c</strong>. A substitute W-2 that you fill in yourself (Form 4852) doesn't work for this deduction.</li>
+<li><strong>Code TT is too high,</strong> for example because the whole overtime pay is there and not just the half: you can still only deduct what you were really paid as the half.</li>
+<li><strong>It is higher than $12,500:</strong> that is fine. Employers report the full amount, and the limit comes later on Schedule 1-A.</li>
+</ul>
+<h3 id="ask">A message you can send to payroll</h3>
+<p><label for="msg">Change the numbers and send it. The calculator above fills in your estimate.</label></p>
+<textarea id="msg" rows="16" spellcheck="false">Hi,
+
+I have a question about my 2026 Form W-2. Box 12, code TT should show my qualified overtime: half of my regular rate for the hours over 40 in each workweek.
+
+My W-2 shows: (amount, or nothing)
+My own count: about $3,360
+
+Could you please check it and, if it needs a correction, send me a Form W-2c? The IRS explains the rule in Fact Sheet FS-2026-13, questions 10 to 12 and 22.
+
+Thank you</textarea>
+<p><button class="btn" type="button" id="copy">Copy the message</button> <span class="fine" id="copied" aria-live="polite"></span></p>
+<h2 id="counts">What counts as qualified overtime?</h2>
+<p>Only the extra that the federal Fair Labor Standards Act requires: <strong>half of your regular rate × the hours you worked over 40 in a workweek</strong>. That is why your own count can be higher than the W-2 without anyone being wrong.</p>
+<div style="overflow-x:auto"><table class="breakdown"><thead><tr><th>You were paid</th><th>What counts</th></tr></thead><tbody>
+<tr><td>Time and a half for 10 hours over 40, at $20 an hour: $300</td><td>$100, the extra half</td></tr>
+<tr><td>Double time for the same 10 hours: $400</td><td>Still $100</td></tr>
+<tr><td>Four 10-hour days with daily overtime under state law, 40 hours in the week</td><td>$0, the week isn't over 40 hours</td></tr>
+<tr><td>Extra pay for a weekend or holiday in a week of 40 hours or less</td><td>$0</td></tr>
+</tbody></table></div>
+<p>Hours of paid vacation or sick leave usually don't count toward the 40, because you didn't work them. Federal employees and some hospital, police and fire jobs have their own way of counting.</p>
+<p><strong>No deduction at all</strong> for workers the law doesn't give overtime to: most salaried managers and professionals, outside sales, and many railroad, airline and trucking jobs. If your employer pays them overtime anyway, it isn't qualified.</p>
+<h2 id="worth">How much is it worth?</h2>
+<p>A single person working 50 weeks in 2026, with overtime in each of them and no other income:</p>
+<div style="overflow-x:auto"><table class="breakdown"><thead><tr><th>Hourly rate</th><th>5 hours a week</th><th>10 hours a week</th><th>15 hours a week</th></tr></thead><tbody><tr><td>$20</td><td>$2,500<br><span class="fine">saves $300</span></td><td>$5,000<br><span class="fine">saves $600</span></td><td>$7,500<br><span class="fine">saves $900</span></td></tr><tr><td>$25</td><td>$3,125<br><span class="fine">saves $375</span></td><td>$6,250<br><span class="fine">saves $975</span></td><td>$9,375<br><span class="fine">saves $2,062</span></td></tr><tr><td>$30</td><td>$3,750<br><span class="fine">saves $825</span></td><td>$7,500<br><span class="fine">saves $1,650</span></td><td>$11,250<br><span class="fine">saves $2,475</span></td></tr><tr><td>$40</td><td>$5,000<br><span class="fine">saves $1,100</span></td><td>$10,000<br><span class="fine">saves $2,200</span></td><td>$12,500<br><span class="fine">saves $2,814</span></td></tr><tr><td>$50</td><td>$6,250<br><span class="fine">saves $1,375</span></td><td>$12,500<br><span class="fine">saves $3,000</span></td><td>$11,900<br><span class="fine">saves $2,856</span></td></tr></tbody></table></div>
+<p>The big number is the deduction, the small one the federal income tax you save. "No tax on overtime" is really a deduction: Social Security and Medicare tax still come off every overtime dollar.</p>
+<h2 id="limit">The income limit</h2>
+<p>Above $150,000 of income ($300,000 on a joint return) your deduction drops by $100 for every full $1,000 over. With $6,000 of qualified overtime, a single person has left:</p>
+<div style="overflow-x:auto"><table class="breakdown"><thead><tr><th>Income (MAGI)</th><th>Cut</th><th>Deduction left</th></tr></thead><tbody><tr><td>$150,000</td><td>$0</td><td>$6,000</td></tr><tr><td>$160,000</td><td>$1,000</td><td>$5,000</td></tr><tr><td>$180,000</td><td>$3,000</td><td>$3,000</td></tr><tr><td>$200,000</td><td>$5,000</td><td>$1,000</td></tr><tr><td>$210,000</td><td>$6,000</td><td>$0</td></tr></tbody></table></div>
+<h2 id="claim">How to claim it</h2>
+<ol>
+<li>Copy the code TT amount from each W-2 to <strong>Schedule 1-A (Form 1040)</strong>, Part III, line 16. Tax software asks for box 12.</li>
+<li>Lines 17 to 27 apply the $12,500 or $25,000 limit and the income cut. Line 27 is your deduction.</li>
+<li>It works with the standard deduction. If you are married, you have to file a joint return, and the person who worked the overtime needs a Social Security number that is valid for work.</li>
+</ol>
+<h2 id="w4">Get it in your paycheck in 2027</h2>
+<p>Your employer keeps taking income tax out of overtime unless you give them a new Form W-4. On the 2027 form, put your expected half on line 1b of the Step 4(b) worksheet. Be careful with the guess: if you work less overtime than planned, you could owe tax in April 2028.</p>
+<h2 id="states">Does your state tax overtime?</h2>
+<p>This is a federal deduction, and many states tax overtime as before. <strong>California</strong> is one of them: its tax office lists the overtime deduction as a change that state law doesn't follow. <strong>Texas, Florida</strong> and the other states without a tax on wages have nothing to deduct from. A few states have their own rule, so look at the instructions of your state's tax form.</p>
+<h2 id="track">Keep your own count</h2>
+<p>With the W-2 deciding the deduction, your own record is what shows a mistake. Note the hours of each workweek, not only of each day. The <a href="/tools/time-card-calculator">time card calculator</a> adds up a week with breaks and shows the hours over 40.</p>
+<p class="tldr"><strong>Prefer to tap in and out?</strong>Clocked is my iPhone time card app: one tap to start, breaks and overtime included. It is waiting for App Store review. <a href="/clocked/">See how it works</a>.</p>
+<p>Tips and car loan interest have their own parts on the same tax form: <a href="/tools/no-tax-on-tips-calculator">tips calculator</a>, <a href="/tools/car-loan-interest-deduction-calculator">car loan interest calculator</a>.</p>
+<p class="fine">Everything runs in your browser. Nothing you type is sent anywhere or stored on a server.</p>
 <h2>Questions</h2>
-<details><summary>How does no tax on overtime work?</summary><p>For 2025 through 2028, workers can deduct the overtime premium required by the Fair Labor Standards Act, the extra half in time-and-a-half, up to $12,500 a year or $25,000 for joint filers. It reduces federal income tax, not payroll tax.</p></details>
-<details><summary>Is all overtime pay tax free?</summary><p>No. Only the premium part counts: for time-and-a-half, the extra half of your rate. The regular part of overtime pay is still taxable, and Social Security and Medicare taxes still apply.</p></details>
-<details><summary>Who can't take the overtime deduction?</summary><p>Married people filing separately can't. The deduction also shrinks for income above $150,000, or $300,000 for joint filers.</p></details>
+<details><summary>What does code TT in box 12 of my W-2 mean?</summary><p>It is your qualified overtime for the year: the extra half of time-and-a-half for hours over 40 in a workweek. It is the number you copy to Schedule 1-A to take the overtime deduction. The full overtime pay is still in box 1.</p></details>
+<details><summary>Can I deduct overtime that isn't on my W-2?</summary><p>Not for 2026 or later. The IRS says only the amount in box 12, code TT counts. Ask your employer for a corrected Form W-2c. For 2025, you could still work it out from your pay stubs.</p></details>
+<details><summary>How do I calculate the overtime deduction from my pay stub?</summary><p>Divide your total time-and-a-half pay by 3. If you were paid double time, divide by 4. If the stub shows only the extra half as a premium, use it as it is. Count only hours over 40 in a workweek.</p></details>
+<details><summary>Is all overtime pay tax free?</summary><p>No. Only the extra half is deducted, up to $12,500 a year or $25,000 on a joint return. Social Security and Medicare tax still apply to all of it, and many states still tax it.</p></details>
+<details><summary>Does California follow no tax on overtime?</summary><p>No. California's tax office lists it as a federal change that state law doesn't follow, so overtime is still taxed on the state return. Daily overtime after 8 hours also doesn't count for the federal deduction unless the week goes over 40 hours.</p></details>
+<details><summary>Can salaried workers take the overtime deduction?</summary><p>Only if the federal overtime law covers their job. Most salaried managers and professionals are exempt, so overtime their employer pays them anyway doesn't qualify.</p></details>
+<h2>Sources</h2><ul><li><a href="https://www.irs.gov/pub/taxpros/fs-2026-13.pdf" rel="noopener">IRS Fact Sheet FS-2026-13, August 2026: questions and answers on qualified overtime</a></li><li><a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf" rel="noopener">IRS: Schedule 1-A (Form 1040) for 2026, Part III</a></li><li><a href="https://www.irs.gov/pub/irs-pdf/iw2w3.pdf" rel="noopener">IRS: General Instructions for Forms W-2 and W-3 (2026), code TT</a></li><li><a href="https://www.irs.gov/pub/irs-drop/n-25-69.pdf" rel="noopener">IRS Notice 2025-69: the 2025 rules</a></li><li><a href="https://www.irs.gov/pub/irs-pdf/fw4.pdf" rel="noopener">IRS: Form W-4 for 2027</a></li><li><a href="https://www.ftb.ca.gov/about-ftb/data-reports-plans/Summary-of-Federal-Income-Tax-Changes/index.html" rel="noopener">California Franchise Tax Board: summary of federal income tax changes</a></li></ul><p class="fine">Checked December 31, 2026. General information, not tax advice.</p>
+<p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
 <h2>Related free tools</h2>
 <div class="cards"><a class="card" href="/tools/donation-deduction-calculator-2026"><h3>2026 donation deduction calculator</h3><p>How much of your 2026 cash gifts you can deduct with the standard deduction ($1,000 / $2,000), and what doesn't count.</p></a><a class="card" href="/tools/january-15-estimated-tax-payment"><h3>January 15, 2027 estimated tax payment</h3><p>The last 2026 quarterly payment: who pays, how much, how to pay, the Feb 1 exception, and a calendar reminder.</p></a><a class="card" href="/tools/freelancer-tax-deductions"><h3>Freelancer tax deductions</h3><p>A checklist of common self-employed deductions and the records to keep.</p></a><a class="card" href="/tools/no-tax-on-tips-calculator"><h3>No tax on tips calculator</h3><p>Estimate your 2025-2028 tips deduction and tax saved.</p></a></div>
 <details class="noprint embed-box"><summary>Embed this calculator on your site</summary>
