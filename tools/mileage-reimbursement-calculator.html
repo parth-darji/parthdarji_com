@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mileage Reimbursement Calculator 2027 and 2026 + Free Form</title>
+<meta name="description" content="Work out your mileage reimbursement at the IRS rate for each trip date, 76.5 cents for 2027, add parking and tolls, and print a request form. Free.">
+<link rel="canonical" href="https://parthdarji.com/tools/mileage-reimbursement-calculator">
+<meta name="apple-itunes-app" content="app-id=6842913690">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mileage reimbursement calculator">
+<meta property="og:description" content="Work out your mileage reimbursement at the IRS rate for each trip date, 76.5 cents for 2027, add parking and tolls, and print a request form. Free.">
+<meta property="og:url" content="https://parthdarji.com/tools/mileage-reimbursement-calculator">
+<meta property="og:image" content="https://parthdarji.com/images/og/tools-mileage-reimbursement-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=22">
+<style>input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none}</style>
+<link rel="manifest" href="/tools/manifest.webmanifest">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Mileage reimbursement calculator",
+   "description": "Work out your mileage reimbursement at the IRS rate for each trip date, 76.5 cents for 2027, add parking and tolls, and print a request form. Free.",
+   "url": "https://parthdarji.com/tools/mileage-reimbursement-calculator",
+   "inLanguage": "en-US",
+   "author": {
+    "@type": "Person",
+    "name": "Parth Darji",
+    "url": "https://parthdarji.com/about"
+   },
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I calculate mileage reimbursement?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Multiply the miles by the rate for the date of the trip, then add parking and tolls. For 2027 the IRS rate is 76.5 cents: 100 miles is $76.50."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the mileage reimbursement rate for 2027?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The IRS rate for work miles is 76.5 cents from January 1, 2027. Medical miles are 22.5 cents and volunteer miles are 14 cents. Your employer may use another rate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does mileage reimbursement include gas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The IRS rate already covers gas, oil, insurance, repairs and the car losing value, so you can't ask for gas on top. Parking and tolls are extra."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is mileage reimbursement taxable?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not up to the IRS rate, if you hand in a record of your trips. Any part above the IRS rate, and a flat allowance without records, is taxed like wages."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does my employer have to reimburse mileage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In California and Illinois, yes, for the necessary costs of the job. Federal law only stops unpaid costs from pushing your pay below the minimum wage. In other states, check the state rules and your company policy."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tools",
+     "item": "https://parthdarji.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mileage reimbursement calculator",
+     "item": "https://parthdarji.com/tools/mileage-reimbursement-calculator"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/images/logo-96.webp" alt="" width="32" height="32">Parth Darji</a>
+  <nav class="nav" aria-label="Main"><a href="/#apps">Apps</a><a href="/tools/">Tools</a><a href="/about">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<article class="article read">
+<div class="crumbs"><a href="/tools/">Free tools</a></div>
+<h1>Mileage reimbursement calculator</h1>
+<p class="meta">By <a href="/about" rel="author">Parth Darji</a> · Updated December 31, 2026</p>
+<style>#mr .trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;align-items:end;border-bottom:1px solid var(--line);padding:6px 0}#mr .trip .del{margin-bottom:14px;min-height:44px}#mr .trip input{min-width:0}#mr .trip input[type=date]{padding-left:10px;padding-right:6px}#mr .trip .del{justify-content:center;text-align:center}#mr .trip .w{order:1;grid-column:1/3}#mr .trip .del{order:2;justify-self:start}@media(max-width:640px){#mr .trip .w,#mr .trip .del{order:0}#mr .trip .del{justify-self:stretch}#mr .trip{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#mr .trip .w{grid-column:1/-1}}#rows td:last-child,.r td:not(:first-child),.r th:not(:first-child){text-align:right;white-space:nowrap}#mr tr.total td{font-weight:700}#mr [hidden]{display:none}#mr h2{margin:24px 0 6px;font-size:1.05rem}#mrdoc p{font-size:inherit}#mrdoc td{height:26px}@media(max-width:560px){#mrdoc{overflow-x:auto}#mrdoc table{min-width:480px}.r th,.r td{padding-left:8px;padding-right:8px}}@media print{#mr>*:not(#mrdoc){display:none!important}#mrdoc td,#mrdoc th{padding-top:5px;padding-bottom:5px;border-bottom-color:#aaa}#mrdoc .doc-total{margin-bottom:0}}</style>
+
+<div class="tool" id="mr">
+  <div class="row two">
+    <div class="field"><label for="kind">Why you drove</label><select id="kind"><option value="1">For work</option><option value="2">Medical care</option><option value="3">Volunteering for a charity</option></select></div>
+    <div class="field" id="f-own"><label for="own">Your employer's rate, if not the IRS rate (cents)</label><input id="own" type="number" min="0" step="0.5" placeholder="IRS rate" inputmode="decimal"></div>
+  </div>
+  <div id="trips"><div class="trip"><div class="field"><label for="d0">Date</label><input id="d0" type="date" value="2027-01-04"></div><div class="field"><label for="m0">Miles, both ways</label><input id="m0" type="number" value="100"></div><div class="field w"><label for="p0">From, to and reason</label><input id="p0" type="text"></div><div class="field"><label for="x0">Parking, tolls ($)</label><input id="x0" type="number"></div><button type="button" class="btn ghost del">Remove</button></div></div>
+  <p style="margin:12px 0"><button type="button" class="btn ghost" id="add">Add a trip</button></p>
+  <p class="fine" style="margin:14px 0 2px">Your reimbursement</p>
+  <div class="big-number" id="big" aria-live="polite">$76.50</div>
+  <table class="breakdown" aria-label="How it adds up"><tbody id="rows"><tr><td>100 miles at 76.5 cents</td><td>$76.50</td></tr><tr class="total"><td>Total</td><td>$76.50</td></tr></tbody></table>
+  <p id="say" style="margin:12px 0 0;min-height:4.5em"></p>
+  <h2>Your request form</h2>
+  <div class="row two">
+    <div class="field"><label for="who">Your name</label><input id="who" type="text" maxlength="80" autocomplete="name"></div>
+    <div class="field"><label for="boss">Employer or organization</label><input id="boss" type="text" maxlength="80" autocomplete="organization"></div>
+  </div>
+  <div class="doc" id="mrdoc" tabindex="0" role="region" aria-label="Form preview" style="min-height:420px"></div>
+  <p style="margin-top:16px"><button class="btn" type="button" id="prt">Print or save as PDF</button> <button class="btn ghost" type="button" id="blk">Print a blank form</button></p>
+  <p class="fine">Nothing you type is stored or sent.</p>
+</div>
+<aside class="promo appcard"><img src="/images/home/fuellog-icon-2.webp" alt="" width="64" height="64" loading="lazy"><div><p><strong>Fuel Log</strong> · Does the rate cover your car? Fuel Log works out your real cost per mile from your fill-ups, service and repairs. It does not log work trips, so keep the form above.</p><a class="btn" href="https://apps.apple.com/app/apple-store/id6842913690?pt=128719990&amp;ct=tools-mileage-reimbursement-calculator&amp;mt=8">Get Fuel Log for iPhone</a> <a class="how" href="/fuellog/">See how it works</a></div></aside>
+<div class="tldr"><strong>In short</strong>Multiply your work miles by the IRS rate: <strong>76.5 cents a mile for 2027</strong>. For trips from July to December 2026 it is 76 cents, and from January to June 2026 it is 72.5 cents. The date of the trip decides, not the date you are paid. The rate covers gas, insurance, repairs and wear. Parking and tolls come on top.</div>
+<script>
+(function () {
+  var RATES = [["2024-01-01", 67, 21, 14], ["2025-01-01", 70, 21, 14], ["2026-01-01", 72.5, 20.5, 14], ["2026-07-01", 76, 23.5, 14], ["2027-01-01", 76.5, 22.5, 14]], END = '2028-01-01';
+  function $(i) { return document.getElementById(i); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }), MS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], count = 0, blank = false;
+  function money(v) { return usd.format(Math.round(v * 100 + 1e-7) / 100); }
+  function num(v, top) { v = parseFloat(v); return isFinite(v) && v > 0 ? Math.min(v, top) : 0; }
+  function many(m) { return m.toLocaleString('en-US', { maximumFractionDigits: 1 }) + (m === 1 ? ' mile' : ' miles'); }
+  function nice(s) { var a = s.split('-'); return MS[a[1] - 1] + ' ' + (+a[2]) + ', ' + a[0]; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function rate(day) { var r = null; if (!day || day >= END) return r; RATES.forEach(function (x) { if (day >= x[0]) r = x; }); return r ? r[+$('kind').value] : null; }
+  function trip(d, miles) {
+    if ($('trips').children.length >= 40) return;
+    var i = ++count, e = document.createElement('div'); e.className = 'trip'; e.setAttribute('role', 'group'); e.setAttribute('aria-label', 'Trip');
+    e.innerHTML = '<div class="field"><label for="d' + i + '">Date</label><input id="d' + i + '" data-k="d" type="date" value="' + d + '"></div>' +
+      '<div class="field"><label for="m' + i + '">Miles, both ways</label><input id="m' + i + '" data-k="m" type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" value="' + miles + '"></div>' +
+      '<div class="field w"><label for="p' + i + '">From, to and reason</label><input id="p' + i + '" data-k="p" type="text" maxlength="90" autocomplete="off" placeholder="Office to client, meeting"></div>' +
+      '<div class="field"><label for="x' + i + '">Parking, tolls ($)</label><input id="x' + i + '" data-k="x" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>' +
+      '<button type="button" class="btn ghost del" aria-label="Remove this trip">Remove</button>';
+    $('trips').appendChild(e); return e;
+  }
+  function list() {
+    return [].map.call($('trips').children, function (e) {
+      var g = function (k) { return e.querySelector('[data-k=' + k + ']').value; }, d = /^\d{4}-\d{2}-\d{2}$/.test(g('d')) ? g('d') : '', m = num(g('m'), 1e5), r = rate(d);
+      return { d: d, m: m, p: g('p').trim(), x: Math.round(num(g('x'), 1e5) * 100) / 100, r: r };
+    });
+  }
+  function line(w) { return '<span style="display:inline-block;border-bottom:1px solid #555;min-width:' + w + 'px">&nbsp;</span>'; }
+  function doc(l, own) {
+    var g = function (id, w) { var s = blank ? '' : $(id).value.trim(); return s ? esc(s) : line(w); }, sum = 0, miles = 0, extra = 0, trs = '', ds = l.map(function (t) { return t.d; }).filter(Boolean).sort(), kind = +$('kind').value;
+    if (blank) for (var i = 0; i < 16; i++) trs += '<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>';
+    else l.slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }).forEach(function (t) {
+      var c = own || t.r || 0, a = Math.round(t.m * c + 1e-7) / 100; sum += a + t.x; miles += t.m; extra += t.x;
+      trs += '<tr><td style="white-space:nowrap">' + (t.d ? nice(t.d) : line(70)) + '</td><td style="overflow-wrap:break-word">' + (t.p ? esc(t.p) : line(110)) + '</td><td class="r">' + (t.m || '') + '</td><td class="r">' + (c ? c + '\u00a2' : '') + '</td><td class="r">' + (t.x ? money(t.x) : '') + '</td><td class="r">' + money(a + t.x) + '</td></tr>';
+    });
+    $('mrdoc').innerHTML = '<div class="doc-head"><h3 aria-level="2">Mileage reimbursement request</h3><div class="r">Date: ' + (blank ? line(90) : nice(today())) + '</div></div>' +
+      '<div class="doc-head" style="margin-top:16px"><div><strong>Name</strong><br>' + g('who', 180) + '</div><div><strong>' + (kind === 1 || blank ? 'Employer' : 'To') + '</strong><br>' + g('boss', 180) + '</div></div>' +
+      '<p style="margin:12px 0 0"><strong>Trips from:</strong> ' + (blank || !ds.length ? line(90) + ' to ' + line(90) : nice(ds[0]) + (ds[0] === ds[ds.length - 1] ? '' : ' to ' + nice(ds[ds.length - 1]))) + '</p>' +
+      '<table><thead><tr><th>Date</th><th>From, to and reason</th><th class="r">Miles</th><th class="r">Rate</th><th class="r">Parking, tolls</th><th class="r">Amount</th></tr></thead><tbody>' + trs + '</tbody></table>' +
+      '<div class="r">Miles: ' + (blank ? line(60) : miles.toLocaleString('en-US', { maximumFractionDigits: 1 })) + '<div class="doc-total">Total: ' + (blank ? line(90) : money(sum)) + '</div></div>' +
+      '<p style="margin:14px 0 0">I drove these trips in my own car for the reasons shown. Receipts for parking and tolls are attached.</p>' +
+      '<div class="doc-head" style="margin-top:28px"><div>' + line(190) + '<br>Signature and date</div><div>' + line(190) + '<br>Approved by and date</div></div>';
+  }
+  function run() {
+    blank = false;
+    var l = list(), kind = +$('kind').value, own = kind === 1 ? num($('own').value, 1000) : 0, by = {}, order = [], irs = 0, pay = 0, x = 0, miles = 0, odd = false, zero = false;
+    $('f-own').hidden = kind !== 1;
+    l.forEach(function (t) {
+      x += t.x; if (!t.m) return; miles += t.m;
+      if (t.r === null) { odd = true; if (!own) return; }
+      if (t.r !== null) irs += Math.round(t.m * t.r + 1e-7) / 100; pay += Math.round(t.m * (own || t.r) + 1e-7) / 100;
+      var k = own || t.r; if (!by[k]) { by[k] = [0, 0]; order.push(k); } by[k][0] += t.m; by[k][1] += Math.round(t.m * k + 1e-7) / 100;
+    });
+    $('big').textContent = money(pay + x);
+    $('rows').innerHTML = order.map(function (k) { return '<tr><td>' + many(by[k][0]) + ' at ' + k + ' cents</td><td>' + money(by[k][1]) + '</td></tr>'; }).join('') + (x ? '<tr><td>Parking and tolls</td><td>' + money(x) + '</td></tr>' : '') + '<tr class="total"><td>Total</td><td>' + money(pay + x) + '</td></tr>';
+    var gap = Math.round((irs - pay) * 100) / 100, t;
+    if (!miles) t = 'Type the miles of your trip. Add a trip for each day you drove.';
+    else if (kind === 2) t = 'This is what your medical trips count for as a <strong>medical expense</strong>, if you itemize. Insurance and workers\' compensation can use their own rate.';
+    else if (kind === 3) t = 'This is what you can count as a <strong>gift to the charity</strong>, if you itemize. The volunteer rate is set by law and stays at 14 cents.';
+    else if (own && odd) t = 'Your employer\'s rate is used for every trip.';
+    else if (gap > 0) t = '<strong>That is ' + money(gap) + ' less than the IRS rate</strong> (' + money(irs) + ' for these miles). Most employees can\'t deduct the gap on their tax return. In <a href="#law">California and Illinois</a> your employer has to cover the real cost.';
+    else if (gap < 0) t = '<strong>' + money(-gap) + ' is above the IRS rate.</strong> That part normally counts as wages in box 1 of your W-2, and you pay tax on it. The other ' + money(irs) + ' is tax-free if you hand in your trips.';
+    else t = 'At the IRS rate this money is <strong>tax-free</strong>, if you hand in a record of your trips. Within 60 days is always soon enough for the IRS.';
+    if (odd) t = '<span style="color:var(--amber)">&#9888; The calculator has IRS rates for 2024 to 2027. Check the date of each trip.</span> ' + (own || pay ? t : '');
+    $('say').innerHTML = t; doc(l, own);
+  }
+  $('mr').addEventListener('input', run); $('mr').addEventListener('change', run);
+  $('trips').addEventListener('click', function (e) { if (!e.target.classList.contains('del')) return; var r = e.target.parentNode; if ($('trips').children.length > 1) r.remove(); else r.querySelectorAll('input').forEach(function (i) { i.value = i.type === 'date' ? today() : ''; }); run(); $('add').focus(); });
+  $('add').addEventListener('click', function () { var last = $('trips').lastElementChild, e = trip(last ? last.querySelector('[data-k=d]').value : today(), ''); run(); if (e) e.querySelector('[data-k=m]').focus(); });
+  $('prt').addEventListener('click', function () { run(); window.print(); });
+  $('blk').addEventListener('click', function () { blank = true; doc([], 0); window.print(); });
+  window.addEventListener('afterprint', function () { if (blank) run(); });
+  $('trips').innerHTML = ''; trip(today(), '100'); run();
+})();
+</script>
+<h2 id="rates">IRS mileage rates, 2024 to 2027</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Rates, scrolls sideways"><table class="breakdown r"><thead><tr><th>Trips in</th><th>Work</th><th>Medical</th><th>Charity</th></tr></thead><tbody><tr><td>2027</td><td>76.5¢</td><td>22.5¢</td><td>14¢</td></tr><tr><td>July to December 2026</td><td>76¢</td><td>23.5¢</td><td>14¢</td></tr><tr><td>January to June 2026</td><td>72.5¢</td><td>20.5¢</td><td>14¢</td></tr><tr><td>2025</td><td>70¢</td><td>21¢</td><td>14¢</td></tr><tr><td>2024</td><td>67¢</td><td>21¢</td><td>14¢</td></tr></tbody></table></div>
+<h2 id="table">Mileage reimbursement by miles</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Amounts by miles, scrolls sideways"><table class="breakdown r"><thead><tr><th>Miles</th><th>Early 2026</th><th>Late 2026</th><th>2027</th></tr></thead><tbody><tr><td>10</td><td>$7.25</td><td>$7.60</td><td>$7.65</td></tr><tr><td>25</td><td>$18.12</td><td>$19.00</td><td>$19.12</td></tr><tr><td>50</td><td>$36.25</td><td>$38.00</td><td>$38.25</td></tr><tr><td>100</td><td>$72.50</td><td>$76.00</td><td>$76.50</td></tr><tr><td>250</td><td>$181.25</td><td>$190.00</td><td>$191.25</td></tr><tr><td>500</td><td>$362.50</td><td>$380.00</td><td>$382.50</td></tr><tr><td>1,000</td><td>$725.00</td><td>$760.00</td><td>$765.00</td></tr><tr><td>5,000</td><td>$3,625.00</td><td>$3,800.00</td><td>$3,825.00</td></tr></tbody></table></div>
+<h2 id="count">Which miles count</h2>
+<ul>
+<li><strong>Yes:</strong> from your workplace to a client, a second site, the bank or a training, and back.</li>
+<li><strong>Yes:</strong> from one job site straight to the next on the same day.</li>
+<li><strong>No:</strong> from home to your normal workplace and back. The IRS calls this commuting, also when it is far.</li>
+<li><strong>Extra:</strong> parking and tolls on a work trip. Parking at your own workplace is part of commuting.</li>
+</ul>
+<h2 id="tax">When the money is tax-free</h2>
+<p>Mileage money is not wages if your employer's plan follows three rules: the trips are for work, you hand in a record, and you give back anything paid too much. The IRS accepts a record within 60 days of the trip. It needs four things: the date, where you went, why, and the miles. The form above has all four.</p>
+<p>A flat car allowance without any record is different: it is taxed like pay. A rate above the IRS rate is split. The part up to the IRS rate is tax-free, and the rest goes into box 1 of your W-2.</p>
+<h2 id="law">Does your employer have to pay mileage?</h2>
+<ul>
+<li><strong>Federal law:</strong> the IRS rate is a tax rule, not a wage rule, so an employer may pay less. Unpaid work costs may not push your pay below the minimum wage or cut into overtime.</li>
+<li><strong>California:</strong> yes. Labor Code 2802 makes the employer cover all necessary costs of the job. The Labor Commissioner's office has written that the IRS rate is generally reasonable, and that paying less is presumed not to be enough unless the employer proves your real costs were lower. If you can show that your real cost is higher, you can ask for more.</li>
+<li><strong>Illinois:</strong> yes, for all necessary costs of the work. Hand in the trips within 30 calendar days, unless the company policy gives you longer.</li>
+<li><strong>Other states:</strong> check your state labor office and your company policy.</li>
+</ul>
+<p>Not paid back? Most employees can't deduct work miles on a federal return any more. If you are self-employed you can: see the <a href="/tools/mileage-deduction-freelancers">mileage deduction</a> and the <a href="/tools/standard-mileage-vs-actual-expenses-calculator">mileage rate or actual costs</a> calculator.</p>
+<h2 id="wc">Workers' compensation and medical trips</h2>
+<p>Trips to a doctor after a work injury use your state's rate, not the IRS medical rate. California ties it to the IRS work rate, which made it 76 cents a mile from July 1, 2026. Ask the claims office for its own form. For your own medical bills, the IRS medical rate counts if you itemize.</p>
+<p>Prefer paper in the car? Print the <a href="/tools/gas-mileage-log-printable">free mileage log</a> and copy the trips here at the end of the month.</p>
+<h2>Questions</h2>
+<details><summary>How do I calculate mileage reimbursement?</summary><p>Multiply the miles by the rate for the date of the trip, then add parking and tolls. For 2027 the IRS rate is 76.5 cents: 100 miles is $76.50.</p></details>
+<details><summary>What is the mileage reimbursement rate for 2027?</summary><p>The IRS rate for work miles is 76.5 cents from January 1, 2027. Medical miles are 22.5 cents and volunteer miles are 14 cents. Your employer may use another rate.</p></details>
+<details><summary>Does mileage reimbursement include gas?</summary><p>Yes. The IRS rate already covers gas, oil, insurance, repairs and the car losing value, so you can't ask for gas on top. Parking and tolls are extra.</p></details>
+<details><summary>Is mileage reimbursement taxable?</summary><p>Not up to the IRS rate, if you hand in a record of your trips. Any part above the IRS rate, and a flat allowance without records, is taxed like wages.</p></details>
+<details><summary>Does my employer have to reimburse mileage?</summary><p>In California and Illinois, yes, for the necessary costs of the job. Federal law only stops unpaid costs from pushing your pay below the minimum wage. In other states, check the state rules and your company policy.</p></details>
+<h2>Sources</h2><ul><li><a href="https://www.irs.gov/pub/irs-drop/n-27-02.pdf" rel="noopener">IRS Notice 2027-2: rates for 2027</a></li><li><a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" rel="noopener">IRS: Standard mileage rates, all years</a></li><li><a href="https://www.irs.gov/publications/p463" rel="noopener">IRS Publication 463</a>, accountable plans, commuting and records</li><li><a href="https://www.law.cornell.edu/cfr/text/29/531.35" rel="noopener">29 CFR 531.35</a>, work costs and the minimum wage</li><li><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&amp;sectionNum=2802" rel="noopener">California Labor Code 2802</a> and the Labor Commissioner's letter of <a href="https://www.dir.ca.gov/dlse/opinions/1998-11-05.pdf" rel="noopener">November 5, 1998</a></li><li><a href="https://labor.illinois.gov/content/dam/soi/en/web/idol/employers/posters/your-rights/2026/26_YourRights_English_NewLogo.pdf" rel="noopener">Illinois Department of Labor: Your rights, 2026</a> (820 ILCS 115/9.5)</li><li><a href="https://www.dir.ca.gov/DIRNews/2026/2026-60.html" rel="noopener">California DIR: medical mileage from July 2026</a></li></ul>
+<p class="fine">Checked December 31, 2026. General information, not tax or legal advice.</p>
+<p class="fine">How this page was made: written with the help of AI from the official sources linked above. It has not been reviewed by a doctor or tax professional. <a href="/about#checks">How I check the numbers</a>. Found a mistake? <a href="mailto:support@parthdarji.com">Tell me</a> and I will fix it.</p>
+<h2>Related free tools</h2>
+<div class="cards"><a class="card" href="/tools/export-fuelly-fuelio-drivvo-data"><h3>Export Fuelly, Fuelio or Drivvo Data: Free CSV Converter</h3><p>How to export your fuel log from Fuelly, Fuelio or Drivvo, and a free converter that turns the file into one clean CSV. It runs in your browser.</p></a><a class="card" href="/tools/gas-mileage-log-printable"><h3>Gas Mileage Log: Free Printable PDF and Excel (2027)</h3><p>Free printable gas mileage log: a fill-up sheet with MPG, a business trip sheet for taxes and a monthly page. PDF, Excel and Google Sheets. No sign-up.</p></a><a class="card" href="/tools/car-maintenance-schedule-by-mileage"><h3>Car Maintenance Schedule by Mileage: What's Due Now?</h3><p>Enter your mileage to see what your car is due for now, what comes next and what should already be done. Free printable checklist, no sign-up.</p></a><a class="card" href="/tools/why-is-my-gas-mileage-getting-worse"><h3>Why Is My Gas Mileage Getting Worse? Check Your Drop</h3><p>Work out how much your MPG has dropped, what it costs you, and whether cold weather, short trips, speed or tires can explain it.</p></a></div><script>
+(function () {
+  if (/[?&]embed=1/.test(location.search)) return;
+  var tools = [].slice.call(document.querySelectorAll('.tool')), main = document.getElementById('main'), vv = window.visualViewport, cur = null, queued = false, used = false;
+  var bar = document.createElement('button'), lab = document.createElement('span'), val = document.createElement('b');
+  bar.type = 'button'; bar.className = 'result-bar noprint'; bar.hidden = true; bar.appendChild(lab); bar.appendChild(val); main.appendChild(bar);
+  function draw() {
+    queued = false; cur = null;
+    var h = vv ? vv.height : innerHeight, off = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    tools.forEach(function (t) {
+      var n = t.querySelector('.big-number'); if (cur || !n || !n.textContent.trim()) return;
+      var r = t.getBoundingClientRect(), b = n.getBoundingClientRect();
+      if (b.height && r.top < h * 0.8 && r.bottom > 0 && b.bottom > h) cur = n;
+    });
+    bar.hidden = !cur || !used; if (bar.hidden) return;
+    var p = cur.previousElementSibling;
+    lab.textContent = p && p.classList.contains('fine') ? p.textContent.trim() : 'Your result'; val.textContent = cur.textContent.trim();
+    bar.style.marginBottom = off + 'px';
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  bar.addEventListener('click', function () { if (!cur) return; var n = cur; n.tabIndex = -1; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center' }); });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, function (v) { if (v.target.closest && v.target.closest(e === 'click' ? '.tool button' : '.tool')) used = true; ask(); }); });
+  if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
+  ask();
+})();
+</script>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav>
+      <a href="/tools/">All free tools</a>
+      <a href="/#apps">Apps</a>
+      <a href="/hsa/">HSA guides</a>
+      <a href="/tools/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/about">About</a>
+      <a href="mailto:support@parthdarji.com">Contact</a>
+    </nav>
+    <p>Free tools by <a href="/">Parth Darji</a>, an independent developer. No ads, no tracking cookies, <a href="/tools/privacy">nothing uploaded</a>. Estimates only, not financial or tax advice.</p>
+  </div>
+</footer>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/tools/sw.js', { scope: '/tools/' }).catch(function () {}); }); }
+(function () { var s = location.pathname.split('/').filter(Boolean); if (s[0] !== 'tools' || !s[1]) return;
+  try { var k = 'pd-recent-tools', r = JSON.parse(localStorage.getItem(k) || '[]').filter(function (x) { return x !== s[1]; }); r.unshift(s[1]); localStorage.setItem(k, JSON.stringify(r.slice(0, 6))); } catch (e) {} })();
+</script>
+</body>
+</html>
